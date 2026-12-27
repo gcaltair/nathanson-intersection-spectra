@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Sumset intersection spectra of six points},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Sumset intersections}
+\fancyhead[R]{\small\color{muted}A six-point core}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newcommand{\legal}{\mathcal L}
+\newcommand{\dubs}[1]{2\cdot #1}
+\newcommand{\Zr}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\sectionpage}{\clearpage}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Sumset intersection spectra of six points}\par
+\vspace{7pt}
+\noindent{\large\color{muted}A classification for every embedding in an infinite abelian group}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+We determine the spectra of a prescribed six-point intersection in every infinite
+abelian group containing the given configuration. For one embedding,
+success at orders 3 and 4 together forces success at 2 in arbitrary infinite
+families. In decreasing sequences, success at 3 alone does so. These are the
+only restrictions beyond an elementary condition on the tail and success at 1.
+Adjoining a cyclic factor of order 3 removes exactly the first restriction.
+The proof uses the finite-core criterion of the companion paper~\cite{Finite}.
+\par\vspace{6pt}
+\noindent{\small\color{muted}This research draft accompanies a Lean 4 proof archive. It has not undergone external peer review. We make no priority claim.}\par
+
+\section{The two families of spectra}
+In an abelian group \(G\), let \(hA\) be the set of sums of exactly \(h\)
+elements of \(A\), with repetitions allowed. Put \(0A=\{0\}\). We distinguish
+this operation from the scalar image \(h\cdot A=\{ha:a\in A\}\).
+For a family \((A_q)_{q\in Q}\) of subsets of \(G\) with prescribed
+intersection \(C\), define its \emph{spectrum} by
+\[
+ H(A_q)=\{h\in\pos:hC=\textstyle\bigcap_{q\in Q} hA_q\}.
+\]
+An order in this set \emph{succeeds}. Every other positive order \emph{fails}.
+For any fixed infinite set \(Q\), let \(\HH_Q(C)\) collect all such spectra
+with \(\{A_q:q\in Q\}\) infinite. Let \(\HHs(C)\) collect the spectra of
+decreasing sequences with intersection \(C\) and infinitely many strict drops.
+These are the additive versions of Nathanson's Problems 2 and 6
+\cite[pp.~1--3]{Nathanson}.
+
+Fix an embedding of \(K=(\Zr{20})\times(\Zr{2})\) in an infinite abelian
+group \(G\). Identify \(K\) with its image and take
+\[
+ C=\{(0,0),(1,0),(19,0),(7,1),(9,1),(18,1)\}\subset K.
+\]
+Let \(e\) be the least positive integer for which \(e\cdot G\) is finite,
+or \(0\) if there is no such integer. Write \(E=\dubs G\) and \(F=\dubs K\).
+Let \(\legal\) consist of all \(X\subseteq\pos\) containing 1 such that
+\[
+             5\le h\le k,\quad k\in X \quad\Longrightarrow\quad h\in X .
+\]
+Thus a failure at any order at least 5 persists.
+
+\begin{thm}\label{thm:main}
+For every embedding as above and every infinite \(Q\), the indicated family
+consists of the members of \(\legal\) satisfying the corresponding entry.
+An arrow requires membership of the right-hand order in \(X\) whenever all
+orders on the left belong to \(X\).
+\end{thm}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Condition on the embedding & \(\HH_Q(C)\) & \(\HHs(C)\)\\
+\midrule
+\(e=2,\ E=F\) & \(3,4\Rightarrow 2\) & \(3\Rightarrow 2\)\\
+\(e=2,\ E\cap K=F\subsetneq E\) & No further condition & \(3\Rightarrow 2\)\\
+All remaining cases & No further condition & No further condition\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\source{In \lc{AbelianSpectra.IndexedGap}, see \lc{six_points}, \lc{all_embeddings_two} and \lc{all_embeddings_six}.}
+
+\sectionpage
+\section{Why the two implications are necessary}\label{sec:necessary}
+In calculations in \(K\), abbreviate \((a,0)\) to \(a\), so first
+coordinates are read modulo 20. Put
+\[
+                  w=3,\qquad b=8,\qquad c=9,\qquad y=11.
+\]
+The following table lists first coordinates for each second coordinate,
+with inclusive integer intervals. It can be checked starting with \(C\)
+and adding one summand at a time. If \(B_0,B_1\) are the two columns for a
+given order, the next column at parity \(i\) is
+\[
+           (B_i+\{0,1,19\})\ \cup\ (B_{1-i}+\{7,9,18\}).
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Sumset & Second coordinate 0 & Second coordinate 1\\
+\midrule
+\(2C\) & \(\{0,1,2,5,7,14,16,18,19\}\) & \([6,10]\cup[17,19]\)\\
+\(3C\) & \([0,8]\cup[13,19]\) & \(\{0,1,3,14\}\cup[5,12]\cup[16,19]\)\\
+\(4C\) & \([0,19]\setminus\{11\}\) & \([0,19]\)\\
+\(5C\) & \([0,19]\) & \([0,19]\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Since \(0\in C\), we have \(hC=K\) for all \(h\ge5\). If some
+\(x\notin hC\) belongs to every \(hA_q\), padding by zero puts it in
+every \(kA_q\) for \(k\ge h\). For \(h\ge5\) it is still outside \(kC\).
+As order 1 always succeeds, every spectrum belongs to \(\legal\).
+
+\subsection{The only possible extra two-term sum}
+Subtracting each of the six letters from \(3C\) and intersecting gives
+\begin{equation}\label{eq:shadow}
+             \{x\in G:x+C\subseteq3C\}=2C\cup\{w\}.
+\end{equation}
+Indeed \(0\in C\) confines the left side to \(3C\), and the table gives
+the identity within \(K\). Suppose now that order 3 succeeds and order 2
+fails. Every common two-term sum \(x\) satisfies \(x+C\subseteq3C\).
+Consequently \(w\) must be a two-term sum in every member of the family.
+
+\subsection{Arbitrary families with no new doubles}
+Assume \(E=F\). For each member \(A\), write \(w=a+a'\) with \(a,a'\in A\).
+The two elements \(2a,2a'\) belong to \(F=\{0,2,\ldots,18\}\) and sum
+to \(2w=6\). Their unordered pair is one of the five possibilities below.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Pair & \(0,6\) & \(2,4\) & \(8,18\) & \(10,16\) & \(12,14\)\\
+\midrule
+Chosen double & 6 & 4 & 8 & 10 & 12\\
+Complement in \(2C\cup\{w\}\) & 5 & 7 & 3 & 1 & 19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The entries in the last two rows belong to \(2A\) and add to \(y\) in
+each column. Thus \(y\in4A\) for every \(A\), while \(y\notin4C\).
+This proves \(3,4\Rightarrow2\).
+
+\subsection{Decreasing sequences with no new doubles in the subgroup}
+Assume \(e=2\) and \(E\cap K=F\). The sets \(2\cdot A_n\) decrease inside the finite group \(E\). Let
+\(D\) be their eventual value. Every element of \(D\) is a common two-term
+sum, hence belongs to the right side of \eqref{eq:shadow}. As \(w\notin F\),
+\[
+                D\subseteq F\cap 2C=2\cdot C=\{0,2,14,16,18\}=:P .
+\]
+Writing \(w=a+a'\) in a sufficiently late member gives \(6\in D+D\).
+But \(6\notin P+P\). This proves \(3\Rightarrow2\).
+\source{\lc{IndexedGap.lean} contains \lc{shadow}, \lc{missing}, \lc{force_y} and \lc{implication}.
+The formal decreasing argument uses \lc{chain_forces} in \lc{IndexedGapProfile.lean} and the transfer of the finite test to \(K\).}
+
+\sectionpage
+\section{The finite test and a common choice of witnesses}\label{sec:test}
+We state the finite-core criterion from \cite{Finite} in the special case
+\(0\in C\) and \(5C=6C=K\). The criterion supplies actual realizations,
+including the infinite range or the infinitely many strict drops. It is the
+only realization result needed below.
+
+For \(X\in\legal\), let \(Y=X\cap[1,5]\). For every \(d\ge2\) with
+\(d\notin Y\) and \(d<\max Y\), choose \(x_d\in K\setminus dC\). Such a
+\(d\) is one of \(2,3,4\). The aim is to make \(x_d\) a common \(d\)-term
+sum. There are no choices for failures after the last tested success.
+Put
+\[
+ U=\{(1,a):a\in C\}\cup\{(d,x_d):d\text{ as above}\}
+       \ \subseteq\ \N\times G,\qquad \N=\{0,1,\ldots\}.
+\]
+A set \(D\subseteq e\cdot G\) is \emph{feasible} for \(U\) if
+\begin{equation}\label{eq:fits}
+             e\cdot C\subseteq D,\qquad e x_d\in dD
+                  \quad\text{for every chosen }d .
+\end{equation}
+In particular \(0\in D\). Write \(R_D(h)\) for the set of \(z\) such that
+\((h,z)\) is a sum, with repetitions allowed, of elements of
+\[
+                  U\ \cup\ \{(e,a):a\in D\}.
+\]
+The empty sum is allowed. Write \(R(h)\) for the analogous set using only \(U\).
+The first coordinate of a generator records how many summands it costs.
+
+\begin{prop}[Finite-core criterion, specialized]\label{prop:criterion}
+For \(X\in\legal\), the following tests are exact.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(X\in\HHs(C)\) if and only if some choice of \(U\) admits a single
+feasible \(D\) with \(R_D(h)\subseteq hC\) for all \(h\in Y\).
+\item \(X\in\HH_Q(C)\) if and only if some choice of \(U\) satisfies
+\[
+                 \bigcap_{D\text{ feasible for }U} R_D(h)\ \subseteq\ hC
+                         \qquad(h\in Y).
+\]
+\end{enumerate}
+\end{prop}
+\source{In \lc{AbelianSpectra.Scalar}, see \lc{Full.chain} and \lc{Full.indexed} in \lc{ScalarFull.lean}.
+Here \lc{Full} follows from \(5C=K\). In \lc{ScalarPrefix.lean} the function of choices is defined at all orders.
+Unused values may be set to zero.}
+
+To see why the scalar condition appears, suppose a member \(A\) contains \(C\)
+and realizes all the choices \(x_d\in dA\). Then \(D=e\cdot A\) satisfies
+\eqref{eq:fits} by multiplying each summand by \(e\). Also \(R_D(h)\subseteq hA\)
+because each \(ea\) with \(a\in A\) uses \(e\) copies of \(a\).
+
+To prove (ii) it suffices to intersect the sets \(R_D(h)\) over any nonempty
+collection of feasible \(D\), keeping \(U\) fixed. If \(D\subseteq eC\) then
+\(R_D(h)=R(h)\), since each added generator is a sum of \(e\) generators
+of cost 1. This also holds at \(e=0\), when \(D=\{0\}\).
+
+\subsection{The test using addition alone}
+Whenever a choice is required, use the corresponding entry below.
+\[
+ x_2=\begin{cases}w&3\in Y,\\ b&3\notin Y,\end{cases}
+        \qquad x_3=c,\qquad x_4=y .
+\]
+These are outside \(2C,3C,4C\), respectively. We claim that \(R(h)\subseteq hC\)
+for every \(h\in Y\). This is immediate at 1 and 2. If order 3 succeeds, the only possible new sums are in \(w+C\subseteq3C\). If order 4 succeeds, the only possibilities beyond \(4C\) would have to come from \(x_2+2C\), \(2x_2\)
+or \(c+C\). None gives \(y\), as the table in Section~\ref{sec:necessary}
+shows. All generators take values in \(K=5C\). This proves the claim and
+shows that the upper bound obtained by dropping the scalar constraints
+is exactly \(\legal\).
+\source{\lc{IndexedGapProfile.lean}, \lc{chosen_good}, \lc{table_clean} and \lc{all_free}.
+The statement for every embedding is \lc{all_embeddings_maximal} in \lc{IndexedGapAmbient.lean}.}
+
+\sectionpage
+\section{Feasible sets and completion of the proof}
+\subsection{A single feasible set}
+If \(e=0\) or \(e\ge5\), take \(D=(e\cdot G)\cap K\subseteq eC\).
+It contains every \(e x_d\), and zero fills the remaining positions in
+\eqref{eq:fits}. Since \(G\) is infinite, \(e=1\) is impossible.
+For \(e=3,4\) take \(D=(e\cdot G)\cap eC\). For \(e=4\) the four values
+\(4w,4b,4c,4y\) are \(12,12,16,4\), all in \(4C\).
+For \(e=3\) the corresponding values are \(9,4,7,13\). Only \(9\) is
+missing from \(3C\), and \(3w=3+6\) with \(3,6\in D\) gives the required
+two summands. These choices therefore work for both families.
+
+Suppose \(e=2\). We have \(2b=16\), \(2c=18\) and \(2y=2\), all in \(P\).
+Thus \(D=P\) works unless \(x_2=w\) is required, which happens exactly
+when \(3\in Y\) and \(2\notin Y\). In that case it remains to represent
+\(6\) by two elements of \(D\). If \(E\cap K\supsetneq F\), then \(E\cap K\)
+contains at least one of the three nonzero cosets of \(F\) in \(K\).
+In the three respective cosets we have the decompositions
+\[
+              6=1+5=(7,1)+(19,1)=(8,1)+(18,1).
+\]
+Both terms of each pair lie in \(2C\). Adjoining the appropriate pair
+to \(P\) keeps \(D\subseteq 2C\). This completes the decreasing case
+and settles the same targets for arbitrary families as well.
+
+\subsection{Two feasible sets for the remaining indexed targets}
+We are left with \(e=2\), \(E\cap K=F\), \(3\in Y\) and \(2\notin Y\).
+If \(E=F\), necessity imposes \(4\notin Y\). Take
+\(D_1=P\cup\{6\}\) and \(D_2=P\cup\{10\}\). They are feasible by
+\(6=6+0=10+16\). At order 3 the possible extra values are in \(6+C\)
+and \(10+C\), respectively. These sets are disjoint. At 1 and 5 the
+required inclusions are automatic, so Proposition~\ref{prop:criterion}(ii)
+applies.
+
+If \(E\supsetneq F\), choose \(s\in E\setminus K\). Use the two feasible
+sets \(D_1=F\) and \(D_2=P\cup\{s,6-s\}\). The first confines the intersection
+of the generated sets to \(K\). In the second, an expression using just one
+of the two outside generators, counted with multiplicity, has value outside
+\(K\). Two such generators cost 4. At order 4 their sum, if in \(K\),
+belongs to \(E\cap K=F\), so it cannot be \(y\). At order 5 every value
+in \(K\) is allowed. Expressions without outside generators have already
+been checked. This proves Theorem~\ref{thm:main}.
+\source{See \lc{all_index} in \lc{IndexedGapProfile.lean} and \lc{no_restriction} and
+\lc{outside_index} in \lc{IndexedGapAmbient.lean}. The latter proof allows all of \(E\setminus K\) in the second set.}
+
+\subsection{Two strict inclusions}
+Take \(G_0=K\times(\Zr 2)^{\N}\) with \(K\) in the first coordinate.
+Here \(e=2\) and \(E=F\), so
+\(\HHs(C)\subsetneq\HH_Q(C)\subsetneq\legal\).
+The two strict inclusions are witnessed by \(\{1,3\}\) and
+\(\pos\setminus\{2\}\), respectively. In \(G_0\times T\) for a finite
+abelian group \(T\), \(e=2\) still holds and \(E\cap K=F\).
+Now \(E=F\) precisely when every double in \(T\) vanishes.
+In particular, adjoining \(\Zr 3\) gives \(\HH_Q(C)=\legal\)
+and leaves \(\HHs(C)\) unchanged.
+For \(K\times\Z\), we have \(e=0\), so both families equal \(\legal\).
+\source{\lc{strict_both}, \lc{factor} and \lc{three_suffices}.}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Finite}
+\emph{Intersection spectra of finite sets in infinite abelian groups},
+companion manuscript, \lc{FiniteCores.pdf}, in the accompanying proof archive.
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (2026), pp.~1--3.
+\end{thebibliography}
+\end{document}

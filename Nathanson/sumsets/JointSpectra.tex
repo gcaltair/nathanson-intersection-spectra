@@ -1,0 +1,769 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Which pairs of intersection spectra can a semigroup have?},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Intersection spectra}
+\fancyhead[R]{\small\color{muted}Joint classification}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Ba}{\N^{\N}}
+\newcommand{\Canto}{2^{\N}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\rk}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\len}{\operatorname{lh}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ban}{\mathsf b}
+\newcommand{\req}{\mathsf r}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newcommand{\p}{\mathcal P}
+\newcommand{\tset}{\mathcal T}
+\newcommand{\Legal}{\mathcal L}
+\newcommand{\lad}{\mathcal B}
+\newcommand{\test}{\mathsf T}
+\newcommand{\merge}{\operatorname{read}}
+\newcommand{\fires}{\operatorname{fires}}
+\newcommand{\wild}{\omega}
+\newcommand{\gate}{\gamma}
+\newcommand{\Ext}{\operatorname{ext}}
+\newcommand{\core}{C}
+\newcommand{\clash}{\mathsf A}
+\newcommand{\strong}{\mathsf D}
+\newcommand{\tog}{\mathsf B}
+\newcommand{\sel}{\mathsf R}
+\newcommand{\inc}{\mathsf I}
+\newcommand{\mild}{\mathsf W}
+\newcommand{\severe}{\mathsf Z}
+\newcommand{\good}{\operatorname{Spec}}
+\newcommand{\desc}{\preceq}
+\newcommand{\at}{\mathsf a}
+\newcommand{\kk}{\mathsf k}
+\newcommand{\qq}{\mathsf q}
+\newcommand{\llb}{\mathsf l}
+\newcommand{\rrb}{\mathsf r}
+\newcommand{\ff}{\mathsf f}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Which pairs of intersection spectra\\[2pt]can a semigroup have?}\par
+\vspace{7pt}
+\noindent{\large\color{muted}A joint range theorem for Nathanson's Problems 2 and 6}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+Fix a countable semigroup and a subset \(C\). Collect the sets of orders
+at which taking products commutes with taking intersections, first over
+decreasing nonstationary sequences with intersection \(C\), then over
+arbitrary families with that intersection and infinitely many distinct
+members. We characterize exactly which pairs \((\p,\tset)\) of families
+can result. Apart from simultaneous emptiness, both families must be
+analytic, consist of sets of positive integers containing \(1\), and have
+least elements under inclusion. Also \(\p\subseteq\tset\), and \(\tset\)
+must contain the full spectrum and have a countable subfamily from which
+every member is a decreasing intersection. These conditions suffice even
+when every product with a repeated factor is zero and every superset of
+\(C\) is a two-sided ideal. In the construction every spectrum in \(\p\)
+admits single deletions, while a fixed one-point extension of \(C\) paired
+with one varying set suffices to determine every spectrum in \(\tset\).
+The proofs are formalized in Lean~4.
+\par\vspace{6pt}
+\noindent{\small\color{muted}Research draft for independent checking. No claim of historical priority or external peer review is made.}\par
+
+\section{The joint problem}
+Let \(S\) be a semigroup. For \(A\subseteq S\) and \(h\in\pos=\{1,2,\ldots\}\)
+let \(A^h\) consist of the products, in order, of exactly \(h\) elements
+of \(A\). Repetitions are allowed. For a family \(\mathbf A=(A_q)_{q\in Q}\)
+with prescribed intersection \(C\), its spectrum is
+\[
+ \good(\mathbf A)=\left\{h\in\pos:C^h=\bigcap_{q\in Q}A_q^h\right\}.
+\]
+We use \(\N=\{0,1,\ldots\}\). Orders in a spectrum succeed and the other
+positive orders fail. Let \(\Legal=\{X\subseteq\pos:1\in X\}\). Every
+spectrum belongs to \(\Legal\). We consider the two families
+\begin{align*}
+ \HHs(C)&=\{\good(\mathbf A): A_0\supseteq A_1\supseteq\cdots,\ 
+     \textstyle\bigcap_i A_i=C,\ A_{i+1}\ne A_i\text{ infinitely often}\},\\
+ \HH_Q(C)&=\{\good(\mathbf A): \textstyle\bigcap_{q\in Q}A_q=C,\
+          \{A_q:q\in Q\}\text{ is infinite}\}.
+\end{align*}
+Here \(Q\) is any given infinite set. The first convention permits repeated
+terms. In the second, different indices may have the same member and we
+allow the empty set as a member, as in \cite[\S1]{Nathanson}. The semigroup
+operation, the intersection and the index requirement are held fixed when
+forming either answer.
+
+\subsection{Statement}
+Encode subsets of \(\pos\) by characteristic functions, with a zero in
+coordinate \(0\). A family is \emph{analytic} if its set of codes in
+\(\Canto\) is the projection of a closed subset of \(\Canto\times\Ba\).
+Here and below these are the product topologies of discrete spaces.
+A \emph{least} member belongs to the family and is contained in every
+member. Minimality among the members is a weaker condition.
+Say that \(\tset\) has a \emph{countable internal approximation} if there
+is a countable \(\lad\subseteq\tset\) such that for every \(X\in\tset\)
+there exist \(Y_i\in\lad\) with
+\begin{equation}\label{eq:descending}
+ Y_0\supseteq Y_1\supseteq\cdots,\qquad X=\bigcap_{i\in\N}Y_i .
+\end{equation}
+Equivalently, we may insist that \(Y_i\) agree with \(X\) below \(i\).
+Pass to a subsequence after the finitely many lower coordinates have settled.
+
+\begin{thm}[Joint range]\label{thm:joint}
+Let \(Q\) be infinite. The pair \((\p,\tset)\) is
+\((\HHs(C),\HH_Q(C))\) for a countable semigroup \(S\) and \(C\subseteq S\)
+if and only if both families are empty or all the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both are analytic subfamilies of \(\Legal\), and each has a least member.
+\item \(\p\subseteq\tset\).
+\item \(\pos\in\tset\), and \(\tset\) has a countable internal approximation.
+\end{enumerate}
+One pair \(S,C\) works simultaneously for every infinite \(Q\).
+\end{thm}
+
+\begin{thm}[Restricted realization]\label{thm:restricted}
+In the nonempty case of Theorem~\ref{thm:joint}, the following extra
+requirements can be imposed at once.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(C\) and \(S\setminus C\) are infinite, and \(S^2\subseteq C\).
+Thus every superset of \(C\) is a two-sided ideal.
+\item There is an absorbing zero. Every product with a repeated factor
+is zero. In particular \(x^2=xyx=0\), and any product of more than \(m\)
+elements of a fixed \(m\)-element set is zero.
+\item Every \(X\in\p\) has a witness with \(A_{i+1}=A_i\setminus\{a_i\}\)
+for some \(a_i\in A_i\) at each step.
+\item There is a \emph{single} \(w\in S\setminus C\) such that
+\[
+ \tset=\{\good(C\cup\{w\},B): C\subseteq B\subseteq S\setminus\{w\}\}.
+\]
+The same spectra occur with the original infinite-variation requirement.
+\end{enumerate}
+\end{thm}
+\source{\lc{JointClassification.lean}, \lc{joint_classification} and \lc{joint_sufficient}. The additional restrictions are in \lc{JointNil.lean}, \lc{restricted_iff}, and \lc{DetectorNil.lean}.}
+
+\subsection{Quantifiers and related results}
+Nathanson asks for \(\HH_Q(C)\) and \(\HHs(C)\) at a specified \(S,C\)
+in Problems 2 and 6 of \cite{Nathanson}. The latter was Problem 5 in the
+first two versions. The companion paper \cite{Criteria} gives criteria for
+membership at a fixed pair. Here we consider the range of the map
+\((S,C)\mapsto(\HHs(C),\HH_Q(C))\). In the converse direction the
+semigroup can depend on the two target families. Once chosen it has to
+give every desired spectrum and exclude every other spectrum.
+
+The global theorems of van Doorn, Monticone and Tang~\cite{VMT}
+realize any individual member of \(\Legal\) when the semigroup can be
+chosen for it. Their constructions include pairs of sets and truncated
+words, and single deletions for a single missing order. Badalov~\cite{Badalov}
+gives the important case \(\p=\tset=\Legal\) in every infinite abelian group
+by choosing one core for all targets. Public proofs also cover special
+integer cores and spectra with a varying core
+\cite{Wave,Scope,Jury,Trure}. The joint range theorem concerns the entire
+two families, including prescribed omissions. It uses noncommuting
+products. We make no claim that its range is unchanged in groups or
+commutative semigroups.
+
+In related descriptive set theory, Filip\'ow, Kwela and Leonetti
+\cite[Theorems 4.2 and 4.3]{FKL} use compatible prefixes to realize
+analytic sets as sets of limit points of two kinds. We also encode
+branches through compatibility. The specific constraints here arise from
+common products, the two least spectra and the distinction between
+bounded and unbounded sequences of labels.
+
+\section{Necessary conditions}\label{sec:necessary}
+Assume throughout this section that \(S\) is countable. If \(S\setminus C\)
+is finite there are only finitely many supersets of \(C\), so both
+families are empty. Otherwise a bijection \(\N\to S\setminus C\) gives
+a realization by deleting those elements in order. A surjection
+\(Q\to\N\) turns any sequence that changes infinitely often while
+decreasing into an admissible indexed family without changing the spectrum.
+Thus \(\HHs(C)\subseteq\HH_Q(C)\). For the indexed problem the family
+consisting of \(C\) and its single-element extensions realizes \(\pos\).
+
+\begin{lemma}\label{lem:compress}
+For indexed families on a countable \(S\) every admissible realization
+can be reduced to countably many members, preserving the spectrum, the
+intersection and infinite variation.
+\end{lemma}
+\begin{proof}
+Keep countably many distinct members. For each successful \(h\) and each
+\(x\notin C^h\) keep one member \(A\) with \(x\notin A^h\).
+The choices for \(h=1\) keep the intersection equal to \(C\).
+Common extra products witnessing failures remain common after taking a
+subfamily. There are countably many choices, and the subfamily can be
+pulled back along a surjection from any infinite \(Q\).
+\end{proof}
+
+\begin{lemma}\label{lem:analytic}
+Both families are analytic.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:compress}, a witness is a sequence of subsets of \(S\)
+in either case. Its incidence matrix has countably many bits.
+Every condition can be written with countable unions and intersections
+of cylinder conditions and their complements. For example membership
+of \(x\) in \(A_i^h\) is a disjunction over the countably many words
+of length \(h\) and product \(x\), each tested by finitely many bits.
+Range infinitude can be expressed by existence, for each \(k\), of
+\(k\) pairwise distinct rows. Membership of a bit in the proposed
+spectrum is checked in both directions.
+
+For completeness, such countable formulas have closed projections for
+both truth and falsity. Basic tests are clopen. For a countable conjunction
+use one Baire witness per conjunct, interleaving the countably many
+sequences. For a disjunction use its first witness coordinate for the
+chosen index and the rest for a witness at that index. In the discrete
+index topology this relation is closed. Negation exchanges the two
+relations. The incidence bits can themselves be included in a Baire
+witness, with values restricted to a closed binary alphabet. This gives
+the desired projection.
+\end{proof}
+\source{\lc{CountableUpper.lean}, \lc{PolishBridge.lean} and \lc{StandardComplexity.lean}. The last module uses the standard \lc{AnalyticSet} predicate.}
+
+\begin{lemma}\label{lem:least}
+Each nonempty family has a least member.
+\end{lemma}
+\begin{proof}
+In the indexed case take the family of all \(S\setminus\{x\}\) for
+\(x\in S\setminus C\). It has intersection \(C\). Each such set contains
+some member of any other realizing family, since some member omits \(x\).
+Thus every failure for any family is a failure for this one.
+
+For the chain case enumerate \(S\setminus C\) without repetitions and
+delete one element at each step starting from \(S\). For any other
+admissible chain, each of the finitely many deleted elements is absent
+from a sufficiently late term. Hence every term of the deletion chain
+contains some term of the other chain. The same argument about failures
+gives the least spectrum.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+The indexed family has a countable internal approximation whenever it
+is nonempty.
+\end{lemma}
+\begin{proof}
+For a finite list \(L\) of pairs \((h,x)\) with \(h>0\), let
+\[
+ \mathcal A_L=\{B:C\subseteq B\subseteq S,\ x\in B^h
+       \text{ for all }(h,x)\in L\}.
+\]
+If this class has intersection \(C\) and infinitely many distinct
+members, its spectrum belongs to \(\HH_Q(C)\) by
+Lemma~\ref{lem:compress}. Use all such spectra as \(\lad\), a countable
+list since \(S\) is countable.
+
+Given a realization of \(X\), choose a common extra product
+\(x_h\notin C^h\) at every failed order. Put the corresponding pairs
+with \(h<i\) into \(L_i\). The original members all lie in
+\(\mathcal A_{L_i}\), so the intersection and variation conditions hold.
+Increasing \(i\) shrinks the class, which can only enlarge the set of
+common products. Consequently its spectra decrease. They contain
+\(X\) and agree with \(X\) at every positive order below \(i\).
+\end{proof}
+This proves necessity in Theorem~\ref{thm:joint}. The use of finite
+lists preserves the same realizations through every stage and explains
+why the approximations are internal.
+\source{\lc{ProfileNecessary.lean}, \lc{needed_two} and \lc{needed_six}.}
+
+\section{Trees of spectra}\label{sec:tree}
+Assume the nonempty conditions in Theorem~\ref{thm:joint}. Write
+\(N=\min\p\) and \(M=\min\tset\), where least means under inclusion.
+We have \(M\subseteq N\). Our trees consist of finite sequences of
+natural numbers, ordered by initial segment \(\desc\). Two nodes are
+\emph{compatible} if one is an initial segment of the other. A line is
+a set of pairwise compatible nodes. It need not be closed under prefixes.
+
+\begin{lemma}\label{lem:tree}
+For \(\mathcal U=\p\) or \(\mathcal U=\tset\) there is a tree \(D\)
+with labels \(Y_u\) satisfying the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(Y_{\varnothing}=\pos\). Each \(Y_u\in\tset\) contains
+\(\min\mathcal U\), and \(u\desc v\) implies \(Y_v\subseteq Y_u\).
+\item The intersections of labels along infinite branches give
+precisely \(\mathcal U\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let \(B_0,B_1,\ldots\) enumerate a countable internal approximation for
+\(\tset\), repeating members if necessary. Let \(R\) be a closed relation
+on \(\Canto\times\Ba\) projecting to the codes for \(\mathcal U\).
+For the characteristic function of \(X\), a witness \(y\) and an index
+sequence \(i\in\Ba\), impose
+\begin{align*}
+ (\mathbf1_X,y)&\in R,\\
+ B_{i(j+1)}&\subseteq B_{i(j)},\qquad X\subseteq B_{i(j)}
+      &&(j\ge0),\\
+ B_{i(j)}\cap[0,j)&=X\cap[0,j) &&(j\ge0).
+\end{align*}
+The resulting relation is closed. A violation of an inclusion is
+visible from finitely many coordinates, as the \(B_i\) are fixed.
+It still projects to \(\mathcal U\) by \eqref{eq:descending} and
+\(\mathcal U\subseteq\tset\). Code each triple of coordinates by a
+natural number. Form \(D\) from the finite prefixes that have an
+extension satisfying the relation. Every branch satisfies the relation
+by closedness. Label its prefix of length \(j+1\) with \(B_{i(j)}\).
+This uses only the prefix. Every node lies on some branch. Its label
+therefore contains the least member of \(\mathcal U\). Agreement below
+\(j\) identifies each branch intersection with the coded \(X\).
+\end{proof}
+
+For a set \(W\) of nodes define
+\[
+ \merge_D(W)=\{h>0:\text{ for all }u\in W,\ h\in Y_u\}.
+\]
+For the empty set this gives \(\pos\). A nonempty line of bounded lengths
+has a last node and gives its label. An unbounded line has a union that
+is a branch. Every prefix is extended by a member of the line, so the
+intersection is unchanged on passing to the branch. In particular every
+line gives a member of \(\tset\), and every unbounded line gives a member
+of \(\mathcal U\). This is the reason labels at finite nodes of the first
+tree may lie in \(\tset\setminus\p\).
+\source{\lc{Profiles.lean}, \lc{ProfileTree.lean} and \lc{ProfileLine.lean}. In Lean the binary coordinate is read from a natural-number coordinate by a zero versus nonzero test.}
+
+\section{Realizing simultaneous tests by products}\label{sec:semigroup}
+The next lemma separates the associative multiplication from the two
+trees. It also explains the restriction at order 2.
+
+Let \(V\) be a countable set and \(J\) a countable set of labels.
+For each \(h\ge2\) and \(j\in J\), prescribe \(D_{h,j}\subseteq V\)
+and \(E_{h,j}\subseteq V^2\). Pairs have distinct endpoints. For each
+ordered pair \((v,w)\) require
+\begin{equation}\label{eq:pair}
+ \big|\{j:(v,w)\in E_{2,j}\}\big|\le1.
+\end{equation}
+For \(U\subseteq V\), test \((h,j)\) holds if
+\[
+ \fires_{h,j}(U)\quad\Longleftrightarrow\quad
+ U\cap D_{h,j}\ne\varnothing\ \ \text{or}\ \
+ (U\times U)\cap E_{h,j}\ne\varnothing .
+\]
+
+\begin{lemma}[Test realization]\label{lem:realize}
+There is a countable semigroup with an infinite core \(C\) whose
+complement is a copy of \(V\), such that for any nonempty family
+\(A_q=C\cup U_q\) with \(\bigcap_q U_q=\varnothing\) we have
+\begin{equation}\label{eq:test}
+ h\notin\good(\mathbf A)\quad\Longleftrightarrow\quad
+  \exists j\in J\ \forall q\quad\fires_{h,j}(U_q),\qquad h\ge2.
+\end{equation}
+The semigroup satisfies Theorem~\ref{thm:restricted}\textup{(a),(b)}
+except that infinitude of the complement requires \(V\) infinite.
+\end{lemma}
+
+\begin{proof}
+Use letters \(a_v\) for \(v\in V\) and pairwise disjoint alphabets of
+control letters \(s_{h,j},g_{h,j},b_{h,j},p_i\), disjoint also from
+the \(a_v\). Set \(F_n=p_0\cdots p_{n-1}\), with \(F_0\) empty.
+For each output \([h,j]\) declare exactly the following words terminal.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & Condition & Length\\
+\midrule
+\(a_v\,s_{h,j}\,F_{h-2}\) & \(v\in D_{h,j}\), \(h\ge2\) & \(h\)\\
+\(a_v\,a_w\) & \((v,w)\in E_{2,j}\), \(h=2\) & \(2\)\\
+\(a_v\,g_{h,j}\,F_{h-3}\,a_w\) & \((v,w)\in E_{h,j}\), \(h\ge3\) & \(h\)\\
+\(b_{h,j}\,F_{h-2}\) & all \(h\ge3\) & \(h-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row is a shorter representation made entirely of controls.
+Each terminal word has distinct letters. Its output is unique by
+\eqref{eq:pair} and the choice of control alphabets. No terminal word
+is a proper contiguous factor of another. Indeed, the first letter
+of a terminal word can occur in another only at the beginning or the
+last position. Its length is at least 2, and the first two letters
+determine its length.
+
+Call a word valid if it is a contiguous factor of a terminal word.
+The semigroup consists of formal copies of all nonempty words, separate
+symbols for the outputs, and an absorbing zero. For a nonempty word \(W\)
+define \(r(W)\) as its output if terminal, its formal copy if valid and
+nonterminal, and zero otherwise. Multiply two formal copies by applying
+\(r\) to the concatenation. Any product involving an output or zero
+is zero. An invalid word stays invalid in every extension. A terminal
+word becomes invalid in every proper extension. Therefore either
+association of three formal copies gives \(r\) of their concatenation,
+and the other cases give zero. The same reasoning works for any product
+of two or more formal copies.
+
+Let \(C\) consist of everything except the formal single-letter words
+\(a_v\). In particular \(S^2\subseteq C\). An invalid formal word is
+allowed in \(C\), where it has zero product with every element. Formal
+copies of \(p_i\) make \(C\) infinite. If a product repeats a factor,
+it has an output or zero among its factors, or the concatenation repeats
+a letter. In either case it is zero. This proves the algebraic assertions.
+
+Fix \(h\ge2\). A nonzero product of \(h\) factors is obtained from a
+valid word \(W\) split into \(h\) nonempty blocks. Its length is at least
+\(h\). First consider an output \([k,j]\). All its terminal descriptions
+have length at most \(k\), so \(k<h\) is impossible. For \(k>h\), the
+last row of the table can be split into \(h\) blocks, all in \(C\).
+For \(k=h\) we must use one letter per factor and one of the first three
+rows. This yields \([h,j]\) in \(A_q^h\) exactly when
+\(\fires_{h,j}(U_q)\) holds, and never in \(C^h\).
+
+It remains to exclude extra formal words. Such a product has a unique
+spelling \(W\), which is a proper factor of a terminal word. It contains
+at most one vertex letter, at an endpoint. If \(|W|>h\), group
+\(|W|-h+1\) letters at that endpoint into one block and leave the other
+letters as singletons. All blocks are in \(C\). If \(|W|=h\), every
+representation uses the same individual letters. A common product then
+requires all these letters to belong to the intersection \(C\).
+Finally zero belongs to \(C^h\). This proves \eqref{eq:test}.
+\end{proof}
+\source{\lc{DetectorWords.lean}, \lc{DetectorLaw.lean}, \lc{DetectorPowers.lean}, \lc{DetectorProfile.lean} and \lc{DetectorNil.lean}. The formal parameters \(n\) refer to \(h=n+2\).}
+
+\section{Four tests for two trees}\label{sec:rules}
+Use Lemma~\ref{lem:tree} with \(\mathcal U=\p\) to get the first tree
+\(D\), and with \(\mathcal U=\tset\) to get the second tree \(E\).
+Write their labels as \(Y_u\) and \(Z_v\), respectively. The vertex set
+is the disjoint union
+\[
+ V=\{\llb_u:u\in D\}\ \sqcup\ \{\rrb_v:v\in E\}\ \sqcup\
+ \{\gate,\wild\}.
+\]
+The auxiliary vertices \(\gate\) and \(\wild\) will be called the gate
+and the wildcard. For \(U\subseteq V\) write
+\begin{itemize}
+\item \(\clash(U)\) if \(U\) contains a pair of distinct vertices which
+are not compatible left vertices,
+\item \(\strong(U)\) if \(U\) contains at least two distinct vertices
+and meets \(\{\gate,\wild\}\).
+\end{itemize}
+In particular \(\strong(U)\) implies \(\clash(U)\). For each \(h\ge2\)
+use precisely the following tests, omitting any whose order condition
+does not hold. Each row carries a separate label, including the indicated
+node or pair of nodes where applicable.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}p{.222\linewidth}p{.205\linewidth}p{.503\linewidth}@{}}
+\toprule
+Label & Order condition & Test on \(U\)\\
+\midrule
+Global & \(h\notin N\) & \(\clash(U)\)\\
+ & \(h\in N\setminus M\) & \(\strong(U)\)\\
+\addlinespace
+Left node \(u\) & \(h\notin Y_u\) &
+ \(\llb_{u'}\in U\) for some \(u\desc u'\)\\
+Right node \(v\) & \(h\notin Z_v\) &
+ \(\wild\in U\) or \(\{\gate,\rrb_v\}\subseteq U\)\\
+Incompatible \(v,v'\) in \(E\) & \(h\notin M\) &
+ \(\wild\in U\) or \(\{\rrb_v,\rrb_{v'}\}\subseteq U\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The global label uses a single test at each relevant order. For the
+last row take each unordered pair just once. To check
+\eqref{eq:pair}, linearly order the vertices with \(\gate\) before
+all right vertices. Use decreasing ordered pairs for the global test.
+Use increasing ordered pairs for the last two rows. A pair in the third
+row contains \(\gate\), and a pair in the fourth row has two right
+endpoints. This gives at most one label per ordered pair, including at
+order 2. Single-vertex tests have no such restriction, since they may
+use a control letter. Apply Lemma~\ref{lem:realize} to this system.
+The complement of \(C\) is infinite because the trees have infinite
+branches.
+
+\subsection{Which labels persist?}
+Take any family \(A_q=C\cup U_q\) with \(\bigcap_q U_q=\varnothing\).
+Say a test persists when it holds in every \(U_q\). Ignore the order
+column momentarily and let \(L\subseteq D\), \(R\subseteq E\) consist
+of the nodes whose tests persist. Put
+\[
+ \begin{aligned}
+ \mild&:\quad\clash(U_q)\text{ holds for every }q,\\
+ \severe&:\quad\strong(U_q)\text{ holds for every }q
+    \ \text{or some fixed incompatible pair in }E
+       \text{ has a persistent test}.
+ \end{aligned}
+\]
+The pair in the second clause must be fixed through the whole family.
+For \(h\ge2\) equation~\eqref{eq:test} gives
+\begin{equation}\label{eq:formula}
+\begin{aligned}
+ h\notin\good(\mathbf A)\quad\Longleftrightarrow\quad&
+       (h\notin M\ \wedge\ \severe)
+       \ \vee\ (h\notin N\ \wedge\ \mild)\\
+    &{}\vee\ (\exists u\in L\ \ h\notin Y_u)
+       \ \vee\ (\exists v\in R\ \ h\notin Z_v).
+\end{aligned}
+\end{equation}
+For the global test, use \(\strong\Rightarrow\clash\) when
+\(h\notin N\). No condition involving the auxiliary vertices can
+cause failure at \(h\in M\).
+\source{\lc{JointRules.lean}, \lc{JointFiring.lean} and \lc{JointReport.lean}. The two assertions \(\mild,\severe\) are \lc{Wide} and \lc{Severe}.}
+
+\begin{lemma}\label{lem:line}
+If \(\severe\) fails then \(R\) is a line. If \(\mild\) fails then
+\(L\) is a line. When \(R\ne\varnothing\), either \(\mild\) or
+\(L\ne\varnothing\) implies \(\severe\).
+\end{lemma}
+\begin{proof}
+Two incompatible nodes in \(R\) would give a persistent incompatible
+pair. Indeed, every member lacking the wildcard must contain both right
+vertices. If \(\mild\) fails, choose \(U_q\) with no clash. All its
+left vertices lie on one line. Each node of \(L\) has an extension on
+that line, so the nodes of \(L\) are compatible.
+
+Now suppose that \(v\in R\). Each \(U_q\) meets
+\(\{\gate,\wild\}\). If \(\mild\) holds then each has at least two
+distinct vertices. The same follows if \(L\ne\varnothing\), since
+there must also be a left vertex. Thus \(\strong\) persists in
+either case.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{prop}\label{prop:upper}
+Every indexed spectrum with this intersection belongs to \(\tset\).
+Every admissible decreasing spectrum belongs to \(\p\).
+\end{prop}
+\begin{proof}
+For the first assertion use the following cases in the order shown.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Resulting spectrum & Reason\\
+\midrule
+\(\severe\) & \(M\) & All labels contain \(M\).\\
+\(\neg\severe,\ \mild\) & \(N\) & \(R=\varnothing\) and left labels contain \(N\).\\
+\(\neg\severe,\ \neg\mild,\ R\ne\varnothing\) & \(\merge_E(R)\) & \(L=\varnothing\) and \(R\) is a line.\\
+\(\neg\severe,\ \neg\mild,\ R=\varnothing\) & \(\merge_D(L)\) & \(L\) is a line.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row follows from \eqref{eq:formula} and Lemma~\ref{lem:line},
+remembering that order 1 succeeds. All four results are in \(\tset\)
+by inclusion and Section~\ref{sec:tree}.
+
+For a decreasing sequence the gate and wildcard are both eventually
+absent. Thus \(R\) is empty. For each fixed incompatible pair, one of
+its two right vertices is eventually absent as well, so \(\severe\)
+fails. If \(\mild\) holds the answer is \(N\in\p\). Otherwise some
+\(U_i\) has no clash. Each \(U_j\) is infinite, since a finite outside
+set at any stage would permit only finitely many later changes.
+Consequently \(U_i\) consists entirely of left vertices on one line.
+Their lengths are unbounded, as at most one vertex of each length can
+occur on that line. For each \(\llb_u\in U_i\) every later \(U_j\)
+contains an extension of \(u\), and every earlier one contains
+\(\llb_u\). It follows that \(u\in L\). In particular \(L\) is
+unbounded and \(\merge_D(L)\in\p\).
+\end{proof}
+\source{\lc{JointUpper.lean}, \lc{indexed_subset}, and \lc{JointChain.lean}, \lc{chain_subset}.}
+
+\section{Attainment and sharpness}\label{sec:attain}
+\begin{proof}[Completion of the two main theorems]
+For \(X\in\p\) take a branch \(z\) of \(D\) whose label intersection
+is \(X\). Put
+\[
+ U_i=\{\llb_{\cut z j}:j\ge i\},\qquad A_i=C\cup U_i .
+\]
+The outside sets have empty intersection and lose exactly one element
+per step. Here \(\mild,\severe\) both fail, \(R=\varnothing\), and
+\(L\) consists precisely of the prefixes of \(z\). We obtain \(X\).
+
+For \(X\in\tset\) choose a branch \(z\) of \(E\) giving \(X\). Use the
+two disjoint outside sets
+\begin{equation}\label{eq:double}
+ U_0=\{\wild\},\qquad
+ U_1=\{\gate\}\cup\{\rrb_{\cut z j}:j\in\N\}.
+\end{equation}
+The singleton prevents persistence of either global test. The second
+set rules out persistence of each incompatible pair. The right labels
+that persist are exactly those on the branch. No left label has a persistent test. Thus the spectrum is \(X\). This proves the
+inclusion from \(\tset\) to the family of pairs in
+Theorem~\ref{thm:restricted}(d). Conversely the case analysis in
+Proposition~\ref{prop:upper} used only a nonempty family with
+intersection \(C\), so any such pair has spectrum in \(\tset\).
+
+To impose infinite variation, take distinct \(b_n\in S\setminus C\)
+and adjoin all \(S\setminus\{b_n\}\). Each contains at least one member
+of the pair and therefore preserves all common products. It also
+contains \(C\). The resulting countable family has the same spectrum
+and can be indexed by any infinite \(Q\) using a surjection. This
+finishes the nonempty case. For \(\p=\tset=\varnothing\), take a
+countable semigroup with \(C=S\).
+\end{proof}
+\source{\lc{JointLeft.lean}, \lc{unit_realization}, \lc{JointRight.lean}, \lc{exact_indexed}, and \lc{JointNil.lean}, \lc{exact_first}.}
+
+\subsection{The separate range questions}
+\begin{cor}\label{cor:separate}
+Among nonempty families, the range for decreasing sequences consists of
+all analytic subfamilies of \(\Legal\) with a least member. For indexed
+families one must add exactly condition \textup{(iii)} of
+Theorem~\ref{thm:joint}. Every family attainable in the indexed problem
+is attainable simultaneously in both problems.
+\end{cor}
+\begin{proof}
+To prescribe only \(\p\), take \(\tset=\Legal\). This is closed, has least
+member \(\{1\}\), and has a countable internal approximation by spectra
+with finitely many omissions. To prescribe only \(\tset\), take
+\(\p=\tset\).
+\end{proof}
+
+\begin{example}[A closed family that separates the ranges]\label{ex:separate}
+Let \(K\) consist of \(\{1\}\), \(\pos\) and all spectra that choose
+exactly one element from each pair \(\{2i+2,2i+3\}\), \(i\in\N\).
+Here each selector also contains \(1\). This is a closed family, since
+the condition on each pair is clopen. It has both extreme members.
+By Corollary~\ref{cor:separate} it is a possible decreasing family.
+
+It cannot be the indexed family on any countable semigroup. Suppose
+\(B_0,B_1,\ldots\) were an internal approximation. Form a selector
+\(X\) by choosing \(2i+2\) precisely when \(2i+2\notin B_i\).
+Any decreasing approximation to \(X\) must have a term that omits the
+unselected member of the first pair. Such a term contains \(X\), so
+it is neither extreme. Distinct selectors are incomparable. The term
+must equal \(X\), contrary to the diagonal choice.
+\end{example}
+\source{\lc{ProfileClassification.lean} and \lc{ProfileSeparation.lean}, particularly \lc{Selectors.separation}.}
+
+\begin{example}[Failure of union and intersection closure]\label{ex:lattice}
+Take
+\[
+ \p=\tset=\big\{\{1\},\{1,2,3\},\{1,2,4\},\pos\big\}.
+\]
+All conditions hold, using constant approximating sequences. The middle
+two spectra have union \(\{1,2,3,4\}\) and intersection \(\{1,2\}\).
+Neither occurs. This behavior is compatible with the global results
+of \cite{VMT}, where the semigroup can change between targets.
+\end{example}
+
+\source{\lc{ProfileExamples.lean}, \lc{Four.nonclosure}.}
+
+\subsection{Independence of the two complexity bounds}
+An analytic family is \emph{complete analytic} here if every analytic
+subset of \(\Ba\) is the inverse image of its set of codes under some
+continuous map from \(\Ba\) to \(\Canto\). This is the maximum complexity
+under this comparison for the families in Lemma~\ref{lem:analytic}.
+
+\begin{cor}\label{cor:complex}
+There is a complete analytic family \(\mathcal K\) for which the two
+pairs
+\[
+  (\{\pos\},\mathcal K),\qquad
+  (\mathcal K,\Legal)
+\]
+are both possible. Both realizations can meet every restriction in
+Theorem~\ref{thm:restricted}. Even the part of \(\mathcal K\) in which
+all positive even orders succeed is non-Borel.
+\end{cor}
+\begin{proof}
+The integer theorem of \cite{Criteria} gives one prescribed infinite
+\(C_0\subseteq\Z\) for which both families equal a complete analytic
+\(\mathcal K\), with the stated restriction still non-Borel. This family
+is nonempty. Necessity in Theorem~\ref{thm:joint} supplies a least
+element, the full spectrum, and a countable internal approximation.
+The singleton \(\{\pos\}\) is closed and contained in \(\mathcal K\).
+The full family \(\Legal\) contains \(\mathcal K\) and has the
+approximation given in Corollary~\ref{cor:separate}. Apply
+Theorem~\ref{thm:restricted} to the two pairs separately.
+\end{proof}
+
+In the first model every admissible decreasing sequence succeeds at
+every positive order. Nevertheless, even if one fixes the first member
+of a pair as in Theorem~\ref{thm:restricted}(d), the question of which
+spectra can occur remains complete analytic. In the second model the
+indexed question needs only the two elementary tests defining
+\(\Legal\), while the decreasing question is complete analytic.
+The original integer construction and the two models in the corollary
+use different semigroups.
+
+\source{\lc{ProfileCorollaries.lean}, \lc{opposite_complexities}, using \lc{StandardComplexity.lean}, \lc{integer_complexity}. The same file proves \lc{approximation_iff}, relating \eqref{eq:descending} to the finite-coordinate condition used in the tree construction.}
+
+\section{Scope of verification}
+All definitions and both directions of the classification are stated
+for the pointwise products of subsets of an associative semigroup.
+The Lean definitions use \(\N\) for coordinates and explicitly exclude
+\(0\) from spectra. The predicates \lc{Nathanson.H} and
+\lc{Nathanson.Hstar} in \lc{OriginalFormulation.lean} implement the
+range and change conditions separately. In \lc{Profiles.Base},
+analyticity is the mathlib predicate on codes. Membership of
+\lc{Profiles.Internal} includes the full positive spectrum.
+The existential scope of \(S,C\) in \lc{StrongJoint} is outside the
+quantifier over index types. As usual in Lean this last assertion is
+polymorphic in the universe of the index type. The construction
+\lc{Setup.rules} itself has no index-type parameter.
+
+The fixed-semigroup membership problems and the range theorem have
+different uses. The present theorem gives obstructions on a proposed
+complete answer and supplies examples with exactly chosen families.
+It does not select the family for a given multiplication table.
+The companion paper~\cite{Criteria} treats that question and proves
+that a single prescribed subset of \(\Z\) can already give a complete
+analytic family.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Criteria}
+\emph{Intersection spectra with prescribed intersection and their complexity in
+\(\Z\)}, companion manuscript in the same proof archive, file
+\lc{PrescribedIntersections.pdf}.
+\bibitem{Badalov}
+E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group}, manuscript,
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1},
+\href{https://github.com/eliasbadalov/eliasbadalov.github.io/blob/1c041652a26f528239d44cd2958a00b39b43844d/fixed-group-sumset-intersection-spectra.html}{author's page}.
+\bibitem{FKL}
+R.~Filip\'ow, A.~Kwela and P.~Leonetti, \emph{Sets of Ramsey-limit points and IP-limit points},
+\href{https://arxiv.org/abs/2601.12187}{arXiv:2601.12187} (2026).
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 Dec.\ 2026), pp.~1--3.
+\bibitem{VMT}
+W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+\bibitem{Wave}
+\emph{Arbitrary sumset intersection spectra in \(\Z\)}, public proof archive, Wave~55.6,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e78d8b62832c5e3fa0bab2282661d02086fd5939/results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md}{version e78d8b6}.
+\bibitem{Scope}
+SCOPE-Science, \emph{Classification of empty-core integer sumset-intersection spectra}, SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a7a700d7bf71981f88e4fbcd8d485a72188b75a7/2026/11/08/classification-of-empty-core-integer-sumset-intersection-spectra--0fc09945c29e/RESULT.md}{version a7a700d}.
+\bibitem{Jury}
+JuryBu, \emph{Nathanson sumset intersection empty and singleton spectra}, public proof archive, result~292,
+\href{https://github.com/JuryBu/swarm_math/blob/c3f31d24669ed3f1ace28b0e2517220be5019e7f/results/292_nathanson_sumset_intersection_empty_and_singleton_spectra/README.md}{version c3f31d2}.
+\bibitem{Trure}
+TrureTuring, public proof archive,
+\href{https://github.com/the-omega-institute/trureturing/issues/44736}{singleton outline},
+\href{https://github.com/the-omega-institute/trureturing/pull/46403}{Problem~10},
+\href{https://github.com/the-omega-institute/trureturing/blob/d754405f9f4d650084a326f15f01ac50ee195a74/Problems/nathanson-2026-problem14-infinite-spectrum.md}{Problem~14, version d754405}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={All product intersection spectra from one finite symmetric generating set},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Product and sumset intersections}
+\fancyhead[R]{\small\color{muted}A finite generating set}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Ba}{\N^{\N}}
+\newcommand{\Canto}{2^{\N}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\rk}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\len}{\operatorname{lh}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ban}{\mathsf b}
+\newcommand{\req}{\mathsf r}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+All product intersection spectra from\\[2pt]one finite symmetric generating set}\par
+\vspace{7pt}
+\noindent{\large\color{muted}A nonabelian instance of Nathanson's Problems 2 and 6}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+We construct a group \(G\) and a symmetric generating set \(C\) of size \(90\)
+such that every set of positive integers containing \(1\) occurs as the
+spectrum of a strictly decreasing sequence with intersection \(C\).
+At every excluded order \(h\), the intersection of the \(h\)-fold product
+sets contains exactly one point outside \(C^h\). That point depends only
+on \(h\). The construction uses two lights in the lamplighter group to
+control products and two integer coordinates to recover their lengths.
+\par\vspace{6pt}
+\noindent{\small\color{muted}This manuscript accompanies a Lean 4 proof archive.
+It has not undergone external peer review. We make no priority claim.}\par
+
+\section{The fixed intersection}
+Write \(\N=\{0,1,\ldots\}\). For \(h\in\pos\), the set \(A^h\) consists of
+the ordered products of exactly \(h\) elements of \(A\), with repetitions
+allowed. The \emph{spectrum} of a family of subsets of a group with
+intersection \(C=\bigcap_{q\in Q} A_q\) is
+\[
+ H(A_q)=\Bigl\{h\in\pos:C^h=\bigcap_{q\in Q}A_q^h\Bigr\}.
+\]
+Nathanson \cite[pp.~1--3]{Nathanson} fixes the ambient semigroup and \(C\).
+Problem~2 asks for the family \(\HH_Q(C)\) of spectra with a given infinite
+index set \(Q\) and infinitely many distinct members \(A_q\). Problem~6
+asks for the family \(\HHs(C)\) obtained from decreasing sequences with
+infinitely many strict inclusions. We index sequences from zero.
+
+\begin{thm}\label{thm:main}
+Let \(L=(\Z/2\Z)\wr\Z\) be the lamplighter group (restricted wreath
+product) and \(G=L\times\Z^2\). One can choose a symmetric generating set
+\(C\) of \(G\) with \(1_G\in C\) and \(|C|=90\), together with elements
+\(w_h\in G\setminus C^h\) for \(h\ge2\), so that the following holds. For every \(X\subseteq\pos\)
+containing \(1\), there exists a strictly decreasing sequence
+\((A_q)_{q\in\N}\) with intersection \(C\) satisfying
+\begin{equation}\label{eq:profile}
+ \bigcap_{q\in\N} A_q^h =
+ \begin{cases}
+ C^h &\text{if } h\in X,\\
+ C^h\sqcup\{w_h\} &\text{if } h\notin X
+ \end{cases}
+ \qquad(h\in\pos).
+\end{equation}
+Here \(\sqcup\) denotes disjoint union. The same formula holds for a family with infinitely many distinct members
+on any given infinite index set \(Q\). Consequently
+\(\HH_Q(C)=\HHs(C)=\{X\subseteq\pos:1\in X\}\).
+\end{thm}
+
+Van Doorn, Monticone and Tang \cite{VMT} determined the global spectra
+when the semigroup can vary. Badalov \cite{Badalov} realizes all these
+spectra with one common intersection in each infinite abelian group,
+and hence inside groups containing such a subgroup. His construction
+uses an infinite intersection. For a nonempty finite intersection in an
+abelian group every spectrum is finite or cofinite, as proved in the
+accompanying archive. In our nonabelian group, Theorem~\ref{thm:main}
+realizes the set of positive odd integers, which is neither finite nor cofinite.
+For general criteria with a prescribed intersection see \cite{Companion}.
+\source{\lc{NoncommMain.lean}, \lc{problem_two_fixed} and \lc{problem_six_fixed}.
+The abelian restriction is \lc{AbelianSpectra.positive_shape}.}
+
+\newpage
+\section{Two illuminated sites}
+A state in \(L\) is a pair \((p,f)\), where \(p\in\Z\) is the current
+position and \(f:\Z\to\Z/2\Z\) has finite support. A lamp at \(i\) is on
+when \(f(i)=1\). Write \(\delta_i\) for the indicator of \(i\). Multiplication
+is given by
+\[
+ (p,f)(r,g)=(p+r,f+g(\,\cdot-p)).
+\]
+Take the generating set
+\[
+ B=\{(d,a\delta_0+b\delta_d): -2\le d\le2,\ d\in\Z,\ a,b\in\Z/2\Z\}.
+\]
+Right multiplication allows a switch at departure, a move of at most
+two units and a switch at arrival. Both switches are optional. Reversing
+a move exchanges the switches, so \(B=B^{-1}\). The identity lies in
+\(B\), and we can reach any state by visiting its lit sites and then its
+final position. Moving one unit and switching a lamp do not commute.
+Each nonzero displacement gives four elements and zero gives two.
+We take the following set of integer pairs and the corresponding generating set.
+\[
+ D=\{(0,0),(\pm1,0),(0,\pm1)\},\qquad C=B\times D.
+\]
+Thus \(C\) is symmetric and has \(18\cdot5=90\) elements. Both \(B\) and
+\(D\) contain the identity of their respective groups, so \(C\) generates
+\(G\). Since each move and each integer pair can be chosen independently,
+\(C^h=B^h\times hD\), where \(hD\) consists of sums of \(h\) elements of \(D\).
+
+Cleary and Taback \cite{CT} studied dead ends in lamplighter groups,
+elements whose shortest word length cannot increase after one more move.
+We need such elements at every length \(h+1\) and an estimate for their
+pairwise products. For \(h\ge2\) set
+\[
+ v_h=(0,\delta_{-1}+\delta_{h-1}),\qquad w_h=(v_h,0,0).
+\]
+
+\begin{lemma}\label{lem:visits}
+For \(h,k\ge2\),
+\[
+ v_h\notin B^h,\qquad v_h B\cup Bv_h\subseteq B^{h+1},
+ \qquad v_hv_k\in B^{h+k}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(r(s)=\lceil |s|/2\rceil\). A displacement \(s\) requires
+\(r(s)\) moves. With prescribed switches at both ends one can use
+\(\max(1,r(s))\) moves, allowing a stationary move when \(s=0\).
+Since \(1_L\in B\), we may pad shorter words to the required length.
+
+A path for \(v_h\) must start and finish at zero and visit both sites.
+Either order of visits costs at least \(1+r(h)+r(h-1)=h+1\) moves,
+and the three direct legs attain this bound. To realize \(v_h b\)
+for a move \(b\) with displacement \(d\), use the following waypoints.
+\[
+ \begin{array}{c@{\qquad}l@{\qquad}l}
+ d\ge0 & 0\to-1\to h-1\to d & \text{last leg costs at most }r(h-1),\\
+ d<0   & 0\to h-1\to-1\to d & \text{last leg costs at most }1.
+ \end{array}
+\]
+Indeed \(|d-(h-1)|\le h-1\) in the first case and \(|d+1|\le1\) in
+the second. Switch at both interior waypoints and perform the switches
+of \(b\) at the initial and final positions. This costs at most \(h+1\)
+moves even for coincident waypoints. Inversion gives the left-hand
+estimate because \(v_h^{-1}=v_h\).
+
+In \(v_hv_k\) the switches at \(-1\) cancel. Follow \(0,h-1,k-1,0\),
+switching at both interior waypoints. If \(h=k\) the product is the
+identity. Otherwise the number of moves satisfies
+\[
+ r(h-1)+r(k-h)+r(k-1)\le \frac{h+|k-h|+1+k}{2}\le h+k.\qedhere
+\]
+\end{proof}
+\source{\lc{NLight.lean}, \lc{NoncommRoute.lean}, \lc{NoncommVisits.lean}
+and \lc{NoncommGroup.lean}. Finiteness, symmetry and generation are formalized.
+The count \(90\) is the direct enumeration above.}
+
+\newpage
+\section{Recovering the number of factors}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(X\) as in the theorem. Choose \(m_n\ge2\) so that each integer
+at least two occurs infinitely often. Let \(t_0=4\) and \(t_{n+1}=t_n^3\).
+For \(n\in\N\) define
+\[
+ u_n=(1_L,1,t_n),\qquad
+ z_n=(v_{m_n},1-m_n,(1-m_n)t_n).
+\]
+For each \(q\in\N\) put
+\[
+ A_q=C\cup\{u_n:n\ge q\}\cup\{z_n:n\ge q,\ m_n\notin X\}.
+\]
+The sequence decreases strictly since \(u_q\) disappears at step \(q+1\).
+Indeed \(t_q>1\), the \(t_n\) increase strictly, and every \(z_n\)
+has negative first integer coordinate. Certainly \(C^h\subseteq A_q^h\).
+If \(h\notin X\), choose \(n\ge q\) with \(m_n=h\). Then
+\(u_n^{h-1}z_n=w_h\), which lies outside \(C^h\) by Lemma~\ref{lem:visits}.
+
+For the converse, fix \(h\ge1\) and \((g,a,b)\in\bigcap_q A_q^h\).
+For any \(q\), take a representation in \(A_q^h\). Assign weights
+\(1,0,m_n\) to a factor in \(C\), a factor \(u_n\) and a factor \(z_n\),
+respectively. Write \(k\) for the total weight and \((i,j)\) for the
+sum of the integer coordinates of the factors from \(C\).
+Then
+\begin{equation}\label{eq:marks}
+ a-i+k=h,\qquad 2^q\mid (b-j),\qquad 3^q\mid \bigl((b-j)-(a-i)\bigr).
+\end{equation}
+Indeed each auxiliary factor has integer coordinates \((s,st_n)\)
+and weight \(1-s\). For \(n\ge q\), \(2^q\mid t_n\) and \(3^q\mid (t_n-1)\).
+The stronger exponents \(n+1\) follow by induction from \(t_0=4\),
+since cubing triples the exponent of two and \(t_n^2+t_n+1\) is divisible
+by three when \(t_n\equiv1\pmod3\).
+
+Padding with zeros gives \((i,j)\in hD\), a finite set. Choose \(q\)
+so large that the two moduli in \eqref{eq:marks} exceed the absolute
+values of the corresponding dividends for every \((i,j)\in hD\).
+Both dividends vanish, so \((a,b)=(i,j)\) and \(k=h\).
+
+Project this representation onto \(L\) and delete the factors \(u_n\).
+Each factor from \(C\) gives an ordinary letter of \(B\). If such a letter
+occurs, start with it and extend the block in either direction. A block
+in \(B^r\), \(r\ge1\),
+can absorb an adjacent \(v_m\) into \(B^{r+m}\) by applying
+Lemma~\ref{lem:visits} to its boundary letter. An adjacent ordinary letter gives a block in \(B^{r+1}\). If there are no ordinary letters but at least
+two \(v_m\)'s, the pair estimate starts the same process. In all these
+cases \(g\in B^h\), giving \((g,a,b)\in C^h\).
+
+Since \(k=h>0\), the only remaining case is a single \(v_{m_n}\) with no
+ordinary letters. Then \(m_n=h\notin X\) and \((a,b)=(i,j)=(0,0)\).
+This gives exactly \(w_h\), proving \eqref{eq:profile}. Order one gives
+the claimed intersection. Pulling the sequence back along a surjection
+\(Q\to\N\) preserves its infinite range and every intersection. Finally
+order one belongs to every spectrum.
+\end{proof}
+\source{\lc{UniversalConstruction.lean}, \lc{NoncommExact.lean} (\lc{exact_stage}),
+\lc{NoncommMain.lean} (\lc{family_strict}, \lc{family_core}, \lc{family_spectrum},
+\lc{unique_extra}, \lc{indexed_exact}).}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{Badalov} E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group},
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1} (2026).
+\bibitem{CT} S.~Cleary and J.~Taback, \emph{Dead end words in lamplighter groups and other wreath products},
+Q.~J.~Math. \textbf{56} (2005), 165--178, \href{https://arxiv.org/abs/math/0309344}{arXiv:math/0309344}.
+\bibitem{VMT} W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+\bibitem{Nathanson} M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (2026), pp.~1--3.
+\bibitem{Companion} \emph{Intersection spectra with prescribed intersection and their complexity in \(\Z\)},
+companion research draft, \lc{PrescribedIntersections.tex} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,96 @@
+Python 3.15.2
+{
+  "direct_cyclic_prefixes": 4824,
+  "direct_integer_prefixes": 1016,
+  "direct_product_prefixes": 1152,
+  "direct_six": 16,
+  "four_point_formula": 1022,
+  "integer_horizons": 127,
+  "interval_formula": 768,
+  "six_point_profiles": 32,
+  "tail_and_legality": 12
+}
+PASS numerical comparisons 8969
+Finite groups, all orders: 297
+Rank one, through the strip horizon: 384
+Planar unit square, through the coordinate bound: 8
+Rank two and three, through at least 9: 384
+Explicit product families, all orders: 4
+Negative, redundant or torsion coordinates, through at least 12: 5
+Independent short-word test, all orders: 7
+PASS toric
+e = 2   C = [(0, 0), (1, 0), (7, 1), (9, 1), (18, 1), (19, 0)]
+shift = (0, 0)   free scales = (1, 1)
+N = 5   method = span
+Every admissible tail has no return to success after a failure from N onwards.
+prefix    P6 P2 max
+10000      1  1  1
+10001      1  1  1
+10010      1  1  1
+10011      1  1  1
+10100      0  1  1
+10101      0  1  1
+10110      0  0  1
+10111      0  0  1
+11000      1  1  1
+11001      1  1  1
+11010      1  1  1
+11011      1  1  1
+11100      1  1  1
+11101      1  1  1
+11110      1  1  1
+11111      1  1  1
+counts    12  14  16
+e = 2   C = [(0, 0, 0), (1, 0, 0), (7, 1, 0), (9, 1, 0), (18, 1, 0), (19, 0, 0)]
+shift = (0, 0, 0)   free scales = (1, 1, 1)
+N = 5   method = span
+Every admissible tail has no return to success after a failure from N onwards.
+prefix    P6 P2 max
+10000      1  1  1
+10001      1  1  1
+10010      1  1  1
+10011      1  1  1
+10100      0  1  1
+10101      0  1  1
+10110      0  1  1
+10111      0  1  1
+11000      1  1  1
+11001      1  1  1
+11010      1  1  1
+11011      1  1  1
+11100      1  1  1
+11101      1  1  1
+11110      1  1  1
+11111      1  1  1
+counts    12  16  16
+e = 0   C = [(0,), (5,), (8,), (17,), (18,), (21,)]
+shift = (0,)   free scales = (1,)
+N = 5   method = strip
+Every admissible tail has no return to success after a failure from N onwards.
+prefix    P6 P2 max
+10000      1  1  1
+10001      1  1  1
+10010      1  1  1
+10011      1  1  1
+10100      1  1  1
+10101      1  1  1
+10110      0  0  0
+10111      0  0  0
+11000      1  1  1
+11001      1  1  1
+11010      1  1  1
+11011      1  1  1
+11100      1  1  1
+11101      1  1  1
+11110      1  1  1
+11111      1  1  1
+counts    14  14  14
+e = 0   C = [(0,), (23,), (33,), (42,), (48,), (65,), (84,), (87,), (110,), (117,), (129,)]
+shift = (0,)   free scales = (1,)
+N = 8   method = strip
+Every admissible tail has no return to success after a failure from N onwards.
+P6 NO
+P2 NO
+max NO
+limitation = no_additive_choice
+PASS python3 -m doctest toric.py

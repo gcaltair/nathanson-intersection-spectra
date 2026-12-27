@@ -1,0 +1,1241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={How many sets are needed to realize an intersection spectrum?},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Intersection spectra}
+\fancyhead[R]{\small\color{muted}Index cardinals}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Ba}{\N^{\N}}
+\newcommand{\Canto}{2^{\N}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\rk}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\len}{\operatorname{lh}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ban}{\mathsf b}
+\newcommand{\req}{\mathsf r}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newcommand{\Legal}{\mathcal L}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\cm}{\operatorname{cov}(\mathcal M)}
+\newcommand{\ed}{\mathfrak d_{\ne^*}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\St}{\operatorname{Thin}}
+\newcommand{\gen}{\operatorname{code}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\act}{\operatorname{Act}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\pre}{\mathord{\upharpoonright}}
+\newcommand{\sig}[1]{\boldsymbol{\Sigma}^1_{#1}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+How many sets are needed to realize\\[2pt]an intersection spectrum?}\par
+\vspace{7pt}
+\noindent{\large\color{muted}Index cardinals and the two prescribed-intersection problems}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+Fix a semigroup \(S\) and an intersection \(C\). For a family of subsets
+with intersection \(C\), record every positive order at which taking
+products commutes with intersection. We bound the number of sets needed
+to realize such a spectrum in terms of \(C\), its complement and the
+failed orders. With just countably many elements outside \(C\), a
+spectrum can require continuum many sets. In another example the family
+of attainable spectra changes from complete coanalytic to all spectra
+containing \(1\) exactly at the covering number for category. Further,
+every nested pair of subsets of Baire space occurs as the inverse images
+of the decreasing and countably indexed families under one fixed
+continuous injection. All positive even orders succeed in its image.
+We give explicit multiplication laws and classify the entire families for
+the examples. Lean~4 verifies these results with the cardinal in its
+eventually different formulation. A separate proof on paper gives
+sharp projective bounds for Polish semigroups.
+\par\vspace{6pt}
+\noindent{\small\color{muted}Research draft for independent checking. No claim of historical priority or external peer review is made.}\par
+
+\section{Setting and results}\label{sec:start}
+Let \(A^h\) be the set of products in order of exactly \(h\) elements
+of a subset \(A\) of a semigroup \(S\), allowing repetition. Write
+\(\N=\{0,1,\ldots\}\) and \(\pos=\{1,2,\ldots\}\).
+For an infinite set \(Q\) and a prescribed \(C\subseteq S\), set
+\[
+  \Sp(\mathbf A)=\left\{h\in\pos:C^h=\bigcap_{q\in Q} A_q^h\right\},
+  \qquad C=\bigcap_{q\in Q} A_q.
+\]
+Members of \(\Sp(\mathbf A)\) \emph{succeed}, and other positive orders
+\emph{fail}. We call \(C\) the core. Nathanson's Problems~2 and~6
+\cite[pp.~1--3]{Nathanson} ask for the following two families at a
+given semigroup and core.
+\begin{align*}
+ \HH_Q(C)&=\{\Sp(\mathbf A): \textstyle\bigcap_q A_q=C,\
+             \{A_q:q\in Q\}\text{ infinite}\},\\
+ \HHs(C)&=\{\Sp(\mathbf A): A_0\supseteq A_1\supseteq\cdots,\
+    \textstyle\bigcap_q A_q=C,\ A_{q+1}\ne A_q\text{ infinitely often}\}.
+\end{align*}
+Both definitions permit repetitions. We allow the empty set as a
+member in the first definition and examine the other convention in
+Section~\ref{sec:empty}. The decreasing problem was numbered~5 in
+the earlier versions. Put \(\Legal=\{X\subseteq\pos:1\in X\}\).
+Always \(\HHs(C)\subseteq\HH_{\N}(C)\subseteq\HH_Q(C)\subseteq\Legal\),
+using a surjection onto \(\N\) for the second inclusion.
+
+\subsection{What can change with the index cardinal?}
+If a spectrum can occur at all, Theorem~\ref{thm:compression} supplies
+two upper bounds on the least infinite index cardinal needed to realize it.
+The first bound is \(\max(\aleph_0,|C|)\). The second is
+\(\max(\aleph_0,|S\setminus C|^{|\pos\setminus X|})\).
+A countable core makes \(\HH_Q(C)\) independent of \(|Q|\).
+Corollary~\ref{cor:exact} determines the sharp bound for every
+individual spectrum when both cardinalities are infinite.
+
+Let \(\B=\Ba\) be Baire space. We use the product topologies of discrete
+spaces and identify spectra with elements of \(2^\N\), giving coordinate
+zero the value zero. An analytic subset of either space is a projection
+of a closed set with auxiliary space \(\B\). A coanalytic set is the
+complement of an analytic set. A coanalytic set is \emph{complete} here if
+each coanalytic subset of \(\B\) is its inverse image under a continuous
+map. Let \(\EE=\{X:2k+2\in X\text{ for all }k\in\N\}\).
+Write \(\cm\) for the least cardinality of a cover of the real line
+by meager sets, that is, countable unions of nowhere dense sets.
+
+\begin{thm}[A change at the covering number]\label{thm:main}
+There exist \(S,C\) with \(S\setminus C\) countably infinite for which
+\(\HHs(C)\) and \(\EE\cap\HHs(C)\) are complete coanalytic. For every
+infinite \(Q\),
+\[
+ \HH_Q(C)=
+ \begin{cases}
+ \HHs(C),& |Q|<\cm,\\
+ \Legal,& |Q|\ge\cm.
+ \end{cases}
+\]
+In particular \(\HH_\N(C)=\HHs(C)\). The same example admits a
+zero-dimensional Polish topology with continuous multiplication and a
+clopen core.
+\end{thm}
+This example has a direct description by finite strings. There is no
+variable set-theoretic parameter in its law. The identification of
+the cardinal with \(\cm\) uses the classical theorem recalled in
+Section~\ref{sec:avoid}. The topological assertion concerns an optional
+topology on the semigroup itself.
+
+\begin{thm}[Two inverse images]\label{thm:pair}
+There is one continuous injection \(x\mapsto X_x\) from \(\B\) into
+\(\Legal\cap\EE\) with the following property. For any
+\(P\subseteq T\subseteq\B\) there is a semigroup and core \(S,C\)
+with countably infinite \(S\setminus C\) for which
+\begin{align*}
+ X_x\in\HHs(C)&\iff x\in P,\\
+ X_x\in\HH_Q(C)&\iff x\in T\text{ or }|Q|\ge\cm
+\end{align*}
+simultaneously for all \(x\) and all infinite \(Q\).
+\end{thm}
+The inclusion \(P\subseteq T\) is necessary when the indexed family
+uses \(Q=\N\). No definability assumption on \(P,T\) is needed.
+The law may depend on both sets. We also give an example in which the
+two families for countable indices coincide and neither this common
+family nor its complement is analytic.
+
+\begin{thm}[Prescribed thresholds]\label{thm:labels}
+For the very same targets \(X_x\), prescribe arbitrary subsets
+\(W_x\subseteq\B\), one for each \(x\in\B\). There is a semigroup and
+core \(S,C\) with countably infinite \(S\setminus C\) such that
+\[
+ X_x\in\HH_Q(C)\quad\Longleftrightarrow\quad |W_x|\le |Q|
+\]
+for all \(x\) and all infinite \(Q\). In this construction
+\(\HHs(C)=\{X\in\Legal:2\notin X\}\).
+\end{thm}
+In all three results \(S^2\subseteq C\) and every product containing a
+repeated factor is zero. Every superset of \(C\) is consequently a
+two-sided ideal. Section~\ref{sec:sharp} gives commutative versions
+and exact complexity bounds under topological assumptions.
+
+\subsection{Context}
+Van Doorn, Monticone and Tang \cite[Theorems 1.1 and 1.2]{VMT} determine
+the global spectra when the semigroup can be chosen for the individual
+spectrum. Their general-family convention allows two members. Their
+Section~3 uses words, truncation and deletion for one missing order.
+Badalov \cite{Badalov} constructs, in each infinite abelian group,
+one core for which every \(X\in\Legal\) is realizable by a decreasing
+sequence. Specific integer cases with empty or singleton intersection
+and constructions over the nonnegative integers have also appeared in
+public archives \cite{Scope,Jury,Trure}. In our examples a single
+choice of \(S,C\) must both realize and exclude specified spectra as
+the number of indices varies.
+
+The companion papers \cite{Criteria,Joint} give general membership
+criteria, a complete analytic example in the integers, and a joint
+range theorem for countable semigroups. For any countable semigroup
+both families are analytic. Indeed, by the first bound one may use
+a sequence in either problem. The witness is then a countable array
+of membership bits. Each product test is a countable union over finite
+words, and the remaining conditions are Borel. Projecting gives the
+analytic bound. Theorems~\ref{thm:main} and~\ref{thm:pair} show exactly
+why counting just the outside letters is insufficient for that argument.
+The difficulty is the size of the class of possible common extra products.
+
+\section{Two cardinal bounds}\label{sec:compression}
+Write \(D=S\setminus C\) and \(M=\pos\setminus X\). If \(D\) is finite,
+there are only finitely many supersets of \(C\), so both families
+are empty. Suppose \(D\) is infinite.
+
+\begin{lemma}[Adding members]\label{lem:augment}
+If a nonempty family of at most \(|Q|\) sets has intersection \(C\) and
+spectrum \(X\), then \(X\in\HH_Q(C)\).
+\end{lemma}
+\begin{proof}
+Choose pairwise distinct \(d_n\in D\). Adjoin the sets
+\(S\setminus\{d_n\}\) to the given family. Each contains some original
+member because \(d_n\) is missing from the intersection. Thus no common
+product is lost, and adding members cannot create one. The enlarged
+family has infinitely many different members and still has size at
+most \(|Q|\). Pull it back along a surjection from \(Q\).
+\end{proof}
+
+For an order \(k\in X\) and \(y\notin C^k\), call \((k,y)\) a test.
+For each \(h\in M\) choose \(w_h\notin C^h\). A selection consists
+of one word \(L_h\) of length \(h\) and product \(w_h\) for each
+\(h\in M\). Put
+\[
+ B(L)=C\cup\bigcup_{h\in M}\{\text{letters of }L_h\}.
+\]
+Say that \(X\) passes the \emph{individual tests} if the \(w_h\) can
+be fixed so that for each test \((k,y)\) there is some selection \(L\)
+with \(y\notin B(L)^k\). The same witnesses \(w_h\) are used throughout.
+A selection may depend on the test. Equivalently each individual test
+has no finite-word obstruction in the sense of \cite[\S3]{Criteria}.
+
+\begin{thm}[Compression]\label{thm:compression}
+For \(X\in\Legal\) and \(D\) infinite, realizability for some infinite
+index set is equivalent to passing the individual tests. If the tests
+pass then \(X\in\HH_Q(C)\) whenever
+\begin{equation}\label{eq:bounds}
+ |Q|\ \ge\
+ \min\left\{\max(\aleph_0,|C|),\
+              \max(\aleph_0,|D|^{|M|})\right\}.
+\end{equation}
+\end{thm}
+\begin{proof}
+From a realizing family choose \(w_h\) in the common \(h\)-fold product
+outside \(C^h\) at each failed order. For each test some member avoids
+\(y\) at order \(k\). Choose all its words for the \(w_h\) inside that
+member. This proves necessity.
+
+Conversely choose one selection per test. The resulting sets \(B(L)\)
+keep the chosen products common. They eliminate every unwanted product
+at successful orders, and the tests at order 1 force intersection \(C\).
+There is at least one test since \(D\ne\varnothing\).
+
+For the first bound keep just one selection \(L^0\) to begin with.
+Only tests \((k,y)\) with \(y\in B(L^0)^k\) remain to be dealt with.
+The letters of \(B(L^0)\) consist of \(C\) together with at most
+countably many more, and their finite words number at most
+\(\max(\aleph_0,|C|)\). Each remaining test can be handled by one
+further selection. Apply Lemma~\ref{lem:augment}.
+
+For the second bound encode each selection by the lists obtained by
+erasing the letters of \(C\) from each \(L_h\). Identical codes give
+identical sets \(B(L)\). The number of lists over the infinite set
+\(D\) is \(|D|\). Thus \(|D|^{|M|}\) representatives suffice, with
+the usual value 1 when \(M=\varnothing\). Again apply
+Lemma~\ref{lem:augment}.
+\end{proof}
+When \(M\) is finite, a countable \(D\) is enough for independence of
+the infinite index cardinal. For infinitely many failures the same
+\(D\) can require \(|\N^\N|\) members, as we show in
+Corollary~\ref{cor:countable}.
+\source{\lc{IndexedSpectra.lean}, \lc{General.Realizes.extend}, \lc{private_colors} and \lc{large_index}. In \lc{CardinalRoom.lean} see \lc{room_iff}, \lc{singleton_criterion}, \lc{core_bound}, \lc{outside_bound} and \lc{finite_outside_bound}. Cardinal comparisons use embeddings between types.}
+
+\subsection{Empty members}\label{sec:empty}
+The abstract of \cite{Nathanson} mentions nonempty subsets, while
+Section~1 defines families using subsets of \(S\). We also determine
+the effect of requiring every member to be nonempty. A decreasing sequence with infinitely many changes
+automatically meets that requirement.
+
+\begin{prop}\label{prop:nonempty}
+For an infinite \(Q\), the full spectrum \(\pos\) belongs to
+\(\HH_Q(C)\) exactly when \(D\) is infinite. Requiring every member
+to be nonempty can change the answer only at \(C=\varnothing\) and
+\(X=\pos\). In that case the full spectrum is possible with nonempty
+members exactly when \(S\) is infinite and each map \(a\mapsto a^h\),
+\(h\ge1\), is nonconstant.
+\end{prop}
+\begin{proof}
+For the first assertion start with \(C\) itself and apply
+Lemma~\ref{lem:augment}. An empty member forces empty intersection
+and success at every order. If all members are nonempty, a constant
+diagonal product \(a^h\) would belong to every \(h\)-fold product,
+contradicting success at \(h\) with empty core.
+
+Conversely choose distinct \(a_n\in S\) for \(n\in\N\), and for each
+\(h\ge1\) choose \(b_h\) with \(b_h^h\ne a_0^h\). Use the singletons
+of the \(a_n\) and the \(b_h\), repeating as necessary on \(Q\).
+At every positive order two of their product sets are disjoint.
+\end{proof}
+\source{\lc{CardinalRoom.lean}, \lc{top_data}, \lc{failed_nonempty}, \lc{all_singletons}, \lc{top_empty_iff}, \lc{problem_two_nonempty} and \lc{chain_has_members}.}
+
+\section{How a product detects the presence of a letter}\label{sec:law}
+We give the unary case of a word construction from \cite{Joint}.
+No countability of the label set is needed. Examples through Section~\ref{sec:coanalytic} use only this case.
+
+\begin{lemma}[Incidence construction]\label{lem:law}
+Let \(V,J\) be nonempty sets. For every \(h\ge2\), \(j\in J\) specify
+a subset \(D_{h,j}\subseteq V\). There are a semigroup \(S\), a core
+\(C\) and a bijection \(v\mapsto a_v\) from \(V\) to \(S\setminus C\)
+such that for any nonempty indexed family with intersection \(C\),
+writing \(U_q=\{v:a_v\in A_q\}\), one has
+\begin{equation}\label{eq:fires}
+ h\notin\Sp(\mathbf A)\quad\Longleftrightarrow\quad
+ \exists j\in J\ \forall q\quad U_q\cap D_{h,j}\ne\varnothing
+ \qquad(h\ge2).
+\end{equation}
+One has \(S^2\subseteq C\), and every product with a repeated
+factor equals an absorbing zero.
+\end{lemma}
+\begin{proof}
+Use distinct letters \(a_v,s_{h,j},b_{h,j},p_i\) of four disjoint
+types, where \(i\in\N\), \(h\ge2\) for \(s\), and \(h\ge3\) for \(b\).
+Write \(F_n=p_0p_1\cdots p_{n-1}\), allowing the empty string \(F_0\).
+For an output symbol \([h,j]\) declare the following words terminal.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & Condition & Length\\
+\midrule
+\(a_v s_{h,j}F_{h-2}\) & \(h\ge2,\ v\in D_{h,j}\) & \(h\)\\
+\(b_{h,j}F_{h-2}\) & \(h\ge3\) & \(h-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A word is valid if it is a contiguous factor of a terminal word.
+No terminal word is a proper factor of another. The first letter
+forces a factor to start at the beginning, and the control letter
+fixes its total length.
+
+Take all nonempty words as formal symbols, including invalid words,
+and adjoin the distinct outputs and a zero. Let \(\rho(W)\) be the
+associated output if \(W\) is terminal, the word symbol itself if it
+is valid and nonterminal, and zero otherwise. Multiply two word
+symbols by applying \(\rho\) to their concatenation. Any product of
+two factors involving an output or zero is zero. An invalid word
+remains invalid on extension, and every proper extension of a terminal
+word is invalid. Hence both associations of three word symbols give
+\(\rho\) of the full concatenation. All remaining cases give zero.
+This proves associativity and also gives the product rule for two or
+more word symbols.
+
+Remove only the one-letter symbols \(a_v\) to obtain \(C\). No product
+of two factors is a one-letter symbol. Each terminal word has no
+repeated letters, so a repeated factor forces zero.
+
+Fix \(h\ge2\). Nonzero products of \(h\) factors come from valid words
+split into \(h\) nonempty blocks. An output \([k,j]\) with \(k<h\)
+is impossible by length. If \(k>h\), split the shorter terminal
+word into \(h\) blocks in \(C\). At \(k=h\) only the longer word,
+taken one letter at a time, works. The output is absent from \(C^h\)
+and belongs to \(A_q^h\) exactly when \(U_q\) meets \(D_{h,j}\).
+
+A common product that is a word symbol has a unique spelling \(W\).
+It contains at most one letter \(a_v\), necessarily first. If
+\(|W|>h\), combine its first \(|W|-h+1\) letters into one block and
+leave the others alone. All blocks belong to \(C\). If \(|W|=h\),
+every representation uses the same individual letters, which therefore
+belong to \(C\). Finally zero belongs to \(C^h\). The only possible
+extra common products are thus the outputs in \eqref{eq:fires}.
+\end{proof}
+The outside sets \(U_q\) can be specified arbitrarily subject to
+\(\bigcap_q U_q=\varnothing\), by putting
+\(A_q=C\cup\{a_v:v\in U_q\}\). For the indexed problem we can use
+Lemma~\ref{lem:augment} when the range is small. For the decreasing
+problem we will arrange strict change directly.
+\source{\lc{DetectorWords.lean}, \lc{DetectorLaw.lean}, \lc{DetectorPowers.lean}, \lc{DetectorProfile.lean}, \lc{DetectorNil.lean}. In \lc{Detector.Rules} we take the pair predicate constantly false. Unused control letters do not affect the calculation.}
+
+\subsection{A common arrangement of the rows}
+In both constructions take \(V=\N\times I\) with \(I\) infinite.
+Write \(R_n=\{n\}\times I\) and for every \(j\in J\) put
+\(D_{n+3,j}=R_n\). Given \(X\in\Legal\), define
+\[
+ F_X=\{n\in\N:n+3\notin X\}.
+\]
+For a realizing family, the rows in \(F_X\) are exactly those met
+by \emph{every} \(U_q\). The only remaining freedom in the law is the
+choice of \(D_{2,j}\). Success at 2 says that for every \(j\) some
+\(U_q\) misses \(D_{2,j}\).
+
+\section{Thresholds from restrictions of functions}\label{sec:restrictions}
+Let \(R\subseteq I^\N\) contain two functions \(f_0,f_1\) with
+\(f_0(n)\ne f_1(n)\) for every \(n\). Set \(J=R\) and take
+\[
+ D_{2,f}=\{(n,i):i\ne f(n)\}.
+\]
+Avoiding \(D_{2,f}\) means lying on the graph of \(f\).
+For \(F\subseteq\N\) let \(R\pre F=\{f\pre F:f\in R\}\).
+Denote the resulting core by \(C_R\).
+
+\begin{thm}[Complete formulas for the graph construction]\label{thm:projection}
+For every \(X\in\Legal\) and every infinite \(Q\),
+\begin{align*}
+ X\in\HH_Q(C_R)&\iff 2\notin X\quad\text{or}\quad |R\pre F_X|\le |Q|,\\
+ X\in\HHs(C_R)&\iff 2\notin X .
+\end{align*}
+\end{thm}
+\begin{proof}
+Suppose 2 succeeds. For each \(f\in R\) there is a member whose
+outside set lies on its graph. That set meets every row in \(F_X\).
+Two functions differing on \(F_X\) must use different members.
+Choosing representatives proves the lower bound. Conversely, take
+as outside sets the graphs of all distinct restrictions to \(F_X\).
+Their intersection is empty by \(f_0,f_1\). They meet exactly the
+required rows and each test at order 2 is avoided by one of them.
+This also works for \(F_X=\varnothing\). Apply
+Lemma~\ref{lem:augment}.
+
+If a decreasing sequence succeeded at 2, one sufficiently late
+outside set would lie on both disjoint graphs of \(f_0,f_1\). It
+would be empty and all later terms would equal \(C_R\), a contradiction.
+
+For \(2\notin X\) it remains to give a strictly decreasing realization.
+Choose distinct \(i_k\in I\), and a map \(s:\N\to\N\) visiting each
+number infinitely often. Put \(n_k=s(k)\) when \(s(k)\in F_X\) and
+\(n_k=k\) otherwise. Take
+\[
+ U_q=\{(n_k,i_k): k\ge q\}.
+\]
+Each step deletes one letter. Each required row is visited infinitely
+often, and every other row at most once. This proves the decreasing
+formula, and reindexing proves the remaining indexed case.
+\end{proof}
+\source{\lc{CardinalRoom.lean}, namespace \lc{Sharp}, especially \lc{index_profile}, \lc{chain_profile}, \lc{outside} and \lc{properties}.}
+
+\begin{cor}\label{cor:countable}
+For \(R=I^\N\) the spectrum \(\{1,2\}\) occurs precisely when
+\(|Q|\ge |I|^{\aleph_0}\). If \(I=\N\), the outside set is countable
+and \(\HH_{\N}(C_R)\) consists of every \(X\in\Legal\) omitting 2
+together with the cofinite members of \(\Legal\).
+\end{cor}
+\begin{proof}
+Every function on \(F_X\) extends to \(\N\). If \(F_X\) is infinite,
+a countable family of functions \(F_X\to\N\) misses a function obtained
+by changing the diagonal in any enumeration of \(F_X\).
+\end{proof}
+Here \(\{1,2\}\) passes the individual tests of
+Theorem~\ref{thm:compression} even though countably many members
+cannot realize it. The example with infinite \(I\) also gives equality
+in the outside bound for any finite nonzero number of failures, by
+taking \(F_X\) finite and nonempty and requiring success at 2.
+\source{\lc{Sharp.full_profile}, \lc{Sharp.one_two_threshold}, \lc{Sharp.countable_profile} and \lc{Sharp.obstruction_is_genuine}.}
+
+\subsection{The exact worst case at fixed cardinalities}
+For an attainable \(X\), denote the least infinite \(|Q|\) with
+\(X\in\HH_Q(C)\) by \(\nu_{S,C}(X)\).
+
+\begin{cor}\label{cor:exact}
+Fix infinite cardinals \(\gamma,\delta\) and \(X\in\Legal\).
+Among all semigroups and cores with \(|C|=\gamma\),
+\(|S\setminus C|=\delta\) for which \(X\) is attainable,
+\[
+ \max\nu_{S,C}(X)=
+ \begin{cases}
+ \aleph_0,&X=\{1\}\ \text{or}\ X=\pos,\\
+ \min(\gamma,\delta^{|\pos\setminus X|}),&\text{otherwise}.
+ \end{cases}
+\]
+All these maxima are also attained by commutative semigroups.
+\end{cor}
+\begin{proof}
+The upper bounds follow from Theorem~\ref{thm:compression}, except
+possibly for \(X=\{1\}\). In that case start with one selection
+\(L^0\) as in that proof. Every remaining test is at order 1 and
+concerns one of the countably many letters in \(B(L^0)\setminus C\).
+
+For the lower bound in the second line choose \(k\in X\setminus\{1\}\)
+and a bijection \(\pi:\N\to\{h\ge2:h\ne k\}\). Let
+\(F=\pi^{-1}(\pos\setminus X)\), a nonempty set, and put
+\[
+ |I|=\min(\gamma,\delta),\qquad
+ \lambda=\min(\gamma,\delta^{|F|}).
+\]
+Then \(|I|\le\lambda\le |I|^{|F|}\), by considering which of
+\(\gamma,\delta\) is smaller. Choose \(\lambda\) distinct functions
+on \(F\) with values in \(I\), including two different constants,
+and extend them to \(\N\), preserving both constants. Use these
+extensions as \(R\) in the graph construction, now testing graphs
+at order \(k\) and row \(n\) at order \(\pi(n)\).
+Equation~\eqref{eq:fires} applies independently at every order.
+The same disjoint-graph argument as in Theorem~\ref{thm:projection}
+therefore gives precisely \(\nu_{S,C}(X)=\lambda\). There are
+\(|I|\) outside letters and \(\lambda\) core elements, by counting
+controls and finite words.
+
+For \(X=\{1\}\) use a countable example of Lemma~\ref{lem:law}
+with one label and \(D_{h,j}=V\) for all \(h\ge2\), and use
+two disjoint nonempty outside sets. The full spectrum also occurs
+by Proposition~\ref{prop:nonempty}. In all cases the cardinalities
+can now be increased separately to \(\gamma,\delta\). Adjoin
+fresh elements inside or outside the core, declaring every binary
+product involving a fresh element to be zero. Associativity follows
+from absorption. The powers at orders \(h\ge2\) of every superset
+of the enlarged core agree with those of its restriction to the
+old semigroup, since zero already lies in the old core. Restriction
+of a realizing family thus preserves intersection and spectrum.
+In the other direction add the new core to each member. In either
+direction Lemma~\ref{lem:augment} restores infinite range if needed.
+For commutativity use Section~\ref{sec:comm}.
+\end{proof}
+This corollary combines the profile and bounds with a relabeling of
+orders and an enlargement of the semigroup. These last steps are
+arguments on paper.
+
+\subsection{A fixed injection of targets}\label{sec:paths}
+Choose an injection \(c:\N^{<\N}\to\N\) with \(c(s)\ge |s|\). For
+example take \(c(\varnothing)=0\) for the empty string and
+\(c(a^\frown s)=1+(a+c(s))^2+a\) for a first digit \(a\).
+Different values of \(a+c(s)\) give disjoint intervals of codes,
+and within each interval the offset specifies \(a\). Define
+\begin{equation}\label{eq:path}
+ r_x(n)=2c(x\pre n),\qquad B_x=\{r_x(n):n\in\N\},\qquad
+ X_x=\pos\setminus\{r+3:r\in B_x\}.
+\end{equation}
+Here \(x\pre n\) is its initial segment of length \(n\). Distinct
+\(x,y\) have \(B_x\cap B_y\) finite because they have only finitely
+many common prefixes. Thus \(x\mapsto X_x\) is injective.
+Every membership decision at order \(h\) uses only entries with
+indices less than \(h\), by the length bound on \(c\). This proves
+continuity. Also \(F_{X_x}=B_x\), and \(1\) and all positive even
+orders succeed in these targets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:labels}]
+Take \(I=\N\). For each \(x\in\B\), \(w\in W_x\), define a function
+\(f_{x,w}\) equal to \(w(n)\) at \(r_x(n)\) and zero off \(B_x\).
+Use for \(R\) all these functions and the two constant functions
+with values 0 and 1. Restriction to \(B_x\), read in the order
+\(r_x(0),r_x(1),\ldots\), recovers each \(w\in W_x\). For \(y\ne x\),
+every \(f_{y,w}\) gives an eventually zero sequence under the same
+restriction. There are at most countably many such sequences, even
+after taking all \(y\ne x\) together. Hence
+\[
+ |W_x|\ \le\ |R\pre B_x|\ \le\ |W_x|+\aleph_0 .
+\]
+Apply Theorem~\ref{thm:projection}.
+\end{proof}
+\source{Namespace \lc{Paths}, \lc{legal}, \lc{continuous}, \lc{injective}, \lc{short_label}, \lc{arbitrary_thresholds}.}
+
+\section{The covering number for category}\label{sec:avoid}
+For \(f,g\in\B\), write \(f\ne^*g\) when \(f(n)\ne g(n)\) for all
+sufficiently large \(n\). Put
+\[
+ \ed=\min\left\{|\F|:\F\subseteq\B,\ 
+                   \forall g\in\B\ \exists f\in\F\quad f\ne^*g\right\}.
+\]
+A classical characterization of the covering number for category,
+due to Miller and Bartoszy\'nski \cite{Miller,Bar}, is
+\begin{equation}\label{eq:cm}
+ \ed=\cm .
+\end{equation}
+For the exact form used here see Cardona and Mej\'ia
+\cite[Definition 3.6 and Theorem 5.3]{CM}. This is the only external
+cardinal identity we need.
+
+\begin{lemma}\label{lem:avoid}
+For every infinite \(Q\), \(|Q|\ge\ed\) holds if and only if there
+exist \(f_q\in\B\), \(q\in Q\), such that
+\begin{equation}\label{eq:avoid}
+ \forall g\in\B\quad\exists q\in Q\quad\forall n\in\N\quad f_q(n)\ne g(n).
+\end{equation}
+In particular \(\aleph_0<\ed\le|\B|\).
+\end{lemma}
+\begin{proof}
+Closing a witnessing family of size at most \(|Q|\) under all finite
+changes still leaves at most \(|Q|\) functions. A function eventually
+different from \(g\) can then be altered at the finitely many
+coincidences. Reindex by \(Q\). The reverse implication is immediate.
+A sequence \(f_n\) cannot work since \(g(n)=f_n(n)\) meets every
+function in the sequence. The entire space works by using \(g+1\).
+\end{proof}
+\source{Namespace \lc{Joint}, \lc{Avoid}, \lc{EventuallyAvoid}, \lc{finite_changes}, \lc{not_countable}, \lc{all_functions}.}
+
+\section{Two kinds of avoidance}\label{sec:pair}
+Given \(P\subseteq T\subseteq\B\), we now define one semigroup and
+core \(C_{P,T}\). Take \(I=\N\) in the arrangement of rows, with
+the sets \(B_x\) from \eqref{eq:path}. For \(P\subseteq\B\), write
+\[
+ \St(P,X)\quad\Longleftrightarrow\quad
+       F_X\cap B_x\text{ is finite for every }x\notin P .
+\]
+Use labels \(J=\{\diamond\}\sqcup(\B\times\B)\) in Lemma~\ref{lem:law}.
+At order 2 the label \(\diamond\) tests column zero. Every other
+label tests the graph of a function along a single path, with the
+following restrictions.
+\begin{align*}
+ D_{2,\diamond}&=\N\times\{0\},\\
+ D_{2,(x,g)}&=
+ \begin{cases}
+ \{(r_x(n),g(n)): n\in\N\},&x\notin T,\\
+ \{(r_x(n),g(n)): n\in\N,\ g(n)\ge3\},&x\in T\setminus P,\\
+ \varnothing,&x\in P .
+ \end{cases}
+\end{align*}
+The middle case allows arbitrary families to use the two columns
+1 and 2 to avoid the test. A decreasing sequence with empty outside
+intersection runs out of such choices.
+
+\begin{thm}[Complete formulas for the path construction]\label{thm:thin}
+For \(X\in\Legal\) and every infinite \(Q\),
+\begin{align*}
+ X\in\HHs(C_{P,T})&\iff 2\notin X\ \text{or}\ \St(P,X),\\
+ X\in\HH_Q(C_{P,T})&\iff 2\notin X\ \text{or}\ \St(T,X)\
+                         \text{or}\ |Q|\ge\ed.
+\end{align*}
+\end{thm}
+\begin{proof}
+\emph{Necessary condition for a sequence.}
+Suppose that 2 succeeds and \(\St(P,X)\) fails. Fix \(x\notin P\)
+and distinct numbers \(n_k\) with \(r_x(n_k)\in F_X\) for every \(k\).
+Each \(U_k\) meets every required row in infinitely many points.
+Indeed, if only finitely many points remained in such a row,
+decrease and empty intersection would remove all of them by a
+single later stage. Choose
+\[
+ (r_x(n_k),i_k)\in U_k,\qquad i_k\ge3.
+\]
+Set \(g(n_k)=i_k\) and extend arbitrarily. Then \(D_{2,(x,g)}\)
+meets every \(U_k\), contradicting success.
+
+\emph{Sufficient condition for a sequence.}
+Put \(a=1\) if \(2\in X\) and \(a=0\) otherwise. Take
+\begin{equation}\label{eq:chain}
+ U_k=\{(r,i): r\in F_X,\ i\ge k+3\}
+          \ \cup\ \{(2m+1,a):m\ge k\}.
+\end{equation}
+This sequence strictly decreases at \((2k+1,a)\) and has empty
+intersection. The rows in \(F_X\) are precisely those met by every
+term. If \(2\notin X\), the label \(\diamond\) witnesses its failure.
+If \(2\in X\), column zero is absent. Every nonempty graph test comes
+from some \(x\notin P\). It misses the second part of \eqref{eq:chain}
+since \(r_x(n)\) is even. By \(\St(P,X)\), it has only finitely many
+points on the required rows, and the first part eventually omits them.
+Thus 2 succeeds. This also proves indexed sufficiency when \(2\notin X\).
+
+\emph{Necessary condition for an indexed family.}
+Suppose 2 succeeds and \(\St(T,X)\) fails. Choose \(x\notin T\)
+and distinct \(n_k\) with \(r_x(n_k)\in F_X\). For every \(q,k\)
+choose a value \(f_q(k)\) with
+\[
+ (r_x(n_k),f_q(k))\in U_q .
+\]
+Given \(g\in\B\), extend the assignment \(u(n_k)=g(k)\) to a function
+on \(\N\). Some \(U_q\) avoids \(D_{2,(x,u)}\), which tests every
+position on the path. Consequently \(f_q(k)\ne g(k)\) for every \(k\).
+Lemma~\ref{lem:avoid} gives the bound.
+
+\emph{Sufficient conditions for an indexed family with \(2\in X\).}
+We use graphs restricted to \(F_X\) and apply Lemma~\ref{lem:augment}.
+For \(|Q|\ge\ed\), take the graphs of the functions in
+\eqref{eq:avoid}. Avoiding each constant function makes the common
+intersection empty and in particular avoids the test \(\diamond\).
+Given a label \((x,g)\), extend the assignment \(r_x(n)\mapsto g(n)\)
+to all rows. Some graph avoids this function everywhere, so misses
+\(D_{2,(x,g)}\).
+
+For \(\St(T,X)\), use the countably many functions on \(\N\) equal to
+1 except on a finite set, where they take the value 2. The restricted
+graphs have empty intersection and miss column zero. Tests for \(x\in T\)
+see neither column. For \(x\notin T\), there are only finitely many \(n\)
+with \(r_x(n)\in F_X\). Choose value 2 exactly on the rows \(r_x(n)\in F_X\)
+where \(g(n)=1\). The resulting graph misses the entire test.
+\end{proof}
+\source{Namespace \lc{Joint}, \lc{properties}, \lc{chain_needed}, \lc{index_needed}, \lc{descending}, \lc{via_avoid}, \lc{via_thin}, \lc{chain_profile}, \lc{index_profile}.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Since \(F_{X_x}=B_x\) and distinct paths have finite intersection,
+\(\St(P,X_x)\) holds precisely for \(x\in P\), and likewise for \(T\).
+Now use Theorem~\ref{thm:thin} and \eqref{eq:cm}.
+\end{proof}
+\source{\lc{Joint.thin_path}, \lc{Joint.joint_section}, \lc{Joint.threshold}, \lc{Joint.simultaneously} and \lc{Category.arbitrary_standard}.}
+
+\subsection{A consequence without definability assumptions}
+An analytic set \(A\subseteq\B\) is given by a relation \(R\) on
+pairs of strings of equal length with
+\begin{equation}\label{eq:tree}
+ x\in A\quad\Longleftrightarrow\quad
+ \exists y\in\B\ \forall n\in\N\quad (x\pre n,y\pre n)\in R .
+\end{equation}
+Indeed, take all pairs of prefixes extendible to a point of the
+closed set projecting to \(A\). If every initial pair extends then
+the point itself belongs to that closed set.
+
+\begin{cor}\label{cor:neither}
+For some \(S,C\) with countably infinite complement,
+\(\HHs(C)=\HH_\N(C)\) and neither this common family nor its
+complement is analytic.
+\end{cor}
+\begin{proof}
+Number the pairs of strings in \eqref{eq:tree}. Use \(a\in\B\) to
+encode a relation by its nonzero coordinates. Let \(U(a,x)\) denote
+the right hand side of \eqref{eq:tree} for this relation. This is
+analytic in the pair, since each condition inside the universal
+quantifier is clopen. Its sections exhaust the analytic sets.
+Then \(L=\{x:U(x,x)\}\) is analytic and \(L^c\) cannot be a section
+\(U(a,\cdot)\), by evaluating at \(a\). In particular \(L^c\) is
+not analytic.
+
+Take \(P=T\) to consist of the sequences beginning with 0 whose tail
+belongs to \(L\), and those beginning with a nonzero digit whose
+tail belongs to \(L^c\). By prepending 1 or 0, respectively,
+\(L^c\) is a continuous inverse image of both \(P\) and \(P^c\).
+Analyticity is preserved by continuous inverse images, directly by
+pulling back the closed set before projecting. Use
+Theorem~\ref{thm:pair} and the equality of the two full families
+from Theorem~\ref{thm:thin}.
+\end{proof}
+\source{\lc{Joint.two_sided}, \lc{Joint.simultaneous_nonanalytic}.}
+
+\section{A single explicit example}\label{sec:coanalytic}
+Set \(P=T=\varnothing\) in Section~\ref{sec:pair} and denote the core
+by \(C_0\). For any \(X\subseteq\N\), mark the strings
+\[
+ W(X)=\{s\in\N^{<\N}:2c(s)+3\notin X\}.
+\]
+For \(X\in\Legal\) with \(2\in X\), Theorem~\ref{thm:thin} says
+\begin{equation}\label{eq:nochain}
+ X\in\HHs(C_0)\quad\Longleftrightarrow\quad
+ W(X)\text{ contains no infinite chain under the prefix order}.
+\end{equation}
+Indeed an infinite chain has unbounded lengths and its union is a
+sequence in \(\B\). Conversely infinitely many marked prefixes along
+a path make such a chain. The complete coanalytic complexity of the
+no-infinite-chain condition on infinite sets of strings is classical,
+see \cite[Example 1]{Dodos}. We prove the exact assertion for our
+spectra, including their restriction to \(\EE\).
+
+\begin{proof}[Proof of the spectrum assertions in Theorem~\ref{thm:main}]
+The cardinal comparison follows from Theorem~\ref{thm:thin} and
+\eqref{eq:cm}. The change is strict, for example at each \(X_x\).
+For the upper complexity bound, the complement of \(\HHs(C_0)\)
+consists of the codes with \(0\in X\) or \(1\notin X\), together with
+those satisfying
+\[
+ 2\in X,\qquad
+ \exists x,t\in\B\quad\forall k\in\N\quad
+ t(k)\ge k\ \text{ and }\ 2c(x\pre t(k))+3\notin X .
+\]
+For each fixed \(k\) the test of \(X,x,t\) is clopen, as only
+finitely many coordinates are needed at each point. The displayed
+condition is therefore analytic by interleaving \(x,t\). The further
+condition of missing some positive even order is open. This proves
+both coanalytic bounds, using closure of analytic sets under countable
+unions by coding the summand in the first witness digit.
+
+For hardness let \(A\subseteq\B\) be analytic and use
+\eqref{eq:tree}. For each \(x\), take
+\[
+ Y_x=\pos\setminus
+ \big\{2c(v)+3:\ \forall k\le |v|\quad (x\pre k,v\pre k)\in R\big\}.
+\]
+The map \(x\mapsto Y_x\) is continuous by the length bound on \(c\).
+It takes values in \(\Legal\cap\EE\). If \(x\in A\), every prefix of
+a witness \(y\) is marked in \(W(Y_x)\). Conversely an infinite
+chain of marked strings gives a witness by taking its union, since
+each initial pair is checked at all sufficiently long marked strings.
+Thus
+\[
+ x\in A^c\quad\Longleftrightarrow\quad Y_x\in\HHs(C_0)
+        \quad\Longleftrightarrow\quad Y_x\in\EE\cap\HHs(C_0).
+\]
+Taking \(A=L\) from Corollary~\ref{cor:neither} shows that neither
+family is analytic. In particular neither is Borel. To recall why,
+analytic sets are also closed under countable intersections by coding
+a sequence of witnesses into one. Sets with both sides analytic
+therefore form a sigma algebra containing every clopen set and hence
+every Borel set in these spaces.
+\end{proof}
+\source{Namespace \lc{Category}, \lc{agreement}, \lc{upper}, \lc{hard}, \lc{even_upper}, \lc{even_hard}, \lc{coanalytic_complete}, \lc{small_indices}, \lc{jump} and \lc{exact_threshold}.}
+
+\subsection{A topology on the semigroup}\label{sec:topology}
+The same spectra can even be obtained with a locally compact
+zero-dimensional Polish semigroup, that is, a locally compact,
+separable, completely metrizable semigroup with a clopen base and
+jointly continuous multiplication. Every superset of the core will
+be clopen.
+
+First use the original labels, with \(\diamond\) isolated and
+\(\B^2\) carrying the product topology. For each \(v=(r,i)\) the
+condition \(v\in D_{2,j}\) is clopen in \(j\). For \(j=(x,g)\) it
+is the finite disjunction
+\[
+ \exists n\le r\quad r_x(n)=r,\quad g(n)=i .
+\]
+The higher-order conditions are independent of \(j\).
+
+To obtain local compactness too, replace the graph labels by the
+closure \(K\) of their incidence sets in \(2^{\N\times\N}\), retaining
+\(\diamond\) separately. For \(j\in K\) put \(D_{2,j}=j\). This is a
+compact metrizable label space with a clopen base and the incidence
+conditions are still clopen. Each \(j\in K\) is contained in some
+original graph. Indeed, every finite part of \(j\) is contained in a
+single original graph. Its rows thus all code strings, any two of which
+are comparable, with at most one column per row. Extend the union of
+these strings to a path \(x\) and the assigned columns to \(g\).
+This gives the claimed containment, including the empty case.
+Consequently a label meeting all outside sets exists exactly when
+one already existed among the original labels. The higher-order rules
+are unchanged, so \eqref{eq:fires} preserves both full families for
+every infinite \(Q\).
+
+For either label space give all integer parameters and \(V\) the
+discrete topology. Use topological disjoint unions for the types of
+letters, finite products for words of each length, and disjoint unions
+for the lengths, outputs and zero. These spaces are zero-dimensional
+and Polish. For instance use bounded complete metrics on each open
+summand and distance two between summands. For the compact label
+version every point lies in a compact open summand after the finitely
+many discrete parameters have been specified. Outside letters form a
+clopen discrete subspace.
+
+To check continuity, products involving an output or zero are locally
+constant. On pairs of word symbols concatenate first. The result
+has length at least two. Its validity and terminal status are locally
+constant, as follows.
+\begin{itemize}
+\item After an initial \(a_v\) the next letter must be an \(s_{h,j}\)
+with \(v\in D_{h,j}\), followed by a prefix of \(F_{h-2}\).
+\item An initial \(s_{h,j}\) alone at the start of such a factor
+requires \(h\ge3\) and a nonempty prefix of \(F_{h-2}\) after it.
+Each such factor occurs because \(D_{h,j}\) is a nonempty row.
+An initial \(b_{h,j}\) also requires a nonempty prefix of \(F_{h-2}\).
+\item With an initial padding letter one needs a consecutive run of
+padding letters. Any such run occurs in a sufficiently long terminal
+word of the second type.
+\end{itemize}
+Only the first case uses label incidence. The terminal cases are
+recognized by the full length and the appropriate first letter.
+Locally the multiplication map thus returns zero, the concatenated
+word, or an output read continuously from one control letter. This
+proves the topological assertion of Theorem~\ref{thm:main} and the
+locally compact refinement.
+
+\section{Sharp bounds for Polish semigroups}\label{sec:sharp}
+We give an additional result on paper. It locates the complexity of
+the two families when the multiplication is continuous. A Polish
+semigroup will mean a semigroup on a separable completely metrizable
+space with jointly continuous multiplication.
+
+A set in Baire or Cantor space is in \(\sig m\) if membership can
+be expressed by \(m\) alternating quantifiers over \(\B\) starting
+with an existential quantifier, followed by a Borel predicate.
+The first level is analytic. We use completeness under continuous
+inverse images from \(\B\), as in Section~\ref{sec:start}.
+In each of the next two levels the indicated upper bound holds
+for the whole family, and arbitrary pairs of sets in that level
+can occur on one fixed image of \(\B\).
+
+\begin{thm}[Sharp projective bounds]\label{thm:projective}
+Let \(S\) be a Polish semigroup and \(S\setminus C\) countable.
+Then both \(\HHs(C)\) and \(\HH_\N(C)\) belong to \(\sig3\).
+If \(C\) is a countable union of compact sets, they both belong
+to \(\sig2\).
+
+There is one continuous injection \(x\mapsto Z_x\) from \(\B\) into
+\(\Legal\cap\EE\) with the following converse. For \(m=2,3\) and any
+\(P\subseteq T\subseteq\B\) in \(\sig m\), one can choose a commutative
+zero-dimensional Polish semigroup \(S\) and a clopen \(C\) with
+countably infinite discrete complement so that
+\begin{align*}
+ Z_x\in\HHs(C)&\iff x\in P,\\
+ Z_x\in\HH_Q(C)&\iff x\in T\ \text{or}\ |Q|\ge\cm
+\end{align*}
+for every infinite \(Q\). For \(m=2\) the semigroup may be locally
+compact. In both cases \(S^2\subseteq C\) and a repeated factor
+forces zero.
+\end{thm}
+
+In particular the bounds are attained by families complete in the
+respective classes, simultaneously for the two questions and even
+after restricting to \(\EE\). For \(m=2\), local compactness and the
+clopen condition imply the required countable compact cover of \(C\)
+by second countability. The map \(Z_x\) differs from the earlier
+\(X_x\) by reserving additional orders to specify a witness.
+
+\subsection{The upper bounds}
+A real parameter here means an element of \(\B\). Countably many
+such parameters may be interleaved into one. Quantification over a
+nonempty Polish space also costs one real parameter. Indeed, in a
+complete compatible metric recursively cover each open set by
+countably many nonempty open sets of diameter at most \(2^{-n}\)
+at step \(n\), with closures inside the preceding open set.
+Starting with the whole space, a path determines a unique limit,
+giving a continuous surjection from \(\B\).
+
+Code a family by a sequence \(U_q\subseteq D=S\setminus C\) for
+\(q\in\N\), with \(A_q=C\cup U_q\). Empty intersection of the \(U_q\),
+infinite range, and the separate conditions on a decreasing sequence
+are Borel tests of this code. The set \(C\) is Borel as its complement
+is countable, and \(a\in C\cup U_q\) is Borel in all parameters.
+For a given code the failure of order \(h\) is the assertion
+\begin{equation}\label{eq:projective}
+ \exists u\in S\ \exists (L_q)_q\in(S^h_{\rm cart})^\N
+ \quad\big[\ (\forall q\ L_q\text{ spells }u\text{ in }A_q)
+           \ \land\ (\forall L\in C^h_{\rm cart}\
+                       L\text{ does not spell }u)\ \big].
+\end{equation}
+Here the subscript denotes a Cartesian power. The last quantifier
+can range over all words with a Borel test for letters in \(C\).
+Failure is therefore \(\sig2\) and success has the dual form.
+Quantify the family code and witnesses for every requested failure
+first. Next universally test the core words at these failures and
+all proposed counterexamples at requested successes. Finally give
+a core word for each genuine common product at those successes.
+The remaining tests are Borel. This gives the \(\sig3\) bound.
+
+If \(C\) is a countable union of compact sets, so is
+\[
+ \{(U,a)\in 2^D\times S:a\in C\cup U\}.
+\]
+Use the compact pieces of \(C\) and one piece per \(d\in D\) where
+\(d\in U\) and \(a=d\). For \(h\) letters take \(h\) copies and
+restrict to the closed condition that the \(U\)'s agree. The continuous
+image sending this tuple to \(U\) and the product is again a countable
+union of compact sets, hence Borel. Thus in \eqref{eq:projective}
+we may test \(u\in A_q^h\) and \(u\notin C^h\) directly. Failure
+is analytic. Quantifying the family and the failed-order witnesses,
+then testing every possible extra product at the other orders,
+gives the \(\sig2\) bound.
+
+\subsection{A commutative law with extra tests}\label{sec:comm}
+First, Lemma~\ref{lem:law} also holds for commutative semigroups.
+Use finite nonempty multisets of letters. Replace concatenation by
+multiset union with multiplicities added, and factors by submultisets.
+One may omit raw symbols with more than one control letter
+\(s_{h,j}\) or \(b_{h,j}\), since such multisets are always invalid.
+The terminal multisets are still pairwise incomparable under proper
+inclusion, by their controls and sizes. The argument for associativity
+is unchanged. A common raw multiset of size \(h\) forces every letter
+into the core. If it has size greater than \(h\), put any outside letter
+into the block of size greater than one. The proof of
+\eqref{eq:fires} now applies, so this modification preserves every
+profile calculated from that lemma.
+
+We will use two further options at order 2. A label \(j\) may take
+a collection of two-element subsets \(\{v,w\}\) of \(V\), each pair
+used by at most one such label. Declare \(a_va_w\) terminal with
+output \([2,j]\) for its assigned label. Also allow auxiliary controls
+\(e_b\) for \(b\) in a space \(B\) with a map \(\lambda:B\to J\),
+declaring \(e_bp_0\) terminal with output \([2,\lambda(b)]\).
+All auxiliary controls lie in \(C\) and count as controls for the omission of raw symbols above. These new terminals are
+incomparable to all others, and no valid multiset contains a repeated
+letter. Any valid multiset containing two outside letters is itself
+a terminal of size 2. Hence the regrouping argument above remains
+valid. The order-2 failure rule becomes
+\begin{equation}\label{eq:extra}
+ \exists j\notin\lambda(B)\quad\forall q\quad
+ \left[\,U_q\cap D_{2,j}\ne\varnothing
+      \ \text{or}\ U_q\text{ contains a pair assigned to }j\,\right].
+\end{equation}
+Indeed \([2,j]\in C^2\) exactly for \(j\in\lambda(B)\), and the
+higher-order rules are unchanged.
+
+Here are sufficient conditions for continuity in this variant.
+Let \(V\) be countable discrete, \(J,B\) zero-dimensional Polish,
+and \(\lambda\) continuous. Suppose incidence of any fixed \(v\) is
+clopen in \(j\) for each \(h\), and for \(h\ge3\) the condition
+\(D_{h,j}\ne\varnothing\) is clopen. Use the disjoint union topology
+as in Section~\ref{sec:topology}. Each raw symbol has discrete data
+for the atoms and padding, with at most one control carrying a
+variable parameter. The product of two raw symbols with two controls
+is zero. With one control, validity of the combined multiset is
+checked by incidence if there is an atom, or by nonemptiness of
+\(D_{h,j}\) if a control \(s_{h,j}\) occurs with padding only.
+In the latter case \(h\ge3\) is required. All remaining size and
+padding tests are discrete, as is validity without a control. A
+terminal output uses the control label, \(\lambda(b)\), or the
+discretely specified pair label. This proves continuity, and gives
+local compactness whenever \(J,B\) are locally compact.
+
+\subsection{The targets and their witnesses}
+For the converse of Theorem~\ref{thm:projective} fix \(P,T,m\)
+as there. There is a closed relation \(R\) and a predicate \(G\)
+with the following properties, where all arguments are in \(\B\).
+\begin{align}
+ G(x,y)&\iff
+ \begin{cases}
+ \forall z\ \neg R(x,y,z),&m=2,\\
+ \forall z\ \exists t\ R(x,y,z,t),&m=3,
+ \end{cases}\label{eq:level}\\
+ x\in P&\iff\exists y\quad y(0)=0\ \text{and}\ G(x,y),\qquad
+ x\in T\iff\exists y\quad G(x,y).\label{eq:tag}
+\end{align}
+For \(m=2\) write the negation of the innermost Borel test as
+a projection of a closed set and combine the new witness with the
+last universal parameter. For \(m=3\) apply the same argument to
+the test itself, combining the witness with the last existential
+parameter. Now use the first digit of \(y\) to choose the formula
+for \(P\) if zero and that for \(T\) otherwise. Its tail is the
+original existential witness. This partition is clopen, and
+\(P\subseteq T\) gives \eqref{eq:tag}.
+
+Fix a bijection \(\pi:\N^2\to\N\). Take as outside indices
+\[
+ V=\{(s,u,l,k):s,u\in\N^{<\N},\ |s|=|u|,\ l,k\in\N\}.
+\]
+Write \(V_{s,u,l}\) for the class with the first three entries fixed.
+Our targets are
+\begin{equation}\label{eq:z}
+ Z_x=\pos\setminus
+ \big(\{4a+3:a\in\N\}\cup\{4c(x\pre n)+5:n\in\N\}\big).
+\end{equation}
+This is a continuous injection by the same prefix argument as in
+Section~\ref{sec:paths}. All positive even orders and 1 belong to
+each \(Z_x\).
+
+Use the commutative law in Section~\ref{sec:comm}. Assign separate
+labels to all of the following tests. Incidences are empty except
+where specified, and the first three types of label are discrete.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At \(4\pi(n,l)+3\) use one test \(D_{h,j}=V_{s,u,l}\) for
+each \(s,u\) of length \(n\). Failure requires some such class to
+meet every \(U_q\).
+\item At \(4c(s)+5\) use one test consisting of all vertices with
+first entry \(s\).
+\item At 2 assign a pair label to each unordered pair \(u,u'\)
+of strings incomparable in the prefix order. Assign to that label
+all pairs of vertices with second entries \(u,u'\).
+\end{enumerate}
+A realization of \(Z_x\) thus selects, for each \(n,l\), a class
+\(V_{s,u,l}\) meeting all \(U_q\). Necessarily \(s=x\pre n\), since
+otherwise (ii) gives an unwanted failure. Any two selected strings
+\(u\) must be comparable, or (iii) and \eqref{eq:extra} violate
+success at 2. None of these pair labels will have auxiliary controls.
+As all lengths occur, there is one \(y\in\B\) such that
+\begin{equation}\label{eq:allrows}
+ U_q\cap V_{x\pre n,y\pre n,l}\ne\varnothing
+       \qquad\text{for all }q,n,l.
+\end{equation}
+
+\subsection{Testing a witness at order two}
+The remaining labels at 2 are of two kinds. For \(a,b,z,g\in\B\),
+the first uses the graph
+\begin{equation}\label{eq:fullgraph}
+ \{(a\pre n,b\pre n,c(z\pre n),g(n)):n\in\N\}.
+\end{equation}
+For \(m=2\) include these labels only for \(R(a,b,z)\), with no
+auxiliary controls. For \(m=3\) include all labels
+\(j=(a,b,z,g)\). Use an auxiliary control for every \((j,t)\) with
+\(R(a,b,z,t)\), mapped to \(j\). Thus a graph of this type can
+witness failure in \eqref{eq:extra} precisely at a violation of
+the condition in \eqref{eq:level} for the given \(a,b,z\).
+
+The second kind, with no auxiliary controls, uses for \(b(0)>0\)
+the graph
+\begin{equation}\label{eq:highgraph}
+ \{(a\pre n,b\pre n,0,g(n)): n\in\N,\ g(n)\ge3\}.
+\end{equation}
+We first calculate spectra with these tests and then specify the
+topologies.
+
+Suppose \(Z_x\) is realized with \(|Q|<\ed\), and choose \(y\)
+from \eqref{eq:allrows}. If \(G(x,y)\) fails, take a violating \(z\).
+Choose \(f_q(n)\) with
+\[
+ (x\pre n,y\pre n,c(z\pre n),f_q(n))\in U_q .
+\]
+For every \(g\) some \(U_q\) misses the entire graph
+\eqref{eq:fullgraph} with \(a=x,b=y\), since its output is absent
+from \(C^2\). Then \(f_q\) differs from \(g\) everywhere, contradicting
+Lemma~\ref{lem:avoid}. Hence \(G(x,y)\) holds and \(x\in T\).
+
+For a decreasing realization we have in addition \(y(0)=0\).
+Indeed each of the classes in \eqref{eq:allrows} meets each \(U_q\)
+infinitely, by the finite-removal argument of Theorem~\ref{thm:thin}.
+If \(y(0)>0\), choose \(g(n)\ge3\) with
+\((x\pre n,y\pre n,0,g(n))\in U_n\).
+Then \eqref{eq:highgraph} meets every term, a contradiction.
+Thus \(x\in P\).
+
+Conversely, if \(x\in P\) choose \(y\) as in \eqref{eq:tag} with
+\(y(0)=0\). Put
+\[
+ U_q=\{(x\pre n,y\pre n,l,k):n,l\in\N,\ k\ge q\}.
+\]
+This strictly decreasing sequence has empty intersection. Conditions
+(i) and (ii) give exactly the higher failures in \eqref{eq:z},
+and no pairs in (iii) occur. Every graph that can witness failure
+has \((a,b)\ne(x,y)\), by \(G(x,y)\) and the first digit of \(y\).
+It meets the selected classes at only finitely many lengths, so some
+term misses it. This proves success at 2.
+
+For \(x\in T\), choose any \(y\) with \(G(x,y)\). Use outside sets
+of the form
+\[
+ U_f=\{(x\pre n,y\pre n,l,f(n,l)):n,l\in\N\},
+\]
+where \(f:\N^2\to\{1,2\}\) is 1 except on a finite set. These sets
+have empty intersection. The higher orders and pair tests behave as
+before, and the second kind of graph is always missed. Any first-kind
+graph that can witness failure has \((a,b)\ne(x,y)\), so it specifies
+only finitely many relevant values, at distinct \((n,l)\). One
+function \(f\) avoids all these values by switching from 1 to 2 at
+the relevant occurrences of 1. Use Lemma~\ref{lem:augment}.
+
+Finally if \(|Q|\ge\ed\), choose any \(y\). Use \(U_f\) with functions
+\(f:\N^2\to\N\) from \eqref{eq:avoid} transported by \(\pi\).
+These sets have empty intersection by avoidance of constants.
+Each graph of either kind prescribes at most one value at any
+\((n,l)\). Extend the prescription to all pairs and choose \(f\)
+avoiding it everywhere. This gives success at 2, with all other
+orders as required. Lemma~\ref{lem:augment} and \eqref{eq:cm} finish
+the cardinal calculation.
+
+\subsection{Topologies and completeness}
+For \(m=3\) give the graph parameters their product topology with
+the indicated clopen restriction for the second kind. The auxiliary
+parameter space is closed in \(\B^5\), and its map to the labels
+is continuous. Incidence of any fixed vertex depends on finitely
+many coordinates. The higher-order incidences and their nonemptiness
+are clopen because the relevant labels are discrete summands.
+The conditions of Section~\ref{sec:comm} hold.
+
+For \(m=2\), replace the two families of graph labels separately by
+their closures in \(2^V\), with membership as incidence. Both spaces
+are compact. A limit set is contained in an original graph, as we
+now verify. Every finite part lies in an original graph of the
+relevant kind, which settles finite limit sets. In an infinite
+limit set there is at most one vertex at each length, and lengths
+are unbounded. The first and second strings are coherent under
+prefixes, giving \(a,b\). In \eqref{eq:fullgraph} the third coordinates
+also determine coherent prefixes of \(z\), by injectivity of \(c\).
+Every finite prefix of \((a,b,z)\) extends to a triple in \(R\),
+so closedness gives \(R(a,b,z)\). In \eqref{eq:highgraph} the
+positive first digit of \(b\) is read from any positive length.
+In both cases the prescribed last coordinates extend to a function
+\(g\). This proves containment. Thus the extra incidence sets
+introduce no new way to meet all outside sets. The conditions for
+local compactness in Section~\ref{sec:comm} now apply. This completes
+the proof of Theorem~\ref{thm:projective}.
+
+To see explicitly that complete examples result, code closed relations
+on tuples of paths by their allowed tuples of equal-length prefixes,
+as in \eqref{eq:tree}. Replace \(R\) in either line of
+\eqref{eq:level} by this universal closed relation and quantify \(y\)
+existentially. The resulting set of pairs of a code and an input
+belongs to \(\sig m\) and has every \(\sig m\) subset of \(\B\) as
+a section. Interleave the pair to obtain a single complete
+\(P=T\subseteq\B\). Theorem~\ref{thm:projective} gives the claimed
+simultaneous completeness, since fixing a code is continuous
+and \(\EE\) is closed.
+
+\section{Verification and scope}
+With Lean~4.37.1 and the pinned mathlib built, run
+\lc{python3 check.py sumsets} from the proof archive's project root.
+In \lc{CardinalRoom.lean}, \lc{Nathanson.H} and \lc{Nathanson.Hstar}
+use pointwise set products as defined in \lc{OriginalFormulation.lean}.
+Names in the proof notes are relative to \lc{Nathanson.CardinalBounds}
+unless indicated. Start with
+\lc{singleton_criterion} for the general bound,
+\lc{Sharp.index_profile} and \lc{Joint.index_profile} for exact
+computations, and \lc{Category.coanalytic_complete} and
+\lc{Category.arbitrary_standard} for continuous inverse images in
+mathlib's usual product topologies. The Lean statements use the
+explicit predicate \lc{Joint.EventuallyAvoid} for the cardinal
+comparison. Identity~\eqref{eq:cm} is cited. Corollary~\ref{cor:exact},
+the semigroup topologies in Section~\ref{sec:topology}, the commutative
+law and the projective results in Section~\ref{sec:sharp} are proved
+on paper only.
+
+The general criteria in \cite{Criteria} and Theorem~\ref{thm:compression}
+have no countability assumption. Theorems~\ref{thm:projection}
+and~\ref{thm:thin} compute all spectra for particular laws.
+Theorems~\ref{thm:pair}, \ref{thm:labels} and~\ref{thm:projective}
+prescribe behavior on fixed images of \(\B\). A classification of all
+possible functions \(|Q|\mapsto\HH_Q(C)\) for uncountable semigroups
+remains beyond these results.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2.5pt}\setlength{\parsep}{0pt}
+\bibitem{Criteria}
+\emph{Intersection spectra with prescribed intersection and their complexity in
+\(\Z\)}, companion manuscript in the same proof archive, file
+\lc{PrescribedIntersections.pdf}.
+\bibitem{Joint}
+\emph{Which pairs of intersection spectra can a semigroup have?},
+companion manuscript in the same proof archive, file
+\lc{JointSpectra.pdf}.
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 Dec.\ 2026), pp.~1--3.
+\bibitem{VMT}
+W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+\bibitem{Badalov}
+E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group}, manuscript,
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1},
+\href{https://github.com/eliasbadalov/eliasbadalov.github.io/blob/1c041652a26f528239d44cd2958a00b39b43844d/fixed-group-sumset-intersection-spectra.html}{author's page}.
+\bibitem{Scope}
+SCOPE-Science, \emph{Classification of empty-core integer sumset-intersection spectra}, SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a7a700d7bf71981f88e4fbcd8d485a72188b75a7/2026/11/08/classification-of-empty-core-integer-sumset-intersection-spectra--0fc09945c29e/RESULT.md}{version a7a700d}.
+\bibitem{Jury}
+JuryBu, \emph{Nathanson sumset intersection empty and singleton spectra}, public proof archive, result~292,
+\href{https://github.com/JuryBu/swarm_math/blob/c3f31d24669ed3f1ace28b0e2517220be5019e7f/results/292_nathanson_sumset_intersection_empty_and_singleton_spectra/README.md}{version c3f31d2}.
+\bibitem{Trure}
+TrureTuring, public proof archive,
+\href{https://github.com/the-omega-institute/trureturing/issues/44736}{singleton outline},
+\href{https://github.com/the-omega-institute/trureturing/pull/46403}{Problem~10},
+\href{https://github.com/the-omega-institute/trureturing/blob/d754405f9f4d650084a326f15f01ac50ee195a74/Problems/nathanson-2026-problem14-infinite-spectrum.md}{Problem~14, version d754405}.
+\bibitem{Miller}
+A.~W.~Miller, \emph{A characterization of the least cardinal for which the Baire category theorem fails},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{86} (1982), 498--502.
+\bibitem{Bar}
+T.~Bartoszy\'nski, \emph{Combinatorial aspects of measure and category},
+\href{https://doi.org/10.4064/fm-127-3-225-239}{Fund.\ Math.\ \textbf{127} (1987), 225--239}.
+\bibitem{CM}
+M.~A.~Cardona and D.~A.~Mej\'ia, \emph{Localization and anti-localization cardinals},
+\href{https://arxiv.org/abs/2305.03248}{arXiv:2305.03248} (2023).
+\bibitem{Dodos}
+P.~Dodos and V.~Kanellopoulos, \emph{On pairs of definable orthogonal families},
+\href{https://arxiv.org/abs/0805.2033}{arXiv:0805.2033} (2008).
+\end{thebibliography}
+\end{document}

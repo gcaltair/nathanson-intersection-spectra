@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Intersection spectra of finite sets in infinite abelian groups},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Product and sumset intersections}
+\fancyhead[R]{\small\color{muted}Finite intersections}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Ba}{\N^{\N}}
+\newcommand{\Canto}{2^{\N}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\rk}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\len}{\operatorname{lh}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ban}{\mathsf b}
+\newcommand{\req}{\mathsf r}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Intersection spectra of finite sets\\[2pt]in infinite abelian groups}\par
+\vspace{7pt}
+\noindent{\large\color{muted}Finite criteria for two prescribed-intersection problems}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+Fix a finite set \(C\) in an infinite abelian group \(G\). We describe exactly which
+sets of orders can satisfy \(hC=\bigcap_q hA_q\) when \(\bigcap_q A_q=C\).
+For nonempty \(C\) both the general indexed problem and the decreasing problem
+reduce to a finite list of prefixes and a common rule for the remaining orders.
+The same finite subgroup of scalar multiples controls the difference between
+the problems. The proof realizes whole tables of common sums by strictly
+decreasing sequences. We characterize the empty intersection separately,
+prove a stabilization result under finite cyclic extensions, and give
+checkable examples in the integers.
+\par\vspace{6pt}
+\noindent{\small\color{muted}Research manuscript with Lean proofs. No external peer review or claim of priority.}\par
+
+\section{The two questions}
+Write \(\N=\{0,1,\dots\}\). All groups in this article are abelian.
+For \(A\subseteq G\), let \(hA\) be the set of sums of \(h\) elements of \(A\)
+with repetition, with \(0A=\{0\}\), even if \(A=\varnothing\). Write
+\(h\cdot A=\{ha:a\in A\}\) for the scalar image. Given a family of sets
+with intersection \(C\), its \emph{common sums} and \emph{spectrum} are
+\[
+ T_h=\bigcap_q hA_q,\qquad H(A_q)=\{h\in\pos:T_h=hC\}.
+\]
+An order in the spectrum succeeds. All other positive orders fail.
+We use exactly the conventions of Nathanson \cite[pp.~1--3]{Nathanson}.
+\begin{itemize}
+\item In Problem~2 the index set \(Q\) is fixed and infinite, and there must be
+infinitely many different sets among the \(A_q\). Repetitions and empty
+members are allowed. The resulting family of spectra is \(\HH_Q(C)\).
+\item In Problem~6 the sets form a decreasing sequence with infinitely many
+strict decreases. The family of spectra is \(\HHs(C)\).
+\end{itemize}
+The general semigroup criteria are proved separately in \cite{General}. Here
+\(G\) is infinite and \(C\) is a specified finite subset. We keep both fixed.
+
+\subsection{A finite answer for nonempty intersections}
+For the present subsection suppose \(C\ne\varnothing\). Translate by
+\(-c_0\) for some \(c_0\in C\), and again denote the resulting set by \(C\).
+All \(h\)-term sums shift by \(-hc_0\), so either problem is unchanged.
+Now \(0\in C\). Define
+\[
+ e=\min\{j\ge1:j\cdot G\text{ is finite}\},
+ \qquad E=e\cdot G,
+\]
+taking \(e=0\) when the set is empty. Thus \(E\) is a finite subgroup,
+\(e\ne1\), and \(E=\{0\}\) when \(e=0\).
+Choose an integer \(N\ge2\) satisfying
+\begin{equation}\label{eq:recovery}
+      h\ge N,\quad x+C\subseteq(h+1)C\quad\Longrightarrow\quad x\in hC .
+\end{equation}
+Such \(N\) exist by Lemma~\ref{lem:cut}. We also allow \(N=1\) in the special
+case \(2C=C\).
+
+Here is the finite test. Take a proposed \(X\subseteq\pos\) containing \(1\),
+and put \(Y=X\cap[1,N]\), \(m=\max Y\).
+\begin{enumerate}
+\item For each \(h\in[2,m]\setminus Y\) pick \(w_h\in NC\setminus hC\).
+Use the finite list of requests \((1,c)\) for all \(c\in C\) and
+\((h,w_h)\) for each pick. The first entry is called the cost.
+\item A set \(D\subseteq E\) \emph{fits} the requests if
+\(ex\in hD\) for every request \((h,x)\). Thus \(e\cdot C\subseteq D\),
+in particular \(0\in D\). The full set \(E\) always fits.
+\item Form \(R_D(k)\) from all sums at total cost \(k\) of the requests
+and the extra generators \((e,d)\), \(d\in D\), with repetitions.
+Include the empty sum at cost zero. If \(e=0\) the extra generators can be
+discarded. Only costs at most \(m\) need to be computed.
+\end{enumerate}
+\begin{thm}\label{thm:main}
+For each of the two problems impose first the common tail condition
+\begin{equation}\label{eq:tail}
+            N\le i\le j,\quad j\in X\quad\Longrightarrow\quad i\in X .
+\end{equation}
+Then \(X\) belongs to the indicated family exactly when the picks in
+step~1 can be made so that the corresponding test holds.
+\begin{align*}
+ \HH_Q(C)&:\quad \text{for each }k\in Y,\quad
+                 \bigcap_{D\ \mathrm{fits}} R_D(k)=kC,\\
+ \HHs(C)&:\quad \text{for one fitting }D,\quad
+                 R_D(k)=kC\quad\text{for every }k\in Y.
+\end{align*}
+In particular all infinite \(Q\) give the same answer, and
+\(\HHs(C)\subseteq\HH_Q(C)\). All decreasing realizations needed for
+sufficiency can be chosen strictly decreasing at every step.
+\end{thm}
+The intersection of the rows in the first test must be taken before
+comparison with \(kC\). A different fitting \(D\) may exclude each
+unwanted value. This distinction matters even for a core of six
+elements \cite{Six}. In \(\Z\), or more generally if \(e=0\), both tests
+use just the sums of the requests.
+
+The input for a finite calculation includes \(e,E,N\) and arithmetic
+on the indicated elements. We do not assume these data can be extracted
+from an arbitrary presentation of an abstract group. For an arbitrary
+infinite \(X\) the tail requirement is a mathematical condition. The
+list of permitted prefixes is finite and independent of the description
+of the tail. The theorem implies that each spectrum is finite or cofinite.
+
+\subsection{Context and organization}
+The global realization theorems in \cite{VMT} permit the semigroup to
+vary. Badalov \cite{Badalov} constructs a special common core in every
+infinite abelian group that realizes all spectra containing \(1\).
+The integer empty and singleton cases have public precedents
+\cite{Scope,Jury,Trure}. We treat these as known special cases.
+The finiteness of the orders violating \eqref{eq:recovery} in the integer
+case also follows from a result on pseudo-Frobenius elements
+\cite{Pseudo}. Indeed the gaps \((x,h)\) are in the cone of the
+semigroup generated by \((c,1)\), \(c\in C\), since \(0\le x\le h\max C\)
+for \(\min C=0\). Adding any nonzero element of the semigroup fills
+such a gap. In higher rank there is an extensive literature on
+the eventual structure of sumsets \cite{GSW}. We prove the recovery
+fact used here directly. The main additional step is the converse
+construction for all common sums. Section~\ref{sec:rows} gives this
+construction, and Sections~\ref{sec:closure} and \ref{sec:test} prove
+Theorem~\ref{thm:main}.
+\source{Statements for ordinary pointwise sumsets use \lc{AdditiveOriginal.lean}.
+The main finite tests are \lc{Scalar.intrinsic} in \lc{ScalarIntrinsic.lean}
+and \lc{Full.indexed}, \lc{Full.chain} in \lc{ScalarFull.lean}.
+Namespaces for this paper are relative to \lc{AbelianSpectra}.}
+
+\section{Realizing the common sums exactly}\label{sec:rows}
+A table \(T=(T_h)_{h\in\N}\) will be called additive if
+\(T_0=\{0\}\) and \(T_i+T_j\subseteq T_{i+j}\).
+Throughout this section each row is finite. The first row may be empty.
+\begin{thm}\label{thm:table}
+There is a strictly decreasing sequence with common sums exactly \(T_h\)
+at every \(h\) if and only if the table is additive and, with \(D_T=T_e\cap E\),
+\begin{equation}\label{eq:ready}
+ D_T\ne\varnothing,\qquad ex\in hD_T\quad(h\ge0,\ x\in T_h).
+\end{equation}
+Necessity holds even for a decreasing sequence of nonempty sets.
+\end{thm}
+For necessity, concatenate sums. The nonempty sets \(e\cdot A_n\)
+decrease inside the finite set \(E\), so they stabilize at a nonempty
+\(D\subseteq D_T\). Applying the scalar map to a representation of
+\(x\in T_h\) at a stage after stabilization gives \(ex\in hD\).
+
+\subsection{Choosing fresh letters}
+Put \(K=\ker(e:G\to G)\). It has finite index and is infinite. If
+multiplication by \(r\in\Z\) has finite image on \(K\), it has finite
+image on \(G\), by the finite coset decomposition. This holds exactly
+when \(r\in e\Z\). For \(e>0\) divide by \(e\) and apply minimality to
+the remainder. For \(e=0\) it means \(r=0\).
+
+\begin{lemma}\label{lem:avoid}
+Given a coset \(b+K\), a finite set \(F\) and \(n\in\N\), one can choose
+\(a\in(b+K)\setminus F\) such that
+\[
+       0\le i,j\le n,\quad (i-j)a\in F\quad\Longrightarrow\quad i-j\in e\Z.
+\]
+\end{lemma}
+\begin{proof}
+On writing \(a=b+u\), we need to avoid finitely many forbidden values
+under each of finitely many homomorphisms on \(K\) with infinite images,
+including the identity. Induct on their number. For the last map \(f\)
+choose a finite set of shifts \(V\subseteq K\) containing \(0\), and for
+each forbidden \(z\) include some \(v\) with \(z+f(v)\) allowed.
+For each earlier map \(g\), enlarge its forbidden set to include all
+translates of that set by \(-g(v)\), \(v\in V\). Choose \(u_0\) for
+the earlier maps by induction, then select \(v\in V\) so that
+\(f(u_0)+f(v)\) is allowed. Take \(u=u_0+v\).
+\end{proof}
+
+\subsection{Splitting a sum and keeping the exact cost}
+\begin{lemma}\label{lem:split}
+Suppose \(T\) is additive, \(h\ge1\), \(ex\in hD_T\).
+For finite \(F\) and \(n\in\N\) there exists a finite \(P\) with \(x\in hP\)
+such that
+\[
+ k\le n,\quad y\in kP\cap F
+ \quad\Longrightarrow\quad
+ y=dx+z,\qquad z\in T_j,\quad hd+j=k
+\]
+for some \(d,j\in\N\). For \(h\ge2\) we can require \(P\setminus F\ne\varnothing\).
+\end{lemma}
+\begin{proof}
+For \(h=1\) take \(P=\{x\}\). For the induction step write
+\(ex=eb+u\) with \(eb\in D_T\), \(u\in hD_T\).
+Use Lemma~\ref{lem:avoid} in \(b+K\) with the forbidden set enlarged to
+include
+\[
+        y-dx-z\quad (y\in F,\ 0\le d\le n,\ z\in\bigcup_{j\le n}T_j).
+\]
+For the resulting \(a\), split \(x-a\) at cost \(h\) by induction, with
+forbidden set \(\bigcup_{i\le n}(F-ia)\), and adjoin \(a\) to that set of
+summands. Any \(y\) to be checked now has a representation
+\[
+ y=ia+d(x-a)+z,\quad z\in T_j,\qquad i+hd+j=k\le n.
+\]
+Thus \((i-d)a=y-dx-z\) is protected, so \(i-d\in e\Z\).
+Retain \(\min(i,d)\) copies of \(x\) at cost \(h+1\) each.
+Excess copies of \(a\) occur in blocks of \(e\), with
+\(ea\in T_e\). Excess copies of \(x-a\) also occur in such blocks,
+with \(e(x-a)=u\in hD_T\subseteq T_{eh}\). If \(e=0\) there is no
+excess. Combine these contributions with \(z\) by additivity.
+The cost is exact in each case.
+\end{proof}
+
+\subsection{Diagonal construction}
+\begin{proof}[Sufficiency in Theorem~\ref{thm:table}]
+Schedule all \((h,x)\) with \(h\ge2\) and \(x\in T_h\) so that each
+occurs infinitely often. Allow idle stages. At stage \(n\ge1\) let
+\(F_n\) contain \(0,T_1\) and all earlier letters, that is,
+\(F_n=\{0\}\cup T_1\cup\bigcup_{j<n}P_j\). Protect the finite set
+\[
+             W_n=nF_n-\left(nF_n+\bigcup_{j\le n}T_j\right).
+\]
+Here subtraction is elementwise. Since \(0\in F_n\) and \(0\in T_0\),
+we have \(F_n\subseteq W_n\). Apply Lemma~\ref{lem:split} with \(W_n\)
+to get \(P_n\) realizing the scheduled request and containing a fresh
+letter outside \(F_n\). As \(x\in T_h\), additivity gives
+\begin{equation}\label{eq:safe}
+                  kP_n\cap W_n\subseteq T_k\qquad (k\le n).
+\end{equation}
+At an idle stage take \(P_n=\{a\}\) with \(ea\in D_T\) using
+Lemma~\ref{lem:avoid} for \(W_n\). If \(ka\in W_n\), \(k\le n\),
+then \(k\in e\Z\), which gives \eqref{eq:safe} in this case too.
+
+Set \(A_q=T_1\cup\bigcup_{n\ge q}P_n\). A fresh letter from \(P_q\)
+cannot reappear in a later packet by \eqref{eq:safe} with \(k=1\),
+since it would then belong to \(T_1\). Thus the sequence decreases
+strictly and has intersection \(T_1\). Every requested sum persists.
+
+Conversely suppose \(x\in\bigcap_q hA_q\). Use its first representation
+to find \(q\ge h\) with \(x\in hF_q\). In a representation over \(A_q\)
+assign each noncore term to a packet. Process the packets in decreasing
+order of their indices. At step \(n\) the sum has the form \(x=b+u+z\),
+where \(b\) is the sum of earlier terms and core letters, \(u\) the sum
+of \(k\) letters from \(P_n\), and \(z\in T_j\) the contribution already
+processed. Initially \(z=0\), \(j=0\). Both \(x\) and \(b\) lie in \(nF_n\)
+by padding with zeros. Hence \(u\in W_n\), and \eqref{eq:safe} allows us
+to replace \(z\) by \(u+z\in T_{k+j}\). Once only core letters remain,
+additivity gives \(x\in T_h\). The zeros used for bookkeeping need never
+be placed in any \(A_q\).
+\end{proof}
+\source{\lc{PrescribedCore.lean} and \lc{ExactRows.lean}, in particular
+\lc{Exact.modular_split}, \lc{Exact.Construction.cut},
+\lc{Exact.Ready.realize} and \lc{Exact.finite_rows}.}
+
+\section{What is forced by specified sums?}\label{sec:closure}
+Allow a finite set \(U_h\) of requests at every cost \(h\), with
+\(U_0\subseteq\{0\}\). A family meets the requests if
+\(U_h\subseteq\bigcap_q hA_q\) for all \(h\). Define fitting \(D\) and
+\(R_D\) as before for all these requests, and put
+\[
+                R(k)=\bigcap_{D\ \mathrm{fits}}R_D(k).
+\]
+The empty set \(D\) may fit if there are no requests of positive cost.
+Each \(R_D\) is additive, has finite rows and satisfies \(R_D(1)=U_1\)
+because \(e\ne1\). Finiteness follows by using only costs at most the
+row index and discarding zero-cost, zero-value generators.
+
+\begin{thm}\label{thm:forced}
+Every family meeting the requests has common sums containing \(R(k)\)
+at every \(k\). There is a family on the original \(Q\) with infinite
+range attaining all these lower bounds simultaneously.
+
+Every decreasing sequence of nonempty sets meeting the requests has
+common sums containing one entire \(R_D\) for some nonempty fitting \(D\).
+Every such \(R_D\) is attained exactly by a strictly decreasing sequence.
+\end{thm}
+\begin{proof}
+For any member \(A_q\), the scalar image \(D=e\cdot A_q\) fits. Indeed
+\(ex\) is the sum of the scalar images of any \(h\) summands for \(x\).
+Each \(d\in D\) can itself be formed by repeating one letter \(e\) times.
+Consequently \(R_D(k)\subseteq kA_q\). In the decreasing case take the
+eventually constant scalar image to get one \(D\) valid for every row and
+every term, using monotonicity for earlier terms.
+
+For a fitting \(D\), every \(x\in R_D(h)\) satisfies \(ex\in hD\).
+This is true of requests by definition, of each \((e,d)\) by repetition,
+and is preserved under addition. Since \(D\subseteq R_D(e)\cap E\),
+Theorem~\ref{thm:table} applies if \(D\ne\varnothing\). If \(D=\varnothing\)
+fits, the constant empty sequence has exactly those rows. Take the union
+of the lists of members from all fitting \(D\). There are only finitely
+many branches and the branch for \(D=E\) is strictly decreasing. Reindex
+the resulting list by any surjection from \(Q\) onto the branch and stage
+pairs. Its range is infinite and its common sums are precisely \(R(k)\).
+\end{proof}
+In particular a table with finite rows is the exact table of some indexed
+family if and only if it is unchanged by \(U\mapsto R\), with \(U_0=\{0\}\).
+The test for a decreasing sequence is \eqref{eq:ready} and additivity.
+
+To obtain a criterion for spectra, use \(U_1=C\), and at every failed
+\(h\ge2\) request one \(w_h\notin hC\). No other requests are needed.
+By Theorem~\ref{thm:forced}, we have to avoid all extra sums at successful
+orders either in \(R\) or in one nonempty fitting \(R_D\), respectively.
+The first row is exactly the prescribed intersection. The simultaneous
+lower bound in the theorem proves necessity even when some actual
+common-sum rows of the original family are infinite.
+\source{\lc{ScalarClosure.lean}, \lc{forced_lower}, \lc{attain}, \lc{indexed_rows},
+\lc{chain_lower}, \lc{attain_chain}. See \lc{ScalarSpectra.lean} for
+\lc{Scalar.problem_two} and \lc{Scalar.problem_six}.}
+
+\section{From all orders to a finite list}\label{sec:test}
+Assume again \(0\in C\). Write \(L=\bigcup_{h\ge0}hC\), the additive
+monoid generated by \(C\).
+\begin{lemma}\label{lem:cut}
+There is a bound \(N\) as in \eqref{eq:recovery}. If \(L\) is finite,
+one may stop at the first \(N\ge1\) with \(NC=(N+1)C\).
+\end{lemma}
+\begin{proof}
+Otherwise choose strictly increasing \(h_i\) and
+\(x_i\notin h_iC\) with \(x_i+C\subseteq(h_i+1)C\).
+As \(0\in C\), choose a representation for \(x_i\) in \((h_i+1)C\).
+The multiplicity vectors in \(\N^{|C|}\) have a coordinatewise
+nondecreasing pair, by successively taking infinite nondecreasing
+subsequences in each coordinate. Thus \(x_j=x_i+u\) for \(i<j\)
+and \(u\in(h_j-h_i)C\). Adding just one letter of \(u\) fills the
+gap at \(x_i\), so \(x_j\in h_jC\), a contradiction.
+For finite \(L\), the nested sumsets eventually stabilize and the
+first equality implies \(hC=L\) for all \(h\ge N\).
+\end{proof}
+
+Call \((h,x)\) recoverable if \(x+tC\subseteq(h+t)C\) for some
+\(t\in\N\). Recoverable pairs are closed under addition, by using the
+sum of the two delays. For \(h\ge N\) they always satisfy \(x\in hC\).
+Indeed apply \eqref{eq:recovery} successively to all elements of
+\(x+(t-1)C\), then with one fewer summand, until the delay is zero.
+In particular, for finite \(L\), \emph{every} bound satisfying
+\eqref{eq:recovery} has \(NC=L\), since every element of \(L\) is
+recoverable at cost \(N\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A common \(h\)-term sum is recoverable if some order \(k\ge h\)
+succeeds, since one may add any \(k-h\) core letters. This proves the
+tail condition. For each required pick take an extra common \(h\)-term
+sum in the given family. It belongs to \(mC\subseteq NC\) by padding
+with zeros. The lower bounds in Theorem~\ref{thm:forced} give the
+two necessary tests.
+
+Conversely assume the tests and the tail condition. No failure in
+\([1,m]\) has been left without a request. Every failure \(h>m\) has
+no later success. Indeed if \(m<N\), order \(N\) fails, and if \(m=N\)
+use \eqref{eq:tail} directly. For each such \(h\) add a request at cost
+\(h\) for any \(v_h\in K\setminus hC\), possible since \(K\) is infinite.
+Every fitting \(D\) remains fitting, since \(ev_h=0\in hD\). None of the
+new requests can contribute to a successful row. Only successes above
+\(N\) remain to be checked.
+
+If \(e=0\), every original request is recoverable. For the picks this
+follows from cleanness at \(m\), since \(w_h+(m-h)C\subseteq mC\).
+Hence their additive closure is clean in all rows above \(N\).
+If \(e>0\), the group has bounded exponent since
+\(|E|e\) annihilates it. In particular \(L\) is finite, hence \(NC=L\).
+The set \(D_0=L\cap E\) fits, as the scalar multiples of the original
+requests lie in \(D_0\) and \(0\in D_0\). Its original rows stay in \(L\),
+which settles the indexed test by intersection. In the decreasing test,
+if a success above \(N\) exists then \(m=N\). For \(e\le N\) the
+chosen \(D\) lies in \(NC\), by padding its cost-\(e\) generators to the
+successful cost \(N\). For \(e>N\), replace \(D\) by \(D_0\), without
+changing any row through \(N\). The original rows now stay in \(L\)
+also in the decreasing test. Applying Theorem~\ref{thm:forced} proves
+the result in both cases.
+\end{proof}
+\source{\lc{Stability.lean}, \lc{ScalarPrefix.lean}, \lc{ScalarTruncate.lean},
+\lc{ScalarHorizon.lean}, \lc{ScalarFull.lean}, \lc{ScalarFree.lean},
+\lc{ScalarIntrinsic.lean} and \lc{ScalarCenter.lean}.}
+
+\subsection{Computation}
+Only inclusion-minimal fitting \(D\)'s matter, by monotonicity in \(D\).
+They can be found by beginning with \(e\cdot C\). For each additional
+request \((h,x)\), extend each current \(D\) by the letters of each
+representation of \(ex\) as a sum of \(h\) elements of \(E\), then
+remove strict supersets. A fitting set contains such an extension of
+a previous minimal set, so induction proves completeness.
+For each remaining \(D\), if \(V_i\) denotes the available generators
+of positive cost \(i\), use
+\[
+ R_D(0)=\{0\},\qquad R_D(k)=\bigcup_{i=1}^k(V_i+R_D(k-i)).
+\]
+Remove the first generator of a nonempty sum to verify this recurrence.
+All these searches are finite. The number of branches may grow
+exponentially with \(|E|\).
+
+There are several ways to obtain the bound. For normalized finite
+\(C\subset\Z\), \(\min C=0\), \(d=\max C>0\), one may use
+\(\max(2,d+2-|C|)\) by the endpoint structure of
+Granville and Walker \cite{GW}. For general coordinates
+\(\Z^r\times K_0\), \(K_0\) finite of order \(k\), let \(M\) bound the
+diameters of the integer coordinates. The following coarser bound
+allows torsion.
+\begin{prop}\label{prop:bound}
+Put
+\[
+ B(0,M,k)=k,\qquad B(r+1,M,k)=(2M+1)B(r,M(2M+1),k).
+\]
+Then \(\max(2,(|C|-1)(B(r,M,k)-1))\) satisfies \eqref{eq:recovery}.
+\end{prop}
+\begin{proof}
+Every nonempty zero-sum list with integer coordinates bounded in
+absolute value by \(M\) has a nonempty zero-sum sublist of length at
+most \(B(r,M,k)\). In rank zero use partial sums in the finite group.
+For the inductive step partition the list into blocks minimal for a
+nonempty zero sum in the first coordinate. Each has length at most
+\(2M+1\). Indeed, arrange signs to keep the first partial sums in
+\([-M,M]\), choosing the opposite sign to the current nonzero partial
+sum. Partial sums before the last are distinct by minimality.
+Apply induction to the projected block sums and take the corresponding
+blocks.
+
+Now let \(x\notin hC\) with \(x+C\subseteq(h+1)C\). A word of length
+\(h+1\) for \(x\) has no zero. For each letter \(c\) compare it with
+a word of the same length for \(x+c\). The list of differences sums to
+\(c\). Its shortest sublist summing to \(c\) has length at most \(B-1\),
+by adjoining \(-c\) and applying the zero-sum assertion. Here
+\(-c\in C-C\), and any nonempty zero sum omitting it would contradict
+minimality. Changing only the selected positions gives \(x+c\).
+If \(c\) occurred at least \(B\) times in the original word, we could
+delete one unchanged copy to obtain \(x\in hC\). Hence \(h+1\le
+(|C|-1)(B-1)\), as required.
+\end{proof}
+Smaller bounds can be verified by checking \eqref{eq:recovery} up to
+a known upper bound. The finite search can also be organized by
+representations of sums, as detailed in \lc{Toric.md}.
+\source{\lc{SmallZero.lean}, \lc{DifferenceBound.lean}, \lc{LetterBound.lean},
+\lc{CoordinateBound.lean}. The rank-one statements are detailed in
+\cite{Integer}. See \lc{ScalarDP.lean}, \lc{ScalarDecide.lean} and the
+\lc{ScalarRun} modules for executable tests, including
+\lc{pool_exact} and \lc{fixed_all}.}
+
+\section{The empty intersection}
+The first row in Theorem~\ref{thm:table} was allowed to be empty for
+this reason. Put \(F=\{0\}\cup(\pos\setminus X)\) for a proposed
+\(X\subseteq\pos\). For a nonempty collection \(\mathcal D\) of nonempty
+subsets of \(E\), write
+\[
+       J(\mathcal D)=\{j\in\N:\textstyle\bigcap_{D\in\mathcal D}jD\ne\varnothing\}.
+\]
+\begin{thm}\label{thm:empty}
+Both problems require \(1\notin F\) and \(F+F\subseteq F\).
+Under these conditions
+\begin{align*}
+ X\in\HHs(\varnothing)&\iff e\in F,\\
+ X\in\HH_Q(\varnothing)&\iff F=\{0\}\ \text{or}\quad
+       \exists\mathcal D\quad e\cdot J(\mathcal D)\subseteq F\subseteq J(\mathcal D).
+\end{align*}
+Here \(e\cdot J=\{ej:j\in J\}\).
+\end{thm}
+\begin{proof}
+A positive order fails exactly when some sum is common, giving additivity.
+A decreasing sequence has a nonempty stable scalar image, hence \(e\in F\).
+Conversely take \(T_h=\{0\}\) for \(h\in F\) and \(T_h=\varnothing\)
+otherwise and apply Theorem~\ref{thm:table}.
+
+For general families \(F=\{0\}\) is obtained using an empty member and
+infinitely many distinct singletons. Otherwise every member is nonempty.
+Let \(\mathcal D=\{e\cdot A_q:q\in Q\}\). Applying the scalar map to a
+common sum gives \(F\subseteq J(\mathcal D)\). Replacing each scalar
+image by a sum of \(e\) equal letters gives \(e\cdot J(\mathcal D)\subseteq F\).
+
+For sufficiency the case \(e=0\) follows from the decreasing answer by
+reindexing. Assume \(e>0\). For positive \(h\in F\) choose
+\(r_h\in\bigcap_{D\in\mathcal D}hD\). In increasing order of \(h\),
+lift to \(w_h\in G\) with \(ew_h=r_h\) so that no nonzero multiple
+\(iw_h\), \(0<i<e\), lies in the subgroup generated by \(E\) and
+the preceding lifts. That subgroup is finite by bounded exponent,
+so Lemma~\ref{lem:avoid} applies in the desired coset.
+
+Use requests \((h,w_h)\) only. Each \(D\in\mathcal D\) fits.
+Realize each \(R_D\) by a strict chain and combine the finitely many
+branches as in Theorem~\ref{thm:forced}. At cost \(k\), a common value
+has one expression for each \(D\). Eliminate the lifts in decreasing
+order. For the largest remaining lift \(w_h\), its multiplicities have
+the same residue \(s\) modulo \(e\) in all expressions, by the choice
+of lift. Subtract \(s\) copies everywhere. Each remaining block of \(e\)
+copies can be replaced by \(h\) scalar generators from the corresponding
+\(D\), preserving both cost and value. Continue until only scalar
+generators remain. The residual common cost is \(ej\), \(j\in J(\mathcal D)\).
+Each removed cost \(hs\) belongs to \(F\), so \(k\in F\).
+All positive orders in \(F\) already have their requested sum, and the
+first row is empty. This proves the assertion.
+\end{proof}
+\source{\lc{ExactRows.lean}, \lc{Exact.empty_chain} and \lc{EmptyIndexed.lean}.
+The integer specialization agrees with \cite{Scope,Jury}.}
+
+\section{Dependence on the ambient group}
+Return to \(0\in C\), and choose \(N\ge2\) as in \eqref{eq:recovery}.
+Let \(\mathcal M(C,N)\) denote the answer obtained using only the
+requests in Theorem~\ref{thm:main}, keeping the tail condition and
+omitting the scalar generators. We still require \(1\in X\subseteq\pos\).
+Every \(R_D\) contains the sums of the requests. Therefore this is an
+upper bound in either problem and under any embedding into an infinite
+abelian group. In fact the picks are in \(NC\) and all tests without
+scalar generators are internal to \(L\). Condition~\eqref{eq:recovery}
+is unchanged by embedding, since \(0\in C\) forces \(x\in(h+1)C\)
+in its premise.
+
+If \(L\cap E\subseteq eC\), the fitting set \(D_0=L\cap E\) contributes
+only generators already expressible at the stated cost. Hence both
+families equal \(\mathcal M(C,N)\). This applies if \(e=0\) or \(E=\{0\}\).
+It also applies in every embedding when \(L\) is infinite, since a group
+with a finite positive scalar image has bounded exponent.
+For a finite direct factor \(K_0\), the modulus \(e\) is unchanged.
+In the decreasing test a fitting set can always be restricted to lie
+in \(L\). Indeed, if \(m\ge e\), pad each scalar generator to cost \(m\).
+Otherwise replace the fitting set by \(D_0\).
+Since \((L\times\{0\})\cap(e\cdot(G\times K_0))=(L\cap E)\times\{0\}\),
+the decreasing test is unchanged. If \(e\cdot K_0=\{0\}\), the indexed
+test is also unchanged.
+
+\begin{thm}\label{thm:ambient}
+Put \(B=1+N(N-2)\) and \(K_1=\Z/B^{N-2}\Z\), and embed \(C\) with
+second coordinate zero. The indexed family for \(G\times K_1\)
+is exactly \(\mathcal M(C,N)\), and the decreasing family stays equal
+to \(\HHs(C)\) in \(G\). In \(G\times\Z\) both families are
+\(\mathcal M(C,N)\).
+\end{thm}
+\begin{proof}
+It remains to prove indexed sufficiency for the finite cyclic extension.
+For each pick \(w_d\), \(2\le d<N\), put \(b_d=B^{N-1-d}\) in \(K_1\).
+Use the two sets
+\[
+ S_0=NC\times\{0\},\quad
+ S_1=(C\times\{0\})\ \cup\
+ \bigcup_d\{(0,b_d),(w_d,-(d-1)b_d)\}.
+\]
+Both meet every finite request, the second by using \(d-1\) copies of
+the first added letter and one of the second. To analyze a common sum
+of cost \(k\le N\), take a representation over \(S_1\). Its second
+coordinate is zero. Let \(d\) be the largest index used, with counts
+\(i,j\) of the displayed letters. Multiply the second coordinate by
+\(B^{d-2}\) to obtain \(i\equiv(d-1)j\pmod B\). Both sides are between
+zero and \(B-1\), since \(i+j\le N\) and \(d\le N-1\). Hence \(i=(d-1)j\).
+Remove these letters as \(j\) copies of the request \((d,w_d)\), then
+repeat. We have expressed the common sum by the original requests at
+exact cost. With no picks, only core letters occur.
+
+By the lower bound of Theorem~\ref{thm:forced}, the intersection of
+all fitting rows lies inside the common rows of these two sets. Thus
+the indexed test succeeds. Theorem~\ref{thm:main} supplies the required
+infinite range and tail. Finally \(G\times\Z\) has modulus zero.
+\end{proof}
+\source{\lc{ScalarMap.lean}, \lc{ScalarFactor.lean}, \lc{FiniteTags.lean},
+\lc{CyclicTags.lean}, \lc{AmbientMaximum.lean}, in particular
+\lc{Auxiliary.largest} and \lc{Auxiliary.stabilization}. The bound on the
+cyclic order is sufficient. Optimality is not asserted.}
+
+\section{Certificates and integer examples}
+Let \(C\) be nonempty and finite. A finite set \(P\) of pairs
+\((h,x)\) with \(h\ge2\) and \(x\notin hC\) prescribes the rows
+\[
+                   T_h=hC\cup\{x:(h,x)\in P\}.
+\]
+To verify additivity it suffices to check
+\begin{align}
+ x+c&\in T_{h+1} &&((h,x)\in P,\ c\in C),\label{eq:step}\\
+ x+y&\in T_{h+k} &&((h,x),(k,y)\in P).\label{eq:pair}
+\end{align}
+Indeed iteration of \eqref{eq:step} handles adding any sum of core letters.
+For a given finite set of failures \(F\subseteq\{2,3,\ldots\}\),
+a decreasing realization exists exactly when such a \(P\) projects
+onto \(F\) and \eqref{eq:ready} holds. In the indexed case replace
+\eqref{eq:ready} by the requirement that the table be fixed under the
+operation in Theorem~\ref{thm:forced}. For necessity select one extra
+sum at each failure and use the finite rows obtained from that theorem.
+All remaining rows are ordinary, so the list of differences is finite.
+Sufficiency follows from the corresponding realization theorem.
+
+In particular, the sole failure \(d\ge2\) can be attained in the decreasing
+problem precisely when there is \(x\) with
+\begin{gather*}
+ x\notin dC,\quad x+C\subseteq(d+1)C,\quad 2x\in(2d)C,\\
+ \big(e=d\ \text{and}\ x\in E\big)\qquad\text{or}\qquad
+                     ex\in d(eC\cap E).
+\end{gather*}
+For sufficiency use \(P=\{(d,x)\}\). For necessity any common extra
+at \(d\) has the first three properties. If the eventually stable scalar
+image \(D\) is contained in \(eC\), its fitting condition gives the last
+alternative. Otherwise any \(x\in D\setminus eC\) is a common extra at
+\(e\), so \(e=d\), and this \(x\) works.
+\source{\lc{FiniteDefects.lean}, \lc{Defects.chain_iff}, \lc{Defects.indexed_iff},
+\lc{SingleFailure.lean}, \lc{Single.chain_iff} and \lc{Single.allowed_iff}.}
+
+\subsection{Two complete rules in the integers}
+Write \(s_h\) for \(h\in X\). For the following cores both problems have
+the exact rules in the table, together with \(1\in X\subseteq\pos\)
+and \eqref{eq:tail} at the indicated \(N\).
+\[
+ \begin{aligned}
+  C_6&=\{0,5,8,17,18,21\},\\
+  C_{11}&=\{0,23,33,42,48,65,84,87,110,117,129\}.
+ \end{aligned}
+\]
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Core & \(N\) & Additional conditions\\
+\midrule
+\(C_6\)&5&\(s_3\land s_4\Rightarrow s_2\)\\
+\(C_{11}\)&8&\(s_4\land s_5\Rightarrow s_2\lor s_3\),\quad \(s_7\Rightarrow s_6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are details of the finite checks. With \(C=C_6\), the only
+\(x\notin2C\) with \(x+C\subseteq3C\) is \(33\), and
+\(66\notin4C\). For \(C=C_{11}\), when 4 succeeds the only possible
+extra at 2 is \(123\), and the only one at 3 is \(238\).
+Their sum \(361\) is absent from \(5C\). Also
+\(x+C\subseteq7C\) implies \(x\in6C\). These give all the necessary
+local conditions. To reproduce these computations, encode a finite
+nonnegative set \(A\) by \(M(A)=\sum_{a\in A}2^a\).
+Starting at \(M(0C)=1\), take the bitwise union of left shifts by the
+letters of \(C\) to get the next row. From a successful row \(k\), take
+the bitwise intersection of right shifts by all core letters \(k-h\)
+times to find possible common sums at \(h\). This includes all candidates
+since \(0\in C\). Checking one-step recovery at \(5\le h<17\) and
+\(8\le h<120\), respectively, gives the claimed bounds using the
+integer onset above.
+
+For sufficiency, choose a failure pattern on \([2,N-1]\) consistent
+with the table. In the following recipes use an entry at order \(h\)
+only if \(h\) fails.
+\begin{itemize}
+\item For \(C_6\), at 2 use \(15\) if 3 fails and \(33\) otherwise.
+At 3 use \(20\) and also \(32\) if 2 fails. At 4 use \(66\).
+\item For \(C_{11}\), at 2 use \(123\). At 3 use \(142\) if both 2 and
+4 fail, and \(238\) otherwise. At 4 use \(157\), adding \(190\) if
+both 2 and 3 fail. At 5 use \(361\) if 2 and 3 fail and 4 succeeds,
+and \(148\) otherwise. At 6 use \(664\), at 7 use \(793\).
+\end{itemize}
+The entries lie outside their ordinary rows. Equations~\eqref{eq:step}
+and \eqref{eq:pair} hold for every allowed pattern, as checked by the
+same masks. Explicitly, form the finite list of pairs \(P\) from each
+pattern. For each pair \((h,x)\), check that bit \(x\) of \(M(hC)\)
+is zero. For each \(c\in C\) look up bit \(x+c\) in \(M((h+1)C)\)
+or the pair \((h+1,x+c)\) in \(P\). For each \((k,y)\in P\) do the
+same lookup for \((h+k,x+y)\). These loops have only \(2^3\) and \(2^6\)
+candidate patterns before filtering. The Lean proofs perform the finite
+checks by kernel reduction. Since \(e=0\), the scalar condition is
+automatic. Thus every allowed pattern can continue with all successes
+from \(N\) on. Truncation at any positive order preserves realizability
+by the finite test with the same picks below the last retained success.
+The tail condition and Theorem~\ref{thm:main} now give all cases.
+
+In \(C_{11}\) the spectrum missing exactly \(2,3\) is impossible. It is the
+intersection of the attainable spectra missing \(2\) and \(3\) separately,
+and the union of the attainable spectra missing \(2,3,4\) and \(2,3,5\).
+Truncate at 5 to get the same obstruction for finite spectra. Thus
+neither operation preserves these fixed-core families, even in each
+of the finite and cofinite classes separately.
+\source{\lc{IntegerMasks.lean}, \lc{IntegerCertificates.lean},
+\lc{IntegerForcing.lean}, \lc{IntegerLaw.lean}, \lc{IntegerJoin.lean},
+\lc{IntegerInteraction.lean} and \lc{IntegerEleven.lean}.
+See \lc{Masks.Join.classification}, \lc{Masks.Interaction.classification}
+and \lc{Masks.Interaction.counter}.}
+
+\section{Verification and limits}
+The proof archive provides a clean-build script and log with the Lean
+toolchain and mathlib revision. The file \lc{OriginalFormulation.lean}
+connects the definitions to the two original questions.
+Only the Lean declarations are machine checked. The auxiliary Python
+software illustrates how to compute the finite tests. Its independent
+examples and timing do not enter the main proofs. The prescribed-core
+results here concern finite \(C\) and infinite abelian \(G\).
+For arbitrary infinite \(C\) or noncommutative semigroups use the
+general characterizations in \cite{General}.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{General}
+\emph{Intersection spectra with prescribed intersection and their complexity in
+\(\Z\)}, companion manuscript, \lc{PrescribedIntersections.pdf}.
+\bibitem{Integer}
+\emph{Sumset intersections with a prescribed finite set of integers}, companion manuscript, \lc{IntegerCores.pdf}.
+\bibitem{Six}
+\emph{Sumset intersection spectra of six points}, companion manuscript, \lc{SixPoint.pdf}.
+\bibitem{Pseudo}
+J.~I.~Garc\'ia-Garc\'ia, I.~Ojeda, J.~C.~Rosales and A.~Vigneron-Tenorio,
+\emph{On pseudo-Frobenius elements of submonoids of \(\N^d\)},
+\href{https://arxiv.org/abs/1903.11028}{arXiv:1903.11028} (2019), Theorem~6.
+\bibitem{GSW}
+A.~Granville, J.~Smith and A.~Walker,
+\emph{Improved stability for the size and structure of sumsets},
+\href{https://arxiv.org/abs/2406.03275}{arXiv:2406.03275} (2024).
+\bibitem{GW}
+A.~Granville and A.~Walker, \emph{A tight structure theorem for sumsets},
+\href{https://arxiv.org/abs/2006.01041v2}{arXiv:2006.01041v2} (2021).
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 Dec.\ 2026), pp.~1--3.
+\bibitem{VMT}
+W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+\bibitem{Badalov}
+E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group}, manuscript,
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1},
+\href{https://github.com/eliasbadalov/eliasbadalov.github.io/blob/1c041652a26f528239d44cd2958a00b39b43844d/fixed-group-sumset-intersection-spectra.html}{author's page}.
+\bibitem{Scope}
+SCOPE-Science, \emph{Classification of empty-core integer sumset-intersection spectra}, SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a7a700d7bf71981f88e4fbcd8d485a72188b75a7/2026/11/08/classification-of-empty-core-integer-sumset-intersection-spectra--0fc09945c29e/RESULT.md}{version a7a700d}.
+\bibitem{Jury}
+JuryBu, \emph{Nathanson sumset intersection empty and singleton spectra}, public proof archive, result~292,
+\href{https://github.com/JuryBu/swarm_math/blob/c3f31d24669ed3f1ace28b0e2517220be5019e7f/results/292_nathanson_sumset_intersection_empty_and_singleton_spectra/README.md}{version c3f31d2}.
+\bibitem{Trure}
+TrureTuring, public proof archive,
+\href{https://github.com/the-omega-institute/trureturing/issues/44736}{singleton outline},
+\href{https://github.com/the-omega-institute/trureturing/pull/46403}{Problem~10},
+\href{https://github.com/the-omega-institute/trureturing/pull/46412}{Problem~13},
+\href{https://github.com/the-omega-institute/trureturing/blob/d754405f9f4d650084a326f15f01ac50ee195a74/Problems/nathanson-2026-problem14-infinite-spectrum.md}{Problem~14, version d754405}.
+\end{thebibliography}
+\end{document}

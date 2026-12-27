@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Intersection spectra with prescribed intersection},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Product and sumset intersections}
+\fancyhead[R]{\small\color{muted}Prescribed intersection}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Ba}{\N^{\N}}
+\newcommand{\Canto}{2^{\N}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\rk}[1]{\langle #1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\len}{\operatorname{lh}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ban}{\mathsf b}
+\newcommand{\req}{\mathsf r}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Intersection spectra with prescribed\\[2pt]intersection and their complexity in \(\Z\)}\par
+\vspace{7pt}
+\noindent{\large\color{muted}Characterizations for Nathanson's Problems 2 and 6}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+For a fixed semigroup and intersection, we characterize the orders at which taking products commutes with taking intersections. For decreasing sequences the invariant is the matching number of a family of representation hypergraphs on a single set of outside letters. For a general infinite index set it is a coloring condition with obstructions generated from finite words. In countable semigroups the resulting families of spectra are analytic. We construct one infinite set \(C\subset\Z\) for which both families coincide and are complete analytic, even when the variable targets are restricted to succeed at all positive even orders. A stronger section theorem realizes every analytic family of binary sequences by fixing some failed orders and varying one choice in each of a sequence of pairs. The construction gives a separate, exact classification of all spectra for this \(C\). The main theorems have machine-checked proofs in Lean~4.
+\par\vspace{6pt}
+\noindent{\small\color{muted}This manuscript accompanies a proof archive. It has not undergone external peer review. Statements of priority are deliberately avoided.}\par
+
+\section{The prescribed-intersection problem}\label{sec:problem}
+Write \(\N=\{0,1,\ldots\}\). Let \(S\) be a semigroup and \(C\subseteq S\).
+For \(h\in\pos\), \(C^h\) consists of all products of exactly \(h\) letters from \(C\), in order, with repetitions allowed. The product need not commute. In additive notation we use \(hC\). A family \((A_q)_{q\in Q}\) with intersection \(C\) has \emph{spectrum}
+\[
+ H(A_q)=\{h\in\pos:C^h=\bigcap_{q\in Q} A_q^h\}.
+\]
+Call its members successful orders. All other positive orders fail. Order 1 always succeeds. In this paper the \emph{core} is the common intersection, specified before looking for a realizing family.
+
+For an infinite set \(Q\), let \(\HH_Q(C)\) collect the spectra of all such families with infinitely many distinct members. We use the convention of \cite[\S1]{Nathanson}, where members are subsets of \(S\). They may repeat and a member may be empty. Let \(\HHs(C)\) collect the spectra of decreasing sequences with intersection \(C\) that change infinitely often. Their terms are necessarily nonempty. Indexing them from zero instead of one changes nothing. These are precisely Problems 2 and 6 of \cite{Nathanson}, the latter numbered 5 in the first two versions. The semigroup is fixed throughout each question. We work with ordinary classical choice.
+
+\paragraph{Reading the two answers.}
+Given \(S,C\), Theorem~\ref{thm:match} lists the entire family in Problem~6 by varying one subset of \(S\setminus C\). Given \(S,C,Q\) and a proposed \(X\), Theorem~\ref{thm:colors} answers Problem~2 by testing a hypergraph built from the multiplication table. The hyperedges may be infinite. We understand the problem as asking for an exact set-theoretic characterization. Neither answer requires an effective presentation of \(S\).
+
+\subsection{Results}
+Theorems~\ref{thm:match} and~\ref{thm:colors} give necessary and sufficient conditions on \(X\subseteq\pos\) for arbitrary \(S,C\). They use no realizing families as parameters. In particular, the first uses just one common reservoir of letters, which can always be chosen countably infinite. The second uses one extra product for each failure and the least class of finite words generated by two rules. If \(C\) is countable, the test is independent of the infinite index cardinal. Theorem~\ref{thm:cover} shows exactly how an arbitrary set-cover problem can occur when only order 3 is to fail.
+
+Our main result on the limitations of simpler tests is the following. A set of binary sequences is \emph{analytic} if it is the projection of a closed set with a Baire-space witness. It is \emph{complete analytic} if it is analytic and every analytic subset of Baire space is its continuous preimage. Section~\ref{sec:descriptive} gives the needed facts and fixes the coding conventions.
+
+\begin{thm}\label{thm:main}
+For every countable semigroup, prescribed core and infinite \(Q\), both families of spectra are analytic. There exists one infinite \(C\subset\Z\), containing zero, such that for every infinite \(Q\),
+\[
+             \HH_Q(C)=\HHs(C),
+\]
+and this family is complete analytic. Its complement is not analytic. The intersection with the closed set of spectra containing every positive even number is also complete analytic, with nonanalytic complement. In particular, both sets are non-Borel.
+\end{thm}
+
+The same core has the following exact universality. For \(B,F\subseteq\N\), put
+\[
+ X(B,F)=\pos\setminus\big(\{4j+9:j\in B\}\cup\{4n+11:n\in F\}\big).
+\]
+Let \(s(F)=\{2n:n\in F\}\cup\{2n+1:n\notin F\}\). A family is \emph{hereditary} if it contains every subset of each of its members.
+\begin{thm}\label{thm:section}
+As \(B\) varies, the families \(\{F:X(B,F)\in\HHs(C)\}\) are exactly the nonempty hereditary analytic families. The families
+\(\{F:X(B,s(F))\in\HHs(C)\}\) are exactly all analytic families, including the empty one. Both assertions hold simultaneously for \(\HH_Q(C)\) with any infinite \(Q\).
+\end{thm}
+Thus one binary choice of a failed order in each pair \(8n+11,8n+15\) suffices, with the background \(B\) fixed for the family under study. This concerns the complexity of the \emph{entire family of realizable spectra} for one fixed intersection. It differs from prescribing an individual spectrum and looking for an intersection that works.
+
+\subsection{Context}
+Nathanson's earlier work \cite{Early} and that of Marques and Nathanson \cite{MN} give the sumset problem and examples of selective failures. Van Doorn, Monticone and Tang \cite[Theorems 1.1--1.2]{VMT} classify the global spectra obtained by allowing the ambient semigroup to vary, using single-exclusion constructions and products. We use the infinite-index and infinite-range convention of the later problem statement. Badalov \cite{Badalov} constructs, in every infinite abelian group, a special common intersection realizing all spectra containing 1. Such a core has a very simple family of spectra. The complete analytic example below builds in incompatibilities between otherwise available failures.
+
+The public archive \cite{Wave} treats realization in \(\Z\) with an available choice of intersection. The empty integer intersection is treated in \cite{Scope,Jury} and the singleton case in \cite{Jury,Trure}. The proof of Problem~10 in \cite{Trure} contains a closely related result. For a fixed order and value, it characterizes preservation for \emph{every} strictly decreasing sequence by finiteness of the minimal supports. The intersection in that universal assertion ranges over all cores. Our hypergraphs retain only letters outside the prescribed \(C\), and one choice of these letters must account for all successes and failures together. The realizations in \(\N\) for Problems~13 and 14 in \cite{Trure} allow the intersection to vary. We use the elementary cancellation idea of two large opposite-signed summands, familiar from \cite{MN}. Our construction also has to prove a converse for \emph{every} family with the same prescribed intersection. The large test letters introduced in Section~\ref{sec:build} are essential to that converse. The public sources are discussed to delimit claims, without assuming peer review of any proof archive.
+
+Descriptive set theory has also been applied to additive combinatorics. For example, \cite{MZ} proves coanalytic completeness of the Hindman ideal, \cite{FKL} realizes nonempty analytic sets as sets of IP-limit points and \cite{BL} studies the complexity of recognizing a set as a nontrivial sumset. Here the input is a set of orders, while \(C\) and the ambient operation remain fixed.
+
+\section{Decreasing sequences and matching numbers}\label{sec:match}
+For \(B\subseteq S\setminus C\), \(h\ge1\) and \(x\notin C^h\), make a hypergraph on \(B\). A word \(a_1\cdots a_h\) over \(C\cup B\) of value \(x\) gives the edge \(\{a_i:a_i\in B\}\). Edges are nonempty and finite. Let \(\nu_B(h,x)\) be the supremum of the sizes of finite disjoint collections of edges, allowing infinity. Define
+\[
+ \Phi_C(B)=\{h\ge1:\text{for every }x\notin C^h,\ \nu_B(h,x)<\infty\}.
+\]
+
+\begin{thm}\label{thm:match}
+For every semigroup and every \(C\),
+\[
+ \boxed{\displaystyle\HHs(C)=
+    \{\Phi_C(B):B\subseteq S\setminus C,\ B\ \text{infinite}\}.}
+\]
+Each such spectrum has a countably infinite reservoir \(B_0\), chosen inside \(B\), for which any enumeration without repetition, followed by one deletion per step from \(C\cup B_0\), realizes the spectrum. The same assertions hold if the permissible outside letters are restricted in advance.
+\end{thm}
+\begin{proof}
+A family of nonempty finite edges has bounded matching number exactly when it has a finite transversal, a set meeting all edges. A transversal bounds the size of any matching. Conversely the union of a matching of maximum finite size meets every edge. This includes the empty hypergraph. In the present notation, an infinite matching number means that every finite deletion from \(B\) still leaves a representation over \(C\) and the remaining letters.
+
+First take a decreasing sequence \((A_n)\) as in the question. Each \(A_n\setminus C\) is infinite, since otherwise strict changes must stop. For every failed \(h\), fix \(x_h\in\bigcap_n A_n^h\setminus C^h\). Schedule every positive order infinitely often. At stage \(n\), if the scheduled order has failed, take a representing word for its \(x_h\) in \(A_n\). In either case take one additional letter of \(A_n\setminus C\). Let \(B_0\) consist of all outside letters so chosen, including those in the words. Every finite set of outside letters disappears from the sequence, each letter at its own finite time. Thus \(B_0\) is countably infinite and each \(x_h\) survives any finite deletion. For a successful \(k\) and \(x\notin C^k\), choose \(n\) with \(x\notin A_n^k\). The finitely many chosen outside letters before stage \(n\) meet all representations of \(x\) over \(C\cup B_0\). This proves \(H(A_n)=\Phi_C(B_0)\).
+
+Conversely start with any infinite \(B\). For each \(h\notin\Phi_C(B)\), choose a single \(x_h\notin C^h\) with unbounded matching number. On the same schedule, avoid every previously used outside letter when choosing a word for the current \(x_h\). Add a fresh outside letter at every step. The resulting \(B_0\subseteq B\) is countably infinite. The witnesses have disjoint outside supports on successive visits, and finite transversals for \(B\) give transversals after intersection with \(B_0\). Hence \(\Phi_C(B_0)=\Phi_C(B)\). For any enumeration of \(B_0\), deleting letters in that order eventually deletes each finite transversal, while no finite number of deletions removes any failure witness. The chain is strictly decreasing and has intersection \(C\).
+\end{proof}
+
+\begin{cor}\label{cor:minimum}
+If \(S\setminus C\) is finite both families are empty. Otherwise \(\HHs(C)\) has least element \(\Phi_C(S\setminus C)\). In a group this least element is
+\[
+ \{1\}\cup\{h\ge2:C^h=S\}.
+\]
+\end{cor}
+\begin{proof}
+There are only finitely many supersets of a cofinite core. On an infinite complement, enlarging \(B\) can only increase matching numbers. In a group, after deleting a finite set of letters one can realize any \(x\) by two factors \(a,a^{-1}x\), avoiding finitely many forbidden \(a\)'s. For \(h>2\), choose the first \(h-2\) factors freely from the remaining set, then solve for the last two.
+\end{proof}
+The order tests must use the same \(B\). For example, with empty integer core, persistent sums at orders 2 and 3 force a persistent sum at order 5 by addition, even though each of the two failures separately can coexist with success at 5. For \(d=2,3\) use
+\(A_n=\{11^k,-(d-1)11^k:k\ge n\}\).
+Zero is a \(d\)-term sum. Every persistent five-term sum would be divisible by all powers of 11, hence zero. But in a zero sum of five terms each coefficient of \(11^k\) has absolute value at most 10, so reduction modulo 11 from the lowest power upward forces all coefficients to vanish. The number of terms would then be divisible by \(d\).
+\source{\lc{SemigroupSpectra.lean}, especially \lc{problem_six}, \lc{one_at_a_time}, \lc{erase_all} and \lc{group_minimum}.}
+
+\section{Arbitrary families and finite-word obstructions}\label{sec:colors}
+Fix \(X\subseteq\pos\) containing 1. For every \(h\in\pos\setminus X\) choose \(w_h\in S\setminus C^h\).
+The vertices are
+\[
+ V_X=\{(k,x):k\in X,\ x\in S\setminus C^k\}.
+\]
+For \(T\subseteq V_X\), form the least class \(\mathscr B_T\) of finite words on \(S\) closed under the following two rules. Write \(|U|\) for the length of a word and \([U]\) for its set of letters.
+\begin{enumerate}[label=(\roman*)]
+\item Include \(U\) if \(x\in(C\cup[U])^k\) for some \((k,x)\in T\).
+\item Include \(U\) if there is a failed order \(h\) such that \(UL\) has already been included for every word \(L\) of length \(h\) and product \(w_h\).
+\end{enumerate}
+These rules refer only to finite words. Rule (ii) may have infinitely many premises, or none if no such word exists. Equivalently allow well-founded derivations, with transfinite iteration if needed. Call \(T\) obstructed when the empty word belongs to \(\mathscr B_T\).
+
+\begin{lemma}\label{lem:obstruction}
+A set \(T\) is unobstructed precisely when one can choose a word of value \(w_h\) and length \(h\) for each failed order, so that \(C\) together with the letters chosen avoids every pair in \(T\).
+\end{lemma}
+\begin{proof}
+If such words exist, the class of words using any letter outside their union with \(C\) is closed under both rules. Indeed, a word over the union cannot hit \(T\), and for any failed order one can extend that word by the chosen representation. The least closed class therefore excludes the empty word.
+
+Conversely, begin at the empty word and consider the failed orders in increasing order. Whenever one is encountered, some representation can be appended without entering the least closed class, by rule (ii). If the union with \(C\) realizes a forbidden product, its finitely many letters outside \(C\) have all appeared by a finite stage. That stage would have been obstructed by rule (i). This also handles a finite or empty set of failed orders.
+\end{proof}
+
+\begin{thm}\label{thm:colors}
+Suppose \(Q\) is infinite. Then \(X\in\HH_Q(C)\) precisely when \(1\in X\), \(S\setminus C\) is infinite and the \(w_h\) can be chosen so that there is a coloring \(V_X\to Q\) with every color class unobstructed.
+If \(|Q|\ge\max(\aleph_0,|C|)\), the coloring condition reduces to unobstructedness of each singleton, still for the same \(w_h\).
+\end{thm}
+\begin{proof}
+Given a realizing family, pick a common extra product at each failed order. Color \((k,x)\) by an index \(q\) with \(x\notin A_q^k\). In each \(A_q\) choose words for the failure witnesses and apply Lemma~\ref{lem:obstruction}.
+
+Conversely take one such union with \(C\) for each color, including unused colors. The chosen products are common at every failed order. No extra product is common at any successful order. Since 1 succeeds the intersection is \(C\). To ensure infinitely many distinct members, choose distinct \(b_n\in S\setminus C\) and adjoin \(S\setminus\{b_n\}\) for every \(n\). Each contains an existing member, so it preserves every common product. Enlarging the index set by countably many positions leaves its infinite cardinal unchanged.
+
+For the last assertion, assume the singleton tests hold. If \(V_X\) is empty, then \(C=S\) by order 1, excluded by hypothesis. Take one witness selection for one vertex, and let \(U\) consist of \(C\) and all its chosen letters. Give one color to all vertices already avoided by \(U\). The remaining vertices have word representations over \(U\), so there are at most \(\max(\aleph_0,|C|)\) of them. Use a separate color for each, reusing a selection if there are spare colors.
+\end{proof}
+Equivalently the hyperedges are all obstructed subsets of \(V_X\). These are determined before coloring, with no quantifier over candidate sets \(A_q\). The same \(w_h\) must be used for every color. A separate choice for each color would lose the required common product. The cardinal hypothesis in Lean uses an injection of the words on \(C\sqcup\N\) into \(Q\), equivalent for infinite \(Q\) to an injection \(C\hookrightarrow Q\).
+\source{\lc{FiniteObstructions.lean}, \lc{obstruction_test} and \lc{countable_test}. See also \lc{CardinalRoom.lean}, \lc{room_iff} and \lc{core_bound}. The comparison with pointwise set products and ordinary infinite ranges is in \lc{OriginalFormulation.lean}.}
+
+\paragraph{Empty members.}
+The abstract of \cite{Nathanson} introduces products for nonempty sets. The family definition on p.~1 uses arbitrary subsets. If a nonempty-member convention is imposed in Problem~2, the only possible change occurs for \(C=\varnothing\), \(X=\pos\). In that case \(S\) must be infinite and \(s\mapsto s^h\) must be nonconstant for each positive \(h\). A constant value would be common at that order. Conversely, choose two singletons witnessing nonconstancy for each \(h\), add infinitely many distinct singletons, and reindex by \(Q\). This gives the required infinite range and empty intersections at every positive order. Under the original convention an empty member and infinitely many distinct singletons suffice in this case whenever \(S\) is infinite. In Problem~6 an empty term forces eventual constancy.
+\source{\lc{CardinalRoom.lean}, \lc{problem_two_nonempty} and \lc{chain_has_members}.}
+
+\subsection{The role of the index set}
+Let \(I,J\) be sets with \(J\ne\varnothing\) and \(D_j\subseteq I\) for \(j\in J\). Use a zero, a symbol \(c\), markers \(d_i,p_i\) for \(i\in I\), and \(a_{j,n},s_{j,n}\) for \(j\in J,n\in\N\), all distinct. With \(r=(j,n)\), the only nonzero products, up to commutation, are
+\[
+        a_r^2=s_r,\qquad a_rs_r=c,\qquad
+        a_rd_i=p_i \quad(i\notin D_j).
+\]
+This is associative because a nonzero triple product requires three copies of the same \(a_r\) and always equals \(c\). Fourfold products vanish. Let \(C=\{0\}\cup\{d_i:i\in I\}\) and \(X_3=\pos\setminus\{3\}\).
+\begin{thm}\label{thm:cover}
+For this prescribed commutative semigroup and core,
+\begin{align*}
+ X_3\in\HH_Q(C)&\iff \exists f:Q\to J\quad \bigcup_{q\in Q}D_{f(q)}=I,\\
+ X_3\in\HHs(C)&\iff \exists f:\N\to J\quad
+       \forall i\in I\ \exists N\ \forall n\ge N\quad i\in D_{f(n)}.
+\end{align*}
+For the witness \(w_3=c\), the vertices \(\{(2,p_i):i\in F\}\) are unobstructed exactly when \(F\subseteq D_j\) for some \(j\).
+\end{thm}
+\begin{proof}
+Failure at 3 forces an atom \(a_r\) in each member. Avoiding \(p_i\) at order 2 forces the first coordinate \(j\) of every such atom to satisfy \(i\in D_j\). Select one atom per member. In a decreasing family a successful avoidance persists at every later step. These are the necessary conditions.
+
+For the indexed converse, retain all \(q\)-choices with copy number 0, then add copies of one choice with copy numbers \(1,2,\ldots\). In each member put just \(C\) and the corresponding atom. No atom or square is common, every \(p_i\) is avoided somewhere, and \(c\) persists at order 3. For the decreasing converse use
+\[
+              A_q=C\cup\{a_{f(n),n}:n\ge q\}.
+\]
+Every square eventually disappears, and each \(p_i\) eventually disappears by hypothesis. Each step deletes exactly one letter. Finally the only representations of \(c\) at order 3 are the constant words \(a_r^3\), proving the assertion on whole classes of vertices.
+\end{proof}
+Taking \(D_j=\{j\}\) on an infinite set gives an arbitrary sharp infinite cardinal threshold in the first case and impossibility in the second. Taking \(I=J=\N\) and \(D_j=\{0,\ldots,j\}\) gives an obstructed set of vertices all of whose finite subsets are unobstructed. Thus finite subcollections of vertices need not detect all color conflicts.
+\source{\lc{CoverCriteria.lean} and \lc{CoverEdges.lean}.}
+
+\section{One-step tests for persistent integer sums}\label{sec:local}
+We now work in \((\Z,+)\). For an integer set \(A\) put \(0A=\{0\}\), even if \(A=\varnothing\). A table is a sequence \(T=(T_h)_{h\in\N}\) of integer sets. Call it additive when \(T_0=\{0\}\) and \(T_i+T_j\subseteq T_{i+j}\) for every \(i,j\).
+
+\begin{lemma}[Local realization]\label{lem:local}
+A table \(T\) is of the form \(T_h=\bigcap_q hA_q\) for a strictly decreasing sequence precisely when \(T_0=\{0\}\) and the following test holds. For each \(N,h\in\N\) and \(z\in T_h\), choose \(h\) integers summing to \(z\) and another integer outside \(T_1\). Let \(P\) be the set of the chosen integers, allowing repetitions in the sum and allowing the additional integer to occur in it. Require
+\begin{equation}
+             (rP+T_s)\cap[-N,N]\subseteq T_{r+s}
+             \qquad (r+s\le N).
+ \label{eq:local}
+\end{equation}
+The choices for different tests can be made independently.
+\end{lemma}
+\begin{proof}
+Given a realizing sequence, choose one term late enough to avoid all values outside \(T_j\) in the finite window \(0\le j\le N,\ |x|\le N\). Inside it choose the representation and one letter outside \(T_1\). Every \(T_s\) is contained in the \(s\)-fold sum of this term, proving \eqref{eq:local}.
+
+Conversely, schedule all requests \((h,z)\) with \(z\in T_h\) infinitely often. Use \((0,0)\) for any empty slots. At step \(n\) let \(B\) bound the absolute values of all previously chosen integers and apply \eqref{eq:local} with \(N_n=B+n+nB\). Write \(P_n\) for the resulting finite set and \(A_q=\bigcup_{n\ge q} P_n\). At step \(n\) the extra integer is outside \(T_1\), and at any later step it lies inside the window in absolute value. It cannot be chosen again by \eqref{eq:local} with \(r=1,s=0\). Thus the sequence decreases strictly. Recurrence of the requests gives \(T_h\subseteq\bigcap_q hA_q\).
+
+For the reverse inclusion take \(q\ge\max(h,|x|)\) and a representation of \(x\) by \(h\) letters in \(A_q\). Assign each occurrence a step of origin, and process the steps in decreasing order, beginning with sum zero in \(T_0\). When processing the letters from step \(n\), the unprocessed earlier steps contribute at most \(nB\) in absolute value. Hence the new partial sum has absolute value at most \(n+nB\). Its length is at most \(n\). Rule \eqref{eq:local} puts it in the correct row. This finishes in finitely many steps.
+\end{proof}
+For a prescribed integer core \(C\) and \(X\subseteq\pos\), one may impose \(T_1=C\) and \(T_h=hC\) precisely at \(h\in X\), \(h>0\). A decreasing sequence with infinitely many changes has a strictly decreasing cofinal subsequence giving the same table. The local realization lemma therefore classifies the exact tables for Question 6 in \(\Z\). Its test can involve infinitely many requests.
+\source{\lc{SumsetIntersections.lean}, \lc{local_realization}, \lc{arbitrary_core}.}
+
+\section{A rigid integer construction}\label{sec:build}
+The goal is to make a single prescribed integer core where the only possible extra sums below a future success are single markers and certain pairs of markers. Two different issues arise. We must keep those particular holes open in the ordinary sumsets and we must exclude unintended persistent values in every possible realization. We address the second issue by testing a putative extra sum against an ordinary letter chosen just for it.
+
+\subsection{The labels and the mixed sums}
+Fix a countable set \(\tagset\) of labels, a reflexive symmetric compatibility relation \(\sim\) and an odd weight \(w(t)\ge7\) for each label. We use the following specific data in the formal proof. A label is either \(\req_v\), for a finite string \(v\in\N^{<\N}\), or \(\ban_j\), for \(j\in\N\). Fix an injection \(v\mapsto\rk v\) of strings into \(\N\) with \(\rk v\ge\len(v)\). For example, put
+\[
+  [a,b]=(a+b)^2+a,\qquad \rk{\varnothing}=0,\qquad
+  \rk{a^\frown v}=1+[a,\rk v].
+\]
+Here \(a^\frown v\) prepends \(a\). Labels, weights and compatibilities are
+\begin{align}
+ w(\req_v)&=4\len(v)+7,&
+ w(\ban_j)&=4j+9,\label{eq:weight}\\
+ \req_v\sim\req_u&\iff v,u\text{ agree on their overlap},&
+ \req_v\sim\ban_j&\iff \rk v\ne j .\label{eq:compatible}
+\end{align}
+All ban labels are mutually compatible. A request of length \(m\) selects a string of that length. A ban rules out the single string with its code, if such a string exists.
+
+A \emph{marker} \(a=(t,z)\) has label \(t(a)=t\), cost \(w_a=w(t)\) and value \(z_a=z\). The same label may have several markers. For ordinary letters \(C\subseteq\Z\) of cost one and markers \(D\), let \(R_h(C,D)\) be the set of all mixed sums of cost \(h\). Such a sum has an expression
+\begin{equation}
+      x=u+\sum_{a\in L}z_a,\qquad
+      u\in iC,\quad i+\sum_{a\in L} w_a=h,
+      \label{eq:expr}
+\end{equation}
+where \(L\) is a finite list of markers from \(D\), with multiplicities. We write \(R_h\) when the sets are understood. The table \(R\) is additive. The following three properties organize the construction.
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item\label{item:unique} \emph{Rigidity.} The only lists in \eqref{eq:expr} for the target \((w_a,z_a)\) are \([a]\). For the target \((w_a+w_b,z_a+z_b)\) with \(t(a)\not\sim t(b)\), the only lists are \([a,b]\) and \([b,a]\). In both cases the ordinary cost is zero.
+\item\label{item:recover} \emph{Recovery.} If \(x+C\subseteq R_{h+1}\), then \(x\in R_h\).
+\item\label{item:absorb} \emph{Absorption.} A mixed expression of positive ordinary cost, one with at least three markers, or one consisting of a compatible pair has value in \(hC\).
+\end{enumerate}
+In particular, a single marker is a genuine hole at its own cost, as is an incompatible pair at its combined cost.
+
+\subsection{Finite extensions}
+A finite stage consists of \(C,D\) finite, satisfying rigidity, a bound \(B\) on all letter and marker absolute values and all marker costs, and a cutoff \(K\). Initially \(C=\{0\}\), \(D=\varnothing\), \(B=K=0\). Every extension enlarges \(C,D\), preserves rigidity and does not decrease \(K\). It also preserves the old mixed table on the window
+\[
+                          h\le K,\qquad |x|\le K.
+\]
+These requirements compose. The basic estimate at an old stage is
+\begin{equation}
+                  x\in R_h \quad\Longrightarrow\quad |x|\le hB .
+                  \label{eq:cap}
+\end{equation}
+At every step the bound \(B\) can be increased after adjoining finitely many objects.
+
+\paragraph{Introducing a label.}
+To introduce \(t\), choose \(N\ge K+2B+w(t)\) and \(M>N+NB\), and adjoin the marker \(a=(t,M)\). In a new expression of cost at most \(N\) containing \(a\), all the remainder is at least \(-NB\). Thus a sum of absolute value at most \(N\) cannot use \(a\). This protects the old window and the old rigidity targets. An expression for \(a\), or for \(a\) and an incompatible old marker \(b\), must contain \(a\) by \eqref{eq:cap}. Remove one occurrence. The residual target has value 0 or \(z_b\) and hence contains no new marker. Its cost is 0 or \(w_b\), so its list is empty or \([b]\), respectively. This proves rigidity for the enlarged stage. No double occurrence of the new marker is an incompatible pair.
+
+\paragraph{Testing a candidate.}
+Given \(h,x\), take \(N\ge K+2B+h+1+|x|\) and \(M>N+NB\). Adjoin \(M\) as an ordinary letter. The old window and old rigidity targets are protected by the same estimate. Every mixed representation of \(x+M\) at cost \(h+1\) contains exactly one \(M\). Indeed, without it the value is too large in absolute value for \eqref{eq:cap}, and with at least two the value would be at least \(2M-NB>x+M\). Protect this new test by increasing the cutoff to at least \(\max(K,h+1,|x+M|)\). At every later stage the implication
+\begin{equation}
+                     x+M\in R_{h+1}\ \Longrightarrow\ x\in R_h
+                     \label{eq:test}
+\end{equation}
+holds by returning the premise to the test stage.
+
+\paragraph{Filling an allowed sum.}
+Suppose an expression of cost \(d+1\) and value \(y\) satisfies one of the conditions of absorption. Take \(N\ge\max(K,2B)\) and
+\[
+               M>N+N^2+N|y|.
+\]
+Adjoin to \(C\) the block \(\{M,y-dM\}\). It realizes \(y\) by \(d\) copies of \(M\) and one of the other letter. A new expression of cost \(h\le N\) and absolute value \(|x|\le N\) can be written
+\[
+        x=t+uM+v(y-dM),\qquad |t|\le NB,\qquad 0\le u,v\le h .
+\]
+Separate the occurrences of the new letters from the old expression. If a letter already belongs to \(C\), either assignment suffices. Since
+\(\lvert x-t-vy\rvert<M\), the integer coefficient \(u-dv\) vanishes. Replace these letters by \(v\) copies of the old mixed expression of \(y\), preserving cost as well as value. This proves window preservation.
+
+If the target is protected by rigidity, \(v>0\) is impossible. A copy of the designated expression would either use positive ordinary cost, contribute at least three markers, or contribute a compatible pair. None can occur in the unique old lists. Consequently \(v=u=0\), so the new list already has the required form. This argument includes \(d=0\). In that case an allowed one-letter value was ordinary already.
+
+\subsection{Leaving gaps for the realizing sequence}
+For \(N,d\in\N\) and \(y\in\Z\), at a stage of bound \(B\) choose
+\[
+ B'=B+N,\qquad M>B'+NB'+N|y|,\qquad A=|M|+|y-dM|.
+\]
+Do not add letters at this step. Increase \(K\) to protect at least
+\(\max(K,N+NA,|M|,1)\). The following statement concerns the eventual union of all stages, denoted again by \(C,D\).
+
+\begin{lemma}\label{lem:gap}
+The reserved \(M\) is outside \(R_1\). For any additive table \(T\subseteq R\) row by row, let \(P=T_1\cup\{M,y-dM\}\).
+If
+\[
+ i+j\le N,\quad z\in iP,\quad x\in T_j,\quad |z+x|\le N,
+\]
+then \(z+x\in T_{i+j}\) provided that \(d+1\le i+j\) implies \(y\in T_{d+1}\).
+\end{lemma}
+\begin{proof}
+Any expression over the union is finite and occurs at a finite stage. Membership in a protected window can be transferred back to the reserving stage. This and \eqref{eq:cap} exclude \(M\) at cost 1. Split off \(u,v\) copies of the two special letters. The remainder including \(x\), say \(t\), lies in \(T_{i+j-u-v}\) by additivity. Its absolute value is at most \(N+NA\). Window protection and \eqref{eq:cap} therefore give \(|t|\le NB\). As before \(u=dv\). If \(v=0\) we are done. If \(v>0\) then \(d+1\le i+j\), and adding \(v\) copies of \(y\) to \(t\) is legitimate in \(T\), with the correct cost.
+\end{proof}
+
+\paragraph{The infinite construction.}
+Interleave all four types of requests, with each request visited infinitely often. The types are introduction of a given label, testing of any \((h,x)\), filling any \((d+1,y)\) if then allowed, and reservation for any \((N,d,y)\). There are only countably many. Take the unions of the ordinary and marked sets. Every finite expression appears at some finite stage, as do any specified markers in a rigidity test. Thus rigidity passes to the union. Repeated visits give absorption. Formula \eqref{eq:test} for the test letter belonging to \(C\) gives recovery. Every label occurs.
+
+The resulting \(C\) is infinite. For instance, infinitely many distinct labels \(\req_v\) have \(\len(v)=1\), hence cost 11. Their markers have distinct values by rigidity, and all those values lie in \(12C\) by adding the ordinary zero. Each \(R_h\) misses an integer. Choose a marker \(a\) of cost greater than \(h\). A mixed representation of \(z_a\) at cost \(h\) could be padded with ordinary zeros to cost \(w_a\), contradicting rigidity.
+
+\begin{prop}\label{prop:finish}
+Suppose \(T\subseteq R\) is additive, \(T_1=C\), and \(I\subseteq\N\) is downward closed and contains 1. Put
+\[
+     \widehat T_h=T_h\ (h\in I),\qquad \widehat T_h=\Z\ (h\notin I).
+\]
+Then \(\widehat T\) is the table of persistent sums of a strictly decreasing sequence.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:local}. For \(z\in\widehat T_h\), \(h=d+1\ge2\), use the reserved block \(\{M,z-dM\}\) at parameters \(N,d,z\), with extra letter \(M\). Output rows outside \(I\) need no check. If \(r+s\in I\), also \(s\in I\), and \(h\le r+s\) would imply \(h\in I\) and \(z\in T_h\). Lemma~\ref{lem:gap} applies. For \(h=0,1\) take the empty sum or the given ordinary letter, and use the extra \(M\) from the reservation \(N,N,0\). Its block has length \(N+1\), too large to impose a target in the test. The preceding argument works unchanged.
+\end{proof}
+\source{\lc{IntegerStages.lean} through \lc{IntegerCutoff.lean}. In particular \lc{add_probe}, \lc{fill}, \lc{reserve}, \lc{global_rigidity}, \lc{read_probe}, \lc{absorb}, \lc{missing} and \lc{finish_rule}.}
+
+\section{All spectra of the constructed integer core}\label{sec:pattern}
+For \(X\subseteq\pos\) put
+\[
+             I_X=\{i\in\N:\exists k\in X,\ i\le k\}.
+\]
+This is the initial interval through the last success, or all of \(\N\) in the unbounded case. The following test involves just integers, strings and the compatibility relation \eqref{eq:compatible}. In particular no knowledge of the very large ordinary letters is needed to apply it.
+
+\begin{thm}[Label criterion]\label{thm:criterion}
+For the fixed \(C\) constructed above and any infinite \(Q\), the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item \(X\in \HH_Q(C)\).
+\item \(X\in\HHs(C)\).
+\item \(1\in X\) and some set of labels \(M\subseteq\tagset\) satisfies all three conditions below.
+\begin{enumerate}[label=(\roman*)]
+\item For \(t\in M\) we have \(w(t)\notin X\).
+\item If \(t,u\in M\) and \(t\not\sim u\), then \(w(t)+w(u)\notin X\).
+\item Every positive \(h\in I_X\setminus X\) is either \(w(t)\) for \(t\in M\), or \(w(t)+w(u)\) for two incompatible labels in \(\tagset\).
+\end{enumerate}
+\end{enumerate}
+In the second alternative of (iii) the two labels need not be in \(M\).
+\end{thm}
+\begin{proof}
+Suppose a family is given, of either kind. Put \(P_h=\bigcap_q hA_q\). These rows are additive and \(P_1=C\). For \(1\le h\le k\in X\), we claim \(P_h\subseteq R_h\). Start at \(P_k=kC\) and descend. If \(x\in P_h\), then \(x+C\subseteq P_{h+1}\). The induction hypothesis and recovery imply \(x\in R_h\).
+
+Take \(M\) to be the labels of markers whose values belong to \(P_{w_a}\). Rigidity implies (i), and additivity with rigidity implies (ii). For a failure \(h\) below a success, take \(x\in P_h\setminus hC\). In a mixed expression for \(x\), absorption rules out any positive ordinary cost, any list of length at least three, and every compatible pair. This gives precisely (iii).
+
+Conversely define an additive subtable \(T\subseteq R\) by allowing in \eqref{eq:expr} the following lists, in each case with arbitrary ordinary part.
+\begin{itemize}
+\item the empty list,
+\item a single marker with label in \(M\),
+\item two markers for which the sum of their costs is outside \(X\).
+\end{itemize}
+To check additivity concatenate the two lists. If one was empty the result is allowed. Three or more markers are absorbed and the empty list is available. Two singletons either form a compatible pair, which is absorbed, or give an allowed pair by (ii). Also \(T_1=C\). At any successful order every mixed expression reduces to an ordinary one. This follows by absorption for positive ordinary cost, by (i) for pure singletons, and by the choice of allowed pairs otherwise. Every failed order in \(I_X\) has a genuine extra entry by (iii), the existence of a marker for each label and rigidity.
+
+Apply Proposition~\ref{prop:finish} with \(I=I_X\). All later rows are \(\Z\) and differ from the ordinary rows because \(R_h\ne\Z\) for every \(h\). Thus a strictly decreasing sequence realizes \(X\). Pull this sequence back along any surjection \(Q\to\N\) to realize \(X\) with infinitely many distinct members on \(Q\).
+\end{proof}
+\source{\lc{IntegerClassification.lean}, \lc{integers_two} and \lc{integers_six}. For the mathlib statements see \lc{int_indexed} and \lc{int_chain} in \lc{AdditiveOriginal.lean}.}
+
+\paragraph{A useful specialization.}
+Suppose every positive even order succeeds, as does 1. Now \(I_X=\N\), and all failures are odd. Condition (iii) requires at least one active label for each failure, while (ii) forces all active labels to be mutually compatible. Conversely these requirements suffice if their weights are exactly the failed orders. For \(X(B,F)\) this says
+\begin{equation}
+ X(B,F)\in\HHs(C)\quad\Longleftrightarrow\quad
+ \exists z\in\Ba\ \forall n\in F\quad \rk{\cut{z}{(n+1)}}\notin B .
+ \label{eq:trace}
+\end{equation}
+Here and below the tested prefix at index \(n\) has length \(n+1\).
+Indeed, at every \(n\in F\) choose a request string of length \(n+1\). Compatibility forces these strings to agree on overlaps. Their union extends to an infinite sequence, using zeros where unspecified. Its tested prefixes cannot be banned, and conversely such a sequence supplies all the request labels together with the prescribed bans.
+
+\begin{example}[Failure of a finite-prefix test]\label{ex:prefix}
+Let \(B\) consist of the codes of nonempty strings \(v\) with \(v(0)<\len(v)\), and include the empty string's code or omit it arbitrarily. The specialization says that \(X(B,F)\) is attainable exactly when \(F\) is bounded. In one direction \(z(0)\) bounds all the required lengths, in the other take \(z\) constant at a sufficiently large value. Hence \(X(B,\N)\) is impossible, but on any initial interval it coincides with a realizable spectrum \(X(B,\{0,\ldots,N\})\) for sufficiently large \(N\). The same fixed \(C\) is used throughout.
+\end{example}
+\source{\lc{IntegerSections.lean} and \lc{FinitePrefixes.lean}, especially \lc{orders_formula}, \lc{section_test} and \lc{no_finite_cut}.}
+
+\section{Descriptive complexity}\label{sec:descriptive}
+We give the details to specify the precise strength of the obstruction. A family of subsets of \(\N\) is a subset of Cantor space \(\Canto\) via characteristic functions. Spectra have their zeroth bit set to zero. Baire space \(\Ba\) and Cantor space both carry their product topologies with discrete factors. The notation \(\cut{x}{n}\) denotes the first \(n\) coordinates of \(x\). A set is Borel if it is generated from the open sets by complementation and countable unions. A set in either space is analytic if it is a projection of a closed set in its product with \(\Ba\).
+
+\subsection{Coding facts and upper bound}
+An equivalent way to discuss a family \(P\subseteq\Canto\) is to use the set of codes \(x\in\Ba\) such that
+\[
+                 \beta(x)=\{i:x(i)\ne0\}\in P .
+\]
+The map \(\beta\) and its section by zero-one sequences are continuous, so Borel status is unchanged. For analytic status the preimage of a closed projection by a continuous map is again a closed projection. For any analytic set \(A\subseteq\Ba\) there is a relation \(U\) on pairs of finite strings such that
+\begin{equation}
+ x\in A \iff \exists y\in\Ba\ \forall n\in\N\quad
+                 U(\cut{x}{n},\cut{y}{n}).
+ \label{eq:tree}
+\end{equation}
+Indeed, allow precisely those pairs of equal length that occur on some point of the presenting closed set. If every prefix of \((x,y)\) occurs, then closedness puts \((x,y)\) in that set. The converse description is closed before projection since a failed prefix is an open obstruction.
+
+We recall two elementary closure arguments. The countable union of analytic sets is analytic by prefixing the witness with the selected index. The countable intersection is analytic by coding all the witnesses into one sequence using \([i,j]\). Each required coordinate has finite index. Both verification relations are closed. Sets depending on finitely many input coordinates and their complements are analytic. Induction under complementation and countable union now proves that every Borel set and its complement are analytic, since the cylinder basis is countable. Projections of Borel relations are analytic as well, by combining a projected coordinate with the new witness.
+
+For countable \(S\), code a sequence of subsets of \(S\) by a sequence of bits with coordinates in \(\N\times S\). The condition \(x\in A_n^h\) is a countable union of finite membership tests indexed by words. The intersection condition, all success equivalences, and decreasingness with infinitely many changes are Borel by countable quantification. The infinite-range requirement is Borel too, for example by asking for arbitrarily many distinct members. Project away the sequence. This proves the upper bound for \(\HHs\) and \(\HH_{\N}\). By Theorem~\ref{thm:colors} the latter suffices for every infinite \(Q\). No effectiveness assumptions are needed.
+\source{\lc{AnalyticDefinitions.lean}, \lc{BorelCoding.lean}, \lc{CountableUpper.lean}. The Borel test in Lean can instead use the extension by co-singletons of Theorem~\ref{thm:colors}.}
+
+\subsection{A continuous reduction and a diagonal argument}
+For a set \(T\) of finite strings, define
+\[
+              \operatorname{Path}(T)\iff
+              \exists y\in\Ba\ \forall n\quad \cut{y}{n}\in T.
+\]
+No closure under prefixes is needed. Force failure at every request weight \(4n+7\), starting at \(n=0\), and at every ban weight \(4j+9\) except when \(j=\rk v\) for some \(v\in T\). Let \(Y(T)\) succeed at every other positive order. By Theorem~\ref{thm:criterion},
+\[
+        Y(T)\in\HHs(C)\quad\Longleftrightarrow\quad\operatorname{Path}(T).
+\]
+The requests give one string of each length, including the empty one. The bans force these strings into \(T\), and compatibility makes them the prefixes of a single sequence. The reverse implication uses that sequence to meet all requests. The same equivalence holds for the indexed problem.
+
+For \(A\) presented by \eqref{eq:tree}, let \(T_x=\{v:U(\cut{x}{\len(v)},v)\}\).
+The map \(x\mapsto Y(T_x)\) is continuous. In fact its bit of order \(h\) only depends on coordinates strictly below \(h\), since \(\len(v)\le\rk v\). Its preimage of the spectrum family is \(A\), and its entire image satisfies all positive even orders.
+
+For completeness, a non-Borel analytic set is obtained without any hierarchy theorem. Put
+\[
+ U_a(x)\iff \exists y\ \forall n\quad
+ a\big([\rk{\cut{x}{n}},\rk{\cut{y}{n}}]\big)\ne0.
+\]
+Each analytic set is some \(U_a\) by \eqref{eq:tree} and injectivity of the coding. The diagonal \(D=\{a:U_a(a)\}\) is analytic. For a fixed failing test one can protect the finite prefixes and the one additional coordinate of \(a\) that the test reads, so its pre-projection relation is closed. If the complement were \(U_b\), evaluating at \(b\) would give \(U_b(b)\iff\neg U_b(b)\), a contradiction. Thus \(D\) is non-Borel. The class with all even orders prescribed to succeed is an intersection with a closed set, hence still analytic. The same reduction works since it already has this range constraint. Applying it to \(D\) proves the remaining assertions of Theorem~\ref{thm:main}.
+\source{\lc{Diagonal.lean}, \lc{IntegerComplexity.lean}, \lc{PolishBridge.lean} and \lc{StandardComplexity.lean}. In the last file, \lc{integer_complexity} and \lc{integer_even_complete} use mathlib's Borel measurable structure and \lc{MeasureTheory.AnalyticSet}.}
+
+\section{A universal family of sections}\label{sec:sections}
+The simpler reduction in the previous section tests all lengths at once. Allowing an arbitrary selection of lengths leads to the exact universality of Theorem~\ref{thm:section}.
+
+\subsection{Hereditary families}
+For fixed \(B\), the right side of \eqref{eq:trace} defines a nonempty hereditary family of \(F\)'s. It is analytic, since a violation before projection has a finite witness involving one bit of \(F\) and a prefix of \(z\).
+
+Conversely, let \(P\subseteq\Canto\) be nonempty, hereditary and analytic. Choose a closed relation \(R\subseteq\Ba\times\Ba\) such that
+\[
+                     \beta(x)\in P \iff \exists y\ R(x,y).
+\]
+Write \(p(x,y)\) for the sequence with \(i\)-th term \([x(i),y(i)]\). Leave unbanned precisely the numbers
+\begin{equation}
+        \rk{\cut{p(x,y)}{(n+1)}}\qquad
+        \text{for which }R(x,y)\text{ and }x(n)\ne0 .
+        \label{eq:allowed}
+\end{equation}
+That is, \(B\) is the complement of the displayed set. If \(F\in P\), use its characteristic function as \(x\), choose \(y\) with \(R(x,y)\), and take \(z=p(x,y)\) in \eqref{eq:trace}.
+
+For the reverse implication, let \(z\) pass the tests at all \(n\in F\). We have \(\varnothing\in P\), so assume \(F\ne\varnothing\). If \(F\) has a largest element \(m\), use \eqref{eq:allowed} for \(m\) to obtain \(x,y\) satisfying \(R\) with the required prefix of length \(m+1\). All the shorter tests, by injectivity of both codes, give \(x(n)\ne0\) for \(n\in F\). Thus \(F\subseteq\beta(x)\in P\). If \(F\) is unbounded, every coordinate of \(z\) is a pair code. Decode them all to \(x,y\). Every prefix of this pair occurs in \(R\), by taking a test of at least its length. Closedness gives \(R(x,y)\), and again \(F\subseteq\beta(x)\in P\). Heredity completes both cases. The largest-element argument avoids imposing any extension condition at untested lengths.
+
+\subsection{Arbitrary analytic families}
+Let \(P\subseteq\Canto\) be analytic and take \(R\) as above. Form the family
+\[
+ \mathcal U=\{H:\exists x,y\in\Ba\ \forall i\in H\
+                \big(i\in s(\beta(x))\ \text{and}\ R(x,y)\big)\}.
+\]
+This is hereditary and analytic, since the relation before projection is closed. It contains the empty set even when \(P\) is empty. Every \(s(F)\) is nonempty and \(s(F)\subseteq s(G)\) forces \(F=G\) by looking at pairs \(2n,2n+1\). Consequently
+\[
+                          F\in P \iff s(F)\in\mathcal U .
+\]
+Applying the first part to \(\mathcal U\) gives the required \(B\). Conversely every family obtained by this substitution is analytic by continuity of \(s\). Theorem~\ref{thm:criterion} transfers both statements to all infinite index sets at once. This proves Theorem~\ref{thm:section}.
+\source{\lc{HereditarySections.lean}, \lc{UniversalSections.lean}, \lc{AdditiveOriginal.lean} and \lc{StandardComplexity.lean}. The main entry points are \lc{hereditary_sections}, \lc{universal_sections}, \lc{int_universal} and \lc{cantorian_sections}.}
+
+\section{Scope and verification}
+The fixed-semigroup criteria apply without a topology on the semigroup. They do not promise a finite decision procedure. In the integer example the non-Borel result rules out any classification formed from tests of individual orders using complementation and countable unions and intersections. The obstruction rules in Section~\ref{sec:colors} allow well-founded derivations with unbounded depth. For finite intersections in infinite abelian groups there are substantially simpler algebraic tests, given in the companion manuscript \lc{FiniteCores.pdf}. The joint range of the two families as \(S,C\) vary over countable examples is treated in \lc{JointSpectra.pdf}. Dependence on the index cardinal is treated in \lc{IndexCardinals.pdf}.
+
+\paragraph{Formal statements.}
+The formalization uses a semigroup operation with its associativity law, finite word products, and sets given by predicates. A separate interface in \lc{OriginalFormulation.lean} uses mathlib sets, pointwise products, intersections, the infinitude of the range, and the infinitude of the set of strict changes. Theorems \lc{Nathanson.problem_two} and \lc{Nathanson.problem_six} are stated through this interface. The additive interface uses the pointwise sum of \(h\) copies of a set. Formal witnesses for the integer construction are obtained by classical choice. No claim of executable code extraction from Lean is needed.
+
+\paragraph{Reproduction.}
+The archive pins Lean and mathlib, includes a dependency-aware verification script and a clean-build log, and lists the axiom dependencies of the principal statements. Replay instructions are given in its README. The formal verification applies to the declarations in the sources. It does not establish priority or certify citations. This paper gives independent mathematical explanations, with file names to aid comparison.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Badalov}
+E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group}, manuscript,
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1},
+\href{https://github.com/eliasbadalov/eliasbadalov.github.io/blob/1c041652a26f528239d44cd2958a00b39b43844d/fixed-group-sumset-intersection-spectra.html}{author's page}.
+
+\bibitem{BL}
+P.-Y.~Bienvenu and P.~Leonetti, \emph{Sumsets modulo ideals: Baire category and descriptive complexity},
+\href{https://arxiv.org/abs/2611.21418}{arXiv:2611.21418} (2026).
+\bibitem{FKL}
+R.~Filip\'ow, A.~Kwela and P.~Leonetti, \emph{Sets of Ramsey-limit points and IP-limit points},
+\href{https://arxiv.org/abs/2601.12187}{arXiv:2601.12187} (2026).
+\bibitem{MZ}
+{\L}.~Mazurkiewicz and S.~\.Zeberski, \emph{Ideal analytic sets},
+\href{https://arxiv.org/abs/2310.07693v4}{arXiv:2310.07693v4} (2026).
+\bibitem{MN}
+D.~Marques and M.~B.~Nathanson, \emph{Arithmetical structure of sumset intersections},
+\href{https://arxiv.org/abs/2603.14510v1}{arXiv:2603.14510v1} (2026).
+
+\bibitem{Early}
+M.~B.~Nathanson, \emph{Intersections of sumsets in additive number theory},
+Bull.\ Aust.\ Math.\ Soc.\ \textbf{114} (2026), 228--236,
+\href{https://doi.org/10.1017/S0004972726101270}{doi:10.1017/S0004972726101270}.
+
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 Dec.\ 2026), pp.~1--3.
+
+\bibitem{VMT}
+W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+
+\bibitem{Wave}
+\emph{Arbitrary sumset intersection spectra in \(\Z\)}, public proof archive, Wave~55.6,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e78d8b62832c5e3fa0bab2282661d02086fd5939/results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md}{version e78d8b6}.
+
+\bibitem{Scope}
+SCOPE-Science, \emph{Classification of empty-core integer sumset-intersection spectra}, SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a7a700d7bf71981f88e4fbcd8d485a72188b75a7/2026/11/08/classification-of-empty-core-integer-sumset-intersection-spectra--0fc09945c29e/RESULT.md}{version a7a700d}.
+\bibitem{Jury}
+JuryBu, \emph{Nathanson sumset intersection empty and singleton spectra}, public proof archive, result~292,
+\href{https://github.com/JuryBu/swarm_math/blob/c3f31d24669ed3f1ace28b0e2517220be5019e7f/results/292_nathanson_sumset_intersection_empty_and_singleton_spectra/README.md}{version c3f31d2}.
+
+\bibitem{Trure}
+TrureTuring, public proof archive,
+\href{https://github.com/the-omega-institute/trureturing/issues/44736}{singleton outline},
+\href{https://github.com/the-omega-institute/trureturing/blob/5c046d2dd54967c70947e69795ed4f26663df650/D5/S3/Combinatorics/GroupWords/NathansonProblem10.lean#L307-L309}{Problem~10, intermediate theorem},
+\href{https://github.com/the-omega-institute/trureturing/pull/46412}{Problem~13},
+\href{https://github.com/the-omega-institute/trureturing/blob/d754405f9f4d650084a326f15f01ac50ee195a74/Problems/nathanson-2026-problem14-infinite-spectrum.md}{Problem~14, version d754405}.
+\end{thebibliography}
+\end{document}

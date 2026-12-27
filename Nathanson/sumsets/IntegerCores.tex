@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath}
+\usepackage{mathtools,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{16334C}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{muted}{HTML}{496476}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Finite integer intersections and rank-one sumsets},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Sumset intersections}
+\fancyhead[R]{\small\color{muted}Integers and rank one}
+\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHs}{\mathcal H^*}
+\newcommand{\Summ}{\mathcal S}
+\newcommand{\sta}{\mathcal A}
+\newcommand{\SSpec}{\mathcal P}
+\newcommand{\core}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\emptyrow}{\mathbf 0}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\source}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{muted}\textit{Lean.} #1\par}}
+\newcommand{\lc}[1]{\texttt{\detokenize{#1}}}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt plus .15pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Sumset intersections with a prescribed\\[2pt]finite set of integers}\par
+\vspace{7pt}
+\noindent{\large\color{muted}Independent orders and a structure theorem in rank one}\par
+\vspace{10pt}
+\noindent{\bfseries Abstract.}
+Given a family of sets with intersection \(C\), call the order \(h\) successful
+when the intersection of their \(h\)-fold sumsets is \(hC\). For every \(n\ge1\),
+the same four integers \(0,1,2n+2,2n+4\) can serve as \(C\) for all \(2^n\)
+choices of failures in \([n+1,2n]\), with success everywhere else. We determine
+all spectra for this family, including the analogous family with odd spacing,
+and show that four is the minimum cardinality for even one isolated failure.
+For a union of two integer intervals we describe the spectra as lower sets
+of an explicit partial order. We exhibit a six-element core where two
+successes jointly force a third and neither alone suffices. We also prove
+an endpoint structure theorem for
+\(\Z\times T\), with \(T\) finite abelian. Its bound gives a finite test for
+every nonempty finite intersection of positive diameter in that group.
+On the integer line we identify the optimal uniform order of permanent
+failure as a function of the diameter and cardinality of \(C\). All the
+classifications apply both to decreasing sequences and to arbitrary infinite
+index sets with infinitely many distinct members.
+\par\vspace{6pt}
+\noindent{\small\color{muted}This manuscript accompanies a Lean 4 proof archive. It has not undergone external peer review. We make no priority claim.}\par
+
+\section{What a prescribed intersection can encode}\label{sec:overview}
+Use \(\N=\{0,1,\ldots\}\), and let intervals with integer endpoints denote sets
+of integers. In an abelian group \(G\), the set \(hA\) consists of all sums of
+exactly \(h\) members of \(A\), with repetition allowed. Put \(0A=\{0\}\).
+For a family \((A_q)_{q\in Q}\) with intersection \(C\), define
+\[
+   H(A_q)=\Bigl\{h\in\pos : hC=\bigcap_{q\in Q} hA_q\Bigr\}.
+\]
+We call this set the \emph{spectrum} and \(C\) the \emph{core}. Orders outside
+the spectrum are called failures. We always have \(1\in H(A_q)\).
+
+For each infinite set \(Q\), let \(\HH_Q(C)\) collect the spectra obtained with
+this prescribed intersection in \(G\), subject to \(\{A_q:q\in Q\}\) being
+infinite. Write \(\HHs(C)\) for the spectra of sequences
+\(A_1\supseteq A_2\supseteq\cdots\) with intersection \(C\) and infinitely
+many strict drops. These are the additive versions of Nathanson's Problems
+2 and 6 \cite[pp.~1--3]{Nathanson}. The group is fixed in each statement.
+
+\begin{thm}[Four elements suffice]\label{thm:block}
+For \(n\ge1\), put \(C_n=\{0,1,2n+2,2n+4\}\subset\Z\). For every
+\(F\subseteq[n+1,2n]\) there is a strictly decreasing sequence of subsets
+of \(\Z\) with intersection \(C_n\) and spectrum \(\pos\setminus F\).
+The same spectrum belongs to \(\HH_Q(C_n)\) for every infinite \(Q\).
+\end{thm}
+
+For this \(C_n\) the displayed interval is the largest set on which all
+choices of failures are possible with success elsewhere. Every nonempty
+integer core of at most three elements gives only initial segments, including
+\(\pos\) itself. The empty core precludes an isolated failure as well.
+For example, with \(C_3=\{0,1,8,10\}\) one may fail at \(4\) and \(6\)
+while succeeding at \(5\) and at every other positive order.
+
+\subsection{Two closed formulas}
+A \emph{target} will always mean a set \(X\subseteq\pos\) containing \(1\).
+Tests below concern pairs of orders
+\begin{equation}\label{eq:pair}
+      2\le h<k,\qquad h\notin X,\qquad k\in X.
+\end{equation}
+When testing all such pairs one may equivalently fix a failed \(h\) and
+test only the first subsequent success, if any. This follows from the
+monotonicity in \(k\) of both conditions below.
+
+\begin{thm}[One missing point in a short interval]\label{thm:sparse}
+Let \(m\ge1\) and \(D_m=\{0,1,m,m+2\}\subset\Z\).
+For every infinite \(Q\), the two families \(\HH_Q(D_m)\) and \(\HHs(D_m)\)
+both consist exactly of the targets satisfying, for every pair
+\eqref{eq:pair},
+\begin{equation}\label{eq:sparse}
+     h+2\le m\le k+h,\qquad
+     m=2h+1\ \Longrightarrow\ k\ge h+2.
+\end{equation}
+\end{thm}
+
+\begin{thm}[Unions of intervals]\label{thm:ladder}
+Let \(m\ge1\) and \(b,r,t\in\N\). For
+\begin{equation}\label{eq:ladder}
+     C=\bigcup_{i=0}^{b}[im,\, im+r+it]\subset\Z,
+\end{equation}
+the families \(\HH_Q(C)\) and \(\HHs(C)\) consist exactly of the targets
+for which every pair \eqref{eq:pair} admits an integer \(i\) with
+\begin{equation}\label{eq:gap}
+      0\le i<hb,\qquad hr+it+1<m\le kr+it+1.
+\end{equation}
+In particular, every union of two disjoint integer intervals is covered
+after translation and, if needed, reflection.
+\end{thm}
+
+Theorem~\ref{thm:ladder} describes all successes and failures using a test
+on two orders at a time. Each absent implication is witnessed by an actual
+spectrum. Theorem~\ref{thm:sparse} gives a small change with a detectable
+effect. Adding \(m+1\) to \(D_m\) removes just the second condition in
+\eqref{eq:sparse}. For example, \(\{0,1,5,7\}\) forbids a failure at \(2\)
+followed by success at \(3\), while \(\{0,1,5,6,7\}\) allows \(2\) to be the
+only failure.
+
+\subsection{Context and scope}
+Marques and Nathanson \cite[Theorems~4 and~5]{MN} constructed sequences
+with failures at the multiples of a chosen integer, and others with failures
+exactly at the orders \(2,\ldots,h_0-1\) for a chosen \(h_0\ge3\). Van Doorn,
+Monticone and Tang \cite{VMT} obtained all targets when the semigroup can
+vary. Public constructions for the integers and for arbitrary infinite
+abelian groups include the Wave~55.6 archive \cite{Wave} and Badalov's
+common-core theorem \cite{Badalov}. In the latter result each group
+admits a single core realizing every target. The finiteness restriction
+here changes the answer. For a fixed nonempty finite integer core every
+spectrum is finite or cofinite.
+
+Nathanson also singled out \(C=\{0\}\) in \cite[Problem~11]{DEI}.
+TrureTuring's issue \cite{Trure} outlines that case. JuryBu \cite{Jury}
+gives the singleton and empty-core answers for strictly decreasing integer
+sequences. The SCOPE archive \cite{Scope} also gives the empty-core
+classification. The TrureTuring constructions for nonnegative integers
+\cite{TrureN} allow the core to vary. Throughout, we distinguish the
+results of these archives from questions about priority or external review.
+
+For the sumset structure used below, the integer bound \(d+2-\abs C\),
+where \(d\) is the diameter, and the sharp examples already occur in
+Granville and Walker \cite{GW}. Lev \cite{Lev} proves a stronger separation
+of the two exceptional sets and studies near-extremal examples. We give a
+residue-counting proof applicable to finite torsion factors and then use
+the bound to determine a uniform threshold for spectra.
+
+
+\section{From prescribed sums to a spectrum}\label{sec:criterion}
+Suppose \(G\) admits a homomorphism \(H:G\to\Z\) taking a positive value.
+We call \(H(x)\) the height of \(x\). This includes \(G=\Z\times T\)
+with first-coordinate height. We use a specialization of the
+finite-core realization theorem of the companion paper \cite{Finite}.
+The direct proof below uses the two-letter construction of Marques
+and Nathanson \cite[Theorem~5]{MN} and the variable lengths in
+\cite{Jury}, with an offset encoding a prescribed value.
+
+\begin{lemma}[Prescribed rows]\label{lem:row}
+Let \((P_h)_{h\ge0}\) be finite subsets of \(G\) with
+\[
+     P_0=\{0\},\qquad P_1=C\ne\varnothing,\qquad
+     P_i+P_j\subseteq P_{i+j}\quad(i,j\in\N).
+\]
+There exists a strictly decreasing sequence \((A_n)_{n\ge1}\) such that
+\(\bigcap_n hA_n=P_h\) for every \(h\ge0\).
+\end{lemma}
+\begin{proof}
+List all pairs \((d,x)\) with \(d\ge2\) and \(x\in P_d\) in a sequence
+\((d_n,x_n)\) in which each occurs infinitely often. There are countably
+many and every \(P_d\) contains \(dC\). At step \(n\) choose \(B_n\in G\)
+of large positive height and introduce the two letters
+\[
+                   B_n,\qquad x_n-(d_n-1)B_n.
+\]
+More precisely, take \(H(B_n)>(2n+3)M_n\), where \(M_n\ge n+1\) bounds
+the absolute heights of all earlier letters, \(x_n\), and every point of
+\(P_0,\ldots,P_n\). Multiples of a fixed element of positive height suffice.
+Both new letters are distinct from each other and from all earlier letters
+and members of \(C\). Let \(A_n\) be \(C\) together with the letters of
+all steps \(j\ge n\). These sets decrease strictly, and each \(x\in P_d\),
+\(d\ge2\), lies in \(dA_n\) by the construction. The inclusion at orders
+\(0,1\) is immediate.
+
+Fix \(y\in\bigcap_n hA_n\) and choose \(n>\max(h,\abs{H(y)})\).
+In a representation in \(hA_n\), examine the largest step \(j\) still
+occurring, with multiplicities \(u,v\) of its two letters. During the
+argument, keep a single accumulated value in \(P_s\) in place of previously
+removed letters of total cost \(s\), starting at \(s=0\).
+After moving \(v x_j\), all remaining letters of smaller index, and the
+accumulated value to the other side, we obtain
+\[
+      \abs{u-(d_j-1)v}\,H(B_j)\le (2h+2)M_j.
+\]
+Thus \(u=(d_j-1)v\). Replace these \(u+v=d_jv\) letters by the value
+\(vx_j\in P_{d_jv}\), adding it to the accumulated value and increasing
+\(s\) by \(d_jv\). The same bound remains valid at the next step because
+\(s\le h<n\). After finitely many removals only letters of \(C\) remain
+besides this accumulated value. Their total is in \(P_h\).
+\end{proof}
+\source{\lc{ExactRows.lean}, \lc{Ready.realize}, and \lc{StripExamples.lean}, \lc{modulus_zero}. The general Lean proof uses finite avoidance. The height argument above proves the specialization used here.}
+
+For any infinite \(Q\), an indexed family with the same rows follows by
+composing this sequence with a surjection \(Q\to\pos\). Its range is
+infinite. Conversely, a common sum for a family stays common when added
+to any other common sum, with the orders added as well. This gives the
+following form of the realization criterion.
+
+\begin{prop}[Choosing witnesses]\label{prop:witness}
+Let \(C\) be finite and nonempty. To realize a target \(X\) in either
+problem it is necessary and sufficient to choose, for each \(h\ge2\)
+outside \(X\), a point \(w_h\notin hC\) so that the following condition
+holds. Form the additive submonoid of \(\N\times G\) generated by
+\begin{equation}\label{eq:gens}
+             (1,c)\quad(c\in C),\qquad (h,w_h)\quad(h\notin X,\ h\ge2).
+\end{equation}
+At every \(k\in X\), the row of this submonoid at \(k\) must be contained
+in \(kC\). In particular \(\HH_Q(C)=\HHs(C)\), and all spectra have
+strictly decreasing witnesses.
+\end{prop}
+\begin{proof}
+Necessity follows by choosing common sums outside \(hC\).
+Conversely, each row of the generated submonoid is finite, since only
+finitely many generators can enter a fixed row and their costs are
+positive. Its first row is \(C\). Apply Lemma~\ref{lem:row}.
+\end{proof}
+We write \(\SSpec(C)\) for the common family in this setting. Translating
+or reflecting all members of a family preserves its spectrum. Indeed
+\(h(z+A)=hz+hA\) and \(h(z-A)=hz-hA\), and both operations preserve
+intersections, equality, inclusion and distinctness.
+
+\subsection{A finite test}
+Assume \(0\in C\). Say that \(x\) is a \emph{hole at order \(h\)} if
+\begin{equation}\label{eq:hole}
+                 x\notin hC,\qquad x+C\subseteq(h+1)C .
+\end{equation}
+For \(h\ge2\), a failure at \(h\) followed immediately by success at
+\(h+1\) is possible exactly when there is such a hole. Necessity follows
+by considering a common extra sum at order \(h\). For sufficiency take
+\(X=[1,h+1]\setminus\{h\}\), request \(x\) at \(h\), and choose an
+arbitrary point outside \(jC\) at each \(j>h+1\). At order \(h+1\) only
+one copy of \(x\) can enter, so \eqref{eq:hole} suffices. To have \(h\)
+as the \emph{only} failure in all positive orders, one must also have
+\(2x\in(2h)C\). This is sufficient since adjoining just \(x\) to row
+\(h\) of the table \((kC)_k\) then preserves additivity. In particular
+this extra point can be the unique common sum outside the core sumsets.
+
+Call a positive integer \(N\) a \emph{threshold} if every spectrum in
+\(\SSpec(C)\) satisfies
+\begin{equation}\label{eq:tail}
+            N\le i\le j,\ j\in X\quad\Longrightarrow\quad i\in X.
+\end{equation}
+This means that a failure at or beyond \(N\) is permanent. For \(N\ge2\)
+the preceding argument identifies thresholds with the absence of holes
+at all orders \(h\ge N\).
+
+\begin{prop}[Finite prefix test]\label{prop:finite}
+Let \(N\ge2\) be a threshold and set \(Y=X\cap[1,N]\). A target belongs to
+\(\SSpec(C)\) if and only if it satisfies \eqref{eq:tail} and the following
+finite test. At each missing order \(2\le h<\max Y\) choose
+\(w_h\in NC\setminus hC\). Generate rows using only these choices and
+\((1,c)\) for \(c\in C\). Some choice must give no values outside \(kC\)
+in every row \(k\in Y\).
+\end{prop}
+\begin{proof}
+If a missing order \(h\) precedes a success \(k\le N\), add \(k-h\)
+zeros to its common extra sum to get a point of \(kC\subseteq NC\).
+This proves necessity.
+
+Conversely, assume the finite test passes. If \(X\) has a last success,
+complete the requests after it by choosing at each remaining order a
+point outside that finite core sumset. When \(X\) contains a success
+above \(N\), we still need to check the generated rows above \(N\).
+In this case \(N\in Y\) and no further failures occur before the last
+success, if there is one. Each original generator \((h,z)\) with
+\(h\le N\) satisfies \(z+(N-h)C\subseteq NC\). The pairs \((i,y)\)
+with \(y+\ell C\subseteq(i+\ell)C\) for some \(\ell\ge0\) form an
+additive submonoid, by adding the two witnessing lengths. For
+\(i\ge N\) this inclusion implies \(y\in iC\). Indeed if \(\ell>0\),
+each \(y+u\) with \(u\in(\ell-1)C\) has all its translates by \(C\)
+in \((i+\ell)C\). Absence of holes gives \(y+u\in(i+\ell-1)C\).
+Repeat down to \(\ell=0\). This checks every later success, so
+Proposition~\ref{prop:witness} applies.
+\end{proof}
+\source{\lc{ScalarSpectra.lean}, \lc{ScalarPrefix.lean}, \lc{ScalarFree.lean}, \lc{SingleFailure.lean} and \lc{SharpHorizon.lean}. See \lc{pure_both}, \lc{Good.realize}, \lc{local_iff} and \lc{Single.optimal}.}
+
+For a finite test it is enough to know the prefix and that the tail
+condition holds. For a target presented by an arbitrary infinite list of
+bits, that last condition is itself a statement about infinitely many bits.
+
+
+\section{An endpoint theorem with finite torsion}\label{sec:endpoints}
+Let \(G=\Z\times T\) with \(T\) a finite abelian group. Translate a finite
+core of positive height diameter so that \(0\in C\) is at minimum height.
+Select \(a=(d,\tau)\in C\) at maximum height \(d>0\). Thus
+\(0\le H(c)\le d\) on \(C\), where \(H(z,u)=z\). Put
+\[
+ C_-=\{c\in C:H(c)<d\},\qquad C_+=\{c\in C:H(c)>0\},\qquad
+ \Summ(C)=\bigcup_{j\ge0}jC .
+\]
+The two endpoint fibers may each contain several points.
+
+\begin{thm}[Rank one]\label{thm:rank}
+For every integer
+\begin{equation}\label{eq:rank}
+        h\ge L(C):=d\abs T+1-\min(\abs{C_-},\abs{C_+})
+\end{equation}
+and \(x\in G\), one has
+\begin{equation}\label{eq:endpoints}
+     x\in hC \quad\Longleftrightarrow\quad
+     x\in\Summ(C)\ \text{ and }\ ha-x\in\Summ(a-C).
+\end{equation}
+Both problems are decided by Proposition~\ref{prop:finite} at
+\(N=\max(2,L(C))\).
+\end{thm}
+
+For \(T=\{0\}\), the threshold in \eqref{eq:rank} is \(d+2-\abs C\).
+For an integer set with \(\gcd C=1\), the endpoint monoids in
+\eqref{eq:endpoints} give the familiar formulation with two exceptional
+sets. Granville and Walker proved the sharp integer structure theorem
+\cite[Theorem~1]{GW}. For the three-element case, Granville and Shakan
+proved the formula at every positive order \cite[Theorem~4]{GS}.
+See also \cite[Theorem~3]{Lev}. The proof below counts partial sums modulo the
+endpoint, a method also used in \cite{GW}. The calculation keeps track of
+heights separately from congruences in the finite quotient.
+
+\subsection{The counting lemma}
+Work more generally with a height homomorphism \(H:G\to\Z\),
+\(H(a)=d>0\), \(0,a\in C\), and \(0\le H(c)\le d\) on \(C\).
+Suppose the quotient \(G/\Z a\) has \(M\) elements. We call its elements
+residues. If \(y,z\) have equal residues and \(H(y)\ge H(z)\), then
+\(y=z+qa\) for some \(q\in\N\). Distinct elements of \(C_-\) have distinct
+residues, since their heights differ by less than \(d\). The same holds
+in \(C_+\).
+
+\begin{lemma}[Two consecutive translates]\label{lem:count}
+If \(x,x+a\in\ell C\) with \(\ell\ge1\) and \(x\notin(\ell-1)C\), then
+\[
+                    \min(\abs{C_-},\abs{C_+})+\ell-1\le M .
+\]
+\end{lemma}
+\begin{proof}
+No representation of \(x\) uses fewer than \(\ell\) letters, by padding
+with zero. No representation of \(x+a\) in at most \(\ell\) letters can
+contain \(a\), since deleting that letter would contradict the preceding
+assertion. Choose expressions
+\[
+     x=u_1+\cdots+u_r+ta,\qquad
+     x+a=v_1+\cdots+v_s,\qquad r+t=\ell,\qquad s\le\ell,
+\]
+maximizing \(t\) in the first and minimizing \(s\) in the second.
+Order the \(u\)'s by nondecreasing height and the \(v\)'s by nonincreasing
+height. Denote the partial sums by \(U_i,V_j\), starting at zero, and put
+\(\xi=H(x)\). Then
+\begin{equation}\label{eq:slope}
+   0\le td\le\xi\le(\ell-1)d,\qquad
+   \ell H(U_i)\le i\xi,\qquad
+   \ell H(V_j)\ge j(\xi+d).
+\end{equation}
+Indeed, the height of \(x+a\) is at most \(\ell d\). For the second
+inequality append \(t\) copies of \(a\) to the \(u\)'s and compare initial
+and overall averages. For the third use the reversed ordering and
+\(s\le\ell\). In particular \(r\ge1\), \(s\ge t+1\),
+\(H(U_i)<id\) for \(i>0\), and \(H(V_j)>0\) for \(j>0\).
+
+We record the replacement constraints. In the following statements
+\(y\in pC\) and \(q\in\N\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.1em]
+\item If \(U_i=y+qa\) and \(p+q\le i\), then \(i\le p\).
+Replacing the prefix either shortens the representation or, when the
+length is unchanged and \(p<i\), increases \(t\).
+\item If \(y=U_i+qa\) and \(q\le t\), then \(i+q\le p\).
+Otherwise the prefix and \(q\) copies of \(a\) could be shortened.
+\item If \(V_j=y+qa\) and \(p+q+s-j\le\ell\), then \(q=0\) and \(j\le p\).
+The exclusion of \(a\) gives the first conclusion and minimality of
+\(s\) gives the second.
+\end{enumerate}
+
+Within each list the partial sums have distinct residues. In fact, for
+two positions \(i<j\) in the same list, a repeated residue would express
+the intervening sum as \(qa\) with \(0\le q\le j-i\), by its height.
+This violates (i) or (iii) with \(p=i\).
+
+\paragraph{Case \(s=\ell\).}
+The \(\ell-1\) residues of \(V_2,\ldots,V_\ell\) avoid \(C_+\).
+If \(V_j\) has the residue of \(c\in C_+\), then \(V_j=c+qa\)
+with \(q\ge0\), because \(H(V_j)>0\) and \(H(c)\le d\).
+Since \(H(V_j)\le jd\) and \(H(c)>0\), we have \(q\le j-1\).
+This contradicts (iii) with \(p=1\). Counting proves the claim.
+
+\paragraph{Case \(s<\ell\).}
+First take \(U_2,\ldots,U_r\). Their residues avoid \(C_-\), since a
+collision with \(c\in C_-\) gives \(U_i=c+qa\) with \(0\le q<i\)
+by \(0\le H(U_i)<id\) and \(H(c)<d\), contradicting (i).
+For the other \(t\) residues choose the following list, empty if \(t=0\),
+\[
+       V_1,\ldots,V_t \quad\text{if }H(v_1)=d,\qquad
+       V_2,\ldots,V_{t+1}\quad\text{if }H(v_1)<d.
+\]
+All selected values have height strictly less than \((t+1)d\).
+If a selected \(V_j\) shares a residue with \(c\in C_-\), then
+\(V_j=c+qa\) with \(0\le q\le j\). Since \(s<\ell\), even this
+replacement fits into \(\ell\) slots. By (iii), \(q=0\) and \(j\le1\).
+The sole possible occurrence of \(j=1\) has height \(d\), impossible for
+\(c\in C_-\).
+
+It remains to exclude collisions between the two selected lists. If
+\(U_i=V_j+qa\) with \(q\ge0\), then \eqref{eq:slope} yields
+\[
+       i\xi\ \ge\ j(\xi+d)+\ell qd\ >\ (j+q)\xi ,
+\]
+using \(j>0\) and \(\xi<\ell d\). Thus \(i>j+q\), contrary to (i).
+In the other direction, \(V_j=U_i+qa\) with \(q>0\). Our height
+restriction gives \(q\le t\), so (ii) gives \(i+q\le j\), and (iii)
+then rules out \(q>0\). This counts \(\abs{C_-}+(r-1)+t\) distinct
+residues and finishes the proof.
+\end{proof}
+\source{\lc{StripLists.lean}, \lc{StripSetup.lean}, \lc{StripResidues.lean}, \lc{StripCounting.lean}. The key lemmas are \lc{Opt.pre_replace}, \lc{Opt.pre_exchange}, \lc{Opt.post_replace}, \lc{Opt.cross_ne}, \lc{count} and \lc{recover}.}
+
+\subsection{Descending from the endpoints}
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+In \(\Z\times T\) each coset of \(\Z a\) has exactly one representative
+at a height in \([0,d-1]\). Explicitly the residue of \((z,u)\) is
+\[
+       \bigl(z\bmod d,\ u-\lfloor z/d\rfloor\tau\bigr).
+\]
+Thus \(M=d\abs T\), also for nonzero \(\tau\). With \(\ell=k+1\)
+Lemma~\ref{lem:count} gives
+\begin{equation}\label{eq:down}
+     k\ge L(C),\quad y,y+a\in(k+1)C
+     \quad\Longrightarrow\quad y\in kC.
+\end{equation}
+This excludes holes at those orders, giving the finite test.
+
+The forward direction of \eqref{eq:endpoints} follows by subtracting
+each letter from \(a\). For the converse, take \(x\in pC\) and
+\(ha-x\in q(a-C)\), and put \(n=p+q\). For \(0\le i\le q\) we have
+\(x+ia\in(h+n)C\) by padding \(p+i\) letters with zeros.
+For \(q\le i\le n\) pad the expression for \(ha-x\) with zeros in
+\(a-C\) to length \(h+i\), then subtract the letters from \(a\).
+This gives \(x+ia\in(h+i)C\subseteq(h+n)C\). Apply \eqref{eq:down} to
+each adjacent pair along this row. The resulting row of \(n\) elements
+lies in \((h+n-1)C\). After \(n\) steps we obtain \(x\in hC\).
+\end{proof}
+\source{\lc{StripStructure.lean}, \lc{StripExamples.lean} and \lc{StripSpectra.lean}. See \lc{structure_theorem}, \lc{rank_one}, \lc{rank_one_rule} and \lc{integer_rule}.}
+
+If the height diameter is zero, translate so \(0\in C\subseteq\{0\}\times T\).
+The increasing sets \(hC\) stabilize by finiteness. The first equality
+\(hC=(h+1)C\) implies equality at all later orders by adding \(C\).
+Consequently there are no holes from this point on, since \(0\in C\).
+This also gives a finite test in the remaining case.
+
+
+\section{Sharp thresholds}\label{sec:optimal}
+Say that a target is \emph{split at \(s\)}, for \(s\ge2\), if its restrictions
+to \([1,s-1]\) and \([s,\infty)\) are initial segments of those intervals.
+The first contains \(1\). The second may be empty or the entire interval.
+
+\subsection{A four-element core with a cyclic factor}
+\begin{prop}\label{prop:cyclic}
+Let \(m\ge3\) and \(G=\Z\times(\Z/m\Z)\). For
+\[
+              C=\{0,1\}\times\{\bar 0,\bar 1\}
+\]
+the spectra are exactly the targets split at \(m-1\). In particular, for
+\(m\ge4\) the least threshold equals \(L(C)=m-1\).
+\end{prop}
+\begin{proof}
+The two coordinates of each letter can be chosen independently, so
+\[
+             hC=[0,h]\times\{\bar 0,\bar 1,\ldots,\bar h\}.
+\]
+Since \(d=1\) and \(\abs{C_-}=\abs{C_+}=2\), Theorem~\ref{thm:rank}
+gives the second initial segment. To see the first, suppose
+\(h+1<m-1\) and \(x+C\subseteq(h+1)C\). The height of \(x\) lies in
+\([0,h]\), and the least nonnegative representative of its residue is
+at most \(h+1\). If it were \(h+1\), adding \((0,\bar1)\) would give
+\(h+2<m\), outside the allowed range. Thus \(x\in hC\), so there is
+no hole before \(m-2\).
+
+Conversely, apply Proposition~\ref{prop:finite} at \(N=m-1\). For each
+required choice \(h<N\) use \(w_h=(0,\overline{m-1})\in NC\setminus hC\).
+No such generator can enter a successful row below \(N\). All values
+generated in row \(N\) have heights between zero and \(N\), and every
+residue is allowed there. This proves sufficiency. When \(m\ge4\), the
+target omitting just \(m-2\) is split at \(m-1\), proving sharpness.
+\end{proof}
+\source{\lc{StripRankSharp.lean}, \lc{Cyclic.sums}, \lc{Cyclic.ranks}, \lc{Cyclic.complete} and \lc{Cyclic.sharp}.}
+
+The same example shows that \eqref{eq:endpoints} can fail at \(L(C)-1\).
+Take \(a=(1,\bar0)\) and \(x=(0,\overline{m-1})\). With \(h=m-2\)
+we have \(x\notin hC\), yet \(x\) is a sum of \(m-1\) copies of
+\((0,\bar1)\). Also \(ha-x=(h,\bar1)\) is a sum of \(h\) copies of
+\((1,\bar 0)\) and \(m-1\) copies of \((0,-\bar 1)\), all from \(a-C\).
+
+\subsection{Diameter and cardinality on the integer line}
+\begin{thm}\label{thm:optimal}
+Let \(d>0\) and \(2\le k\le d+1\). The least positive threshold valid
+simultaneously for all integer cores of diameter \(d\) and cardinality \(k\)
+is
+\begin{equation}\label{eq:optimal}
+    R(d,k)=
+    \begin{cases}
+        1 &\text{if } k\le3\text{ or }d\le k,\\
+        d+2-k &\text{if }4\le k\le d-1.
+    \end{cases}
+\end{equation}
+In the first case every such core admits exactly all nonempty initial
+segments. In the second case some such core admits the spectrum omitting
+only \(R(d,k)-1\), with exactly one extra common sum at that order.
+\end{thm}
+\begin{proof}
+Translate so that \(0,d\in C\subseteq[0,d]\). Every nonempty initial
+segment is possible. For each order outside it use the point \(-1\)
+in Proposition~\ref{prop:witness}. No failed order precedes a success,
+so no such point can enter a successful row.
+
+Theorem~\ref{thm:rank} gives the upper bound \(d+2-k\). A threshold
+of \(2\) also gives \(1\) because the first order always succeeds. This
+handles \(d\le k\). Suppose \(k\le3\), and consider a putative hole \(x\)
+at order \(h\). The two sums \(x,x+d\) each have expressions of length
+\(h+1\). The first expression cannot use \(0\) and the second cannot
+use \(d\), by deletion. Since \(C\) has at most one interior element,
+every letter of the first expression is at least every letter of the
+second. This contradicts \(x<x+d\). Thus all spectra are initial
+segments. The same conclusion holds for a singleton after translation
+to \(\{0\}\), directly by \eqref{eq:hole}.
+
+Assume now \(4\le k\le d-1\), and put \(a=d+2-k\), so \(a\ge3\)
+and \(a+2\le d\). Use the extremal integer set of \cite{GW}
+\begin{equation}\label{eq:gwcore}
+                   C=\{0,1\}\cup[a+1,d].
+\end{equation}
+It has size \(k\). At order \(h=a-1\) the point \(x=a\) is missing,
+because each summand would have to be \(0\) or \(1\).
+Yet \(a+C\subseteq aC\). Indeed, \(a\) is the sum of \(a\) ones and
+\(a+1\in C\). For \(a+1\le y<d\) use \(a+y=(y+1)+(a-1)\cdot 1\),
+and for \(y=d\) use \(a+d=(a+1)+(d-1)\). Finally
+\(2a=(a+1)+(a-1)\cdot1\) uses \(a\le2h\) letters. Pad with zeros
+where needed. The single-failure criterion after \eqref{eq:hole}
+gives the claimed spectrum and the exact extra sum. No smaller
+threshold can therefore hold uniformly.
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{Optimal.exact_chain}, \lc{sharp}, \lc{small}, \lc{cutoff_core} and \lc{optimal}.}
+
+\paragraph{Which cores attain the bound?}
+There is a further deduction from Granville and Walker's second theorem
+\cite[Theorem~2]{GW}, outside the Lean verification. When
+\(4\le k\le d-1\), only \eqref{eq:gwcore} and its reflection, up to
+translation, can have least threshold \(a=d+2-k\).
+
+Indeed, normalize as before. Attainment implies a hole \(x\) at
+\(h=a-1\), since otherwise \(a-1\) would also be a threshold.
+If \(\gcd C=g>1\), then \(x\in(h+1)C\) implies \(g\mid x\). Division by
+\(g\) gives a hole at the same order for \(C/g\), whose bound
+\(d/g+2-k\) is at most \(a-1\), a contradiction. Thus \(\gcd C=1\).
+Now \(x,x+d\in(h+1)C\) show that \(x\in\Summ(C)\) and
+\(hd-x\in\Summ(d-C)\). By the cited theorem, the endpoint criterion
+holds at \(h=d+1-k\) apart from two exceptional families and their
+reflections. Deleting a single element from \([0,d]\) leaves \(d\)
+points, excluded here. The other family is \(\{0,1\}\cup[b+1,d]\).
+Its size forces \(b=a\), as required.
+
+\section{A criterion for unions of intervals}\label{sec:interval}
+To pass from a gap in one sumset to a prescribed list of failures, we
+must control sums involving several witnesses. It will be useful to
+track distances from the upper endpoint as well as the values themselves.
+
+\begin{lemma}\label{lem:safe}
+Suppose \(0,d\in C\subseteq[0,d]\) and \(P\subseteq\N\) is an additive
+submonoid containing \(d-C\). Let \(X\) be a target. For every failure
+\(h\) with some later success, suppose one can choose
+\[
+       w_h\in[0,hd]\setminus hC,\qquad hd-w_h\in P
+\]
+such that whenever \(k>h\) belongs to \(X\), every integer \(y\) with
+\begin{equation}\label{eq:deficit}
+        y\ge w_h,\qquad kd-y\ge hd-w_h,\qquad kd-y\in P
+\end{equation}
+belongs to \(kC\). Then \(X\in\SSpec(C)\).
+\end{lemma}
+\begin{proof}
+At failures with no later success choose \(-1\). These choices enter no
+successful row in Proposition~\ref{prop:witness}. All other generators
+\((i,z)\) have \(z\ge0\) and \(id-z\in P\). If a sum in a successful
+row \(k\) uses a witness \((h,w_h)\), then \(h<k\). Its value \(y\)
+is at least \(w_h\), and \(kd-y\) is a sum of nonnegative elements
+of \(P\), including \(hd-w_h\). Hence \eqref{eq:deficit} applies.
+Sums using only order-one generators already lie in \(kC\).
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{Deficits}, \lc{Safe.plus}, \lc{Safe.rows} and \lc{sufficient_safe}.}
+
+\subsection{When a gap can close}
+\begin{proof}[Proof of Theorem~\ref{thm:ladder}]
+Write \(d=bm+r+bt\). For any \(h\ge1\) we have
+\begin{equation}\label{eq:introws}
+                  hC=\bigcup_{i=0}^{hb}[im,\,im+hr+it].
+\end{equation}
+Indeed, the indices of the \(h\) chosen intervals can sum to any
+\(i\in[0,hb]\). With that total fixed, their sum is the stated full
+interval, since the sum of two integer intervals contains every integer
+between its endpoints.
+
+Suppose \(X\) is realized and take a pair \eqref{eq:pair}. For any common
+extra sum \(x\) at \(h\), we have
+\begin{equation}\label{eq:propagate}
+                x\notin hC,\qquad x+(k-h)C\subseteq kC.
+\end{equation}
+Taking the two endpoints of \((k-h)C\) shows \(0\le x\le hd\).
+The last interval in \eqref{eq:introws} reaches \(hd\). Thus, writing
+\(x=im+j\) with \(0\le j<m\), necessarily
+\[
+                 0\le i<hb,\qquad hr+it<j<m.
+\]
+Suppose \(kr+it+1<m\). Put \(z=\max(0,kr+it+1-j)\). Then
+\(0\le z\le(k-h)r\), so \(z\in(k-h)C\). But
+\(kr+it<j+z<m\), so \(x+z\) falls strictly between intervals \(i\)
+and \(i+1\) in \(kC\). Their right endpoints increase with \(i\),
+so no earlier interval covers \(x+z\) either. This contradicts
+\eqref{eq:propagate}, proving \eqref{eq:gap}.
+
+Conversely, suppose \eqref{eq:gap} holds for all indicated pairs.
+For each failed \(h\) followed by any success, choose \(i\) from
+\eqref{eq:gap} for the first subsequent success. Set
+\[
+                         w_h=im+m-1 .
+\]
+The strict inequality in \eqref{eq:gap} puts \(w_h\) just below the
+next interval and outside \(hC\). Also \(0\le w_h\le hd\). At any
+later success \(k\), we still have \(m\le kr+it+1\). All intervals
+from \(i\) onwards in \(kC\) then touch or overlap, covering
+\([im,kd]\). This verifies Lemma~\ref{lem:safe} with \(P=\N\).
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{ladder_sums}, \lc{ladder_next}, \lc{select} and \lc{ladder_rule}.}
+
+\subsection{The partial order of forced successes}
+Define \(h\preceq k\) on positive integers if \(h\le k\) and either
+\(h=1\) or no \(i\) satisfies \eqref{eq:gap}. A lower set for this
+relation contains every \(h\preceq k\) whenever it contains \(k\).
+
+\begin{cor}\label{cor:poset}
+The relation \(\preceq\) is a partial order. Its nonempty lower sets
+are exactly the spectra. In particular, a success at \(k\) forces a
+success at \(h\) in every realization exactly when \(h\preceq k\).
+The family is closed under nonempty unions and nonempty intersections.
+\end{cor}
+\begin{proof}
+Reflexivity and antisymmetry follow from the inequalities. For
+transitivity, take \(2\le h\le j\le k\). If \(i\) satisfies
+\eqref{eq:gap} for \(h,k\), compare \(m\) with \(jr+it+1\).
+If \(m\le jr+it+1\), the same \(i\) works for \(h,j\).
+Otherwise it works for \(j,k\), since \(i<hb\le jb\).
+This proves transitivity by contraposition. The case \(h=1\) is immediate.
+
+Every nonempty lower set contains \(1\), and the assertion about spectra
+is Theorem~\ref{thm:ladder}. The principal lower set of \(k\) witnesses
+every non-implication from \(k\). The closure statements follow since
+all these sets contain \(1\).
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{opens_iff}, \lc{patterns_iff}, \lc{Required.trans}, \lc{union_closed} and \lc{inter_closed}.}
+
+\subsection{Special cases}
+Any union of two disjoint nonempty integer intervals can be translated
+and, if necessary, reflected to put the shorter interval first and
+its left endpoint at zero. It now has the form
+\([0,r]\cup[m,m+r+t]\) with \(t\ge0\). This is \eqref{eq:ladder} with
+\(b=1\). In particular, \eqref{eq:gap} describes the entire family of
+spectra for \eqref{eq:gwcore}, by taking \(m=a+1\), \(r=1\) and
+\(t=d-a-2\).
+
+If \(b=0\) or \(r=0\), no pair can satisfy \eqref{eq:gap} and all
+spectra are initial segments. If \(b,r>0\) and \(t=0\), put
+\[
+                 s=\max\left(2,\left\lceil\frac{m-1}{r}\right\rceil\right).
+\]
+For \(2\le h<k\), \eqref{eq:gap} reduces to \(h<s\le k\), so the
+spectra are exactly the targets split at \(s\). In particular
+\(\{0,1,a+1,a+2\}\) has this description with \(s=a\) for every
+\(a\ge2\).
+
+Finally, for \(E_m=\{0,1,m,m+1,m+2\}\) take \(b=r=t=1\).
+Then \eqref{eq:gap} is equivalent to
+\begin{equation}\label{eq:dense}
+                           h+2\le m\le k+h .
+\end{equation}
+Necessity follows from \(0\le i\le h-1\). Conversely,
+\(i=\max(0,m-k-1)\) works by \(k>h\). We next determine exactly
+what changes when \(m+1\) is deleted.
+\source{\lc{StripOptimal.lean}, \lc{intervals}, \lc{core_rule}, \lc{rectangular}, \lc{four} and \lc{dense_equiv}.}
+
+\section{Four elements and independent orders}\label{sec:four}
+Take \(D_m=\{0,1,m,m+2\}\) and write \(d=m+2\). For every \(h\ge1\),
+\begin{equation}\label{eq:sparserows}
+ hD_m
+    =\bigcup_{i=0}^{h-1}[im,\,im+h+i]\ \cup\
+         \{hm+2j:0\le j\le h\}.
+\end{equation}
+Indeed, the contribution of \(i\) letters chosen from \(\{m,d\}\)
+ranges over \(im+2j\) for \(0\le j\le i\). The remaining \(h-i\)
+letters from \(\{0,1\}\) fill the gaps between these values as soon as
+\(h-i\ge1\). The formula holds even if the two pairs of letters overlap.
+
+\subsection{A necessary parity condition}
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:sparse}]
+Consider \eqref{eq:pair} and a common extra sum \(x\) as in
+\eqref{eq:propagate}, with \(C=D_m\). Then \(0\le x\le hd\).
+In fact \(x<hm\). Otherwise, for each \(j\ge1\),
+\[
+                      x+jd\ge (h+j)m+2j>(h+j)m .
+\]
+Any expression for \(x+jd\) in \(h+j\) letters must therefore use \(d\).
+Starting from the representation at \(j=k-h\) and removing a copy of
+\(d\) at each step gives \(x\in hD_m\), a contradiction.
+
+Write \(x=im+j\) with \(0\le j<m\). Formula~\eqref{eq:sparserows}
+forces \(i<h\) and \(h+i<j\). If \(k+i+1<m\), then
+\(z=\max(0,k+i+1-j)\) belongs to \([0,k-h]\subseteq(k-h)D_m\).
+But \(k+i<j+z<m\) puts \(x+z\) in a gap of \(kD_m\), as in
+Section~\ref{sec:interval}. Hence
+\begin{equation}\label{eq:sparsegap}
+                     h+i+1<m\le k+i+1,\qquad 0\le i<h .
+\end{equation}
+This already gives \eqref{eq:dense}.
+
+For the remaining restriction, the possible distances from \(d\)
+for letters of \(D_m\) are \(0,2,m+1,m+2\). They lie in the additive
+submonoid
+\begin{equation}\label{eq:even}
+               P=\{\delta\in\N:\ \delta\text{ is even or }\delta>m\}.
+\end{equation}
+If \(m=2h+1\) and \(k=h+1\), \eqref{eq:sparsegap} forces \(i=h-1\)
+and then \(j=m-1\). Thus \(x=hm-1\). The point \(x+d\) has distance
+\(kd-(x+d)=2h+1=m\) from the upper endpoint. This odd distance
+does not belong to \(P\), contradicting \(x+d\in kD_m\).
+\end{proof}
+
+\subsection{Choosing compatible witnesses}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:sparse}]
+Assume \eqref{eq:sparse} for every pair \eqref{eq:pair}. For each
+failed \(h\) with a later success we choose an index \(i\) and a point
+\(w_h\) as follows.
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+\text{Condition}& i & w_h\\
+\midrule
+m>2h+1     & h-1 & hm-2\\
+m\le 2h+1  & \min(h-2,m-h-2) & im+m-1\\
+\bottomrule
+\end{array}
+\]
+In either case \(0\le i<h\), since \(h\ge2\) and \(h+2\le m\).
+These points are in the indicated gaps. In the first case
+\(w_h-im=m-2>2h-1=h+i\). In the second case
+\(w_h-im=m-1>h+i\). Both differences are below \(m\), so
+\(0\le w_h<hm\) and \(w_h\notin hD_m\). The distances \(hd-w_h\)
+lie in \(P\). In the first case the distance is \(2h+2\), and in
+the second it is \((h-i-1)m+2h+1>m\).
+
+Fix any later success \(k\). We claim \(m\le k+i+1\). For \(m>2h+1\)
+this follows from \(m\le k+h\). For \(m\le2h\) we have \(i=m-h-2\)
+and use \(k\ge h+1\). For \(m=2h+1\) we have \(i=h-2\) and use
+\(k\ge h+2\). Thus the intervals of \eqref{eq:sparserows} at order
+\(k\) with indices \(i,\ldots,k-1\) cover
+\[
+                     [im,(k-1)m+2k-1]=[im,kd-m-1].
+\]
+Now let \(y\) satisfy \eqref{eq:deficit}. If \(kd-y>m\), the displayed
+interval contains \(y\). Otherwise \(\delta=kd-y\) must be even by
+\eqref{eq:even}, and \(0\le\delta\le m\le k+h<2k\).
+Use \(\delta/2\) copies of \(m\) and \(k-\delta/2\) copies of \(d\).
+This places \(y\) in \(kD_m\) in all cases. Lemma~\ref{lem:safe}
+proves sufficiency, including sums using witnesses from several orders.
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{sparse_dense}, \lc{sparse_descent}, \lc{sparse_recover}, \lc{sparse_endpoint}, \lc{sparse_witness} and \lc{sparse_rule}.}
+
+\subsection{The full set of independent positions}
+\begin{cor}\label{cor:free}
+For \(m\ge1\) and \(J\subseteq\pos\), all sets
+\(\pos\setminus F\), \(F\subseteq J\), are realizable with core \(D_m\)
+if and only if
+\begin{equation}\label{eq:free}
+               J\subseteq\{h\ge2:h+2\le m\le2h\}.
+\end{equation}
+Here the requirement includes all choices of \(F\), so it forbids
+\(1\in J\).
+\end{cor}
+\begin{proof}
+Omit one \(h\in J\) and apply Theorem~\ref{thm:sparse} with \(k=h+1\).
+This gives \(h+2\le m\le2h+1\) and rules out \(m=2h+1\).
+Conversely, \eqref{eq:free} ensures \eqref{eq:sparse} whenever
+\(h\in J\) and \(k>h\), regardless of the other failures.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block} and minimality]
+For \(m=2n+2\) the right side of \eqref{eq:free} is exactly
+\([n+1,2n]\). This gives the theorem, using the strict realizations of
+Proposition~\ref{prop:witness}. Theorem~\ref{thm:optimal} and its
+singleton case exclude even one isolated failure for every nonempty
+integer core of size at most three. For the empty core a common sum at
+a failed order \(h\) doubles to one at \(2h\), also a failure.
+Thus four is the minimum size for all \(n\ge1\).
+\end{proof}
+\source{\lc{StripOptimal.lean}, \lc{flexible}, \lc{maximal_block}, \lc{free_block} and \lc{minimum}.}
+
+\subsection{Examples}
+Consider \(C_3=D_8=\{0,1,8,10\}\). To omit \(4\) and \(6\), the proof
+takes the following witnesses.
+\[
+\begin{array}{@{}cccccc@{}}
+\toprule
+h&i&w_h&10h-w_h&\text{First later success}& w_h+C_3\\
+\midrule
+4&2&23&17&5&\{23,24,31,33\}\\
+6&0& 7&53&7&\{7,8,15,17\}\\
+\bottomrule
+\end{array}
+\]
+At order \(4\) the interval starting at \(16\) ends at \(22\) and
+the next begins at \(24\). At order \(6\) the first interval ends at
+\(6\) and the second begins at \(8\). The extra values lie in these
+gaps. Both sets in the last column are already absorbed at their
+respective next orders, and Lemma~\ref{lem:safe} controls combinations
+such as \(23+7\) at order \(10\).
+
+Even at fixed cardinality and diameter the set of possible isolated
+failures can vary. For \(\{0,1,7,8\}\) the split is at \(6\), so \(5\)
+is the only possible isolated failure. For \(\{0,1,6,8\}\) those
+positions are exactly \(3\) and \(4\), and both may fail together.
+Thus knowing the uniform bound \(R(8,4)\) is insufficient to determine
+the spectrum family of a particular core.
+
+\section{The range of pairwise implications}\label{sec:interaction}
+Corollary~\ref{cor:poset} raises a question about a general finite core.
+Do implications from single orders determine all spectra? We first
+identify the range on which they always suffice.
+
+\subsection{An order for every finite core}
+Continue in the setting of Section~\ref{sec:criterion} with finite
+\(C\ni0\) and any threshold \(N\ge2\). In particular one may use
+Theorem~\ref{thm:rank}. For \(h\le k\) put
+\[
+                B_{h,k}=\{x\in G:x+(k-h)C\subseteq kC\}.
+\]
+This is a finite set between \(hC\) and \(kC\). For \(h\le i\le k\)
+we have
+\begin{equation}\label{eq:transfer}
+          B_{h,i}\subseteq B_{h,k},\qquad
+          B_{h,k}+(i-h)C\subseteq B_{i,k}.
+\end{equation}
+Both inclusions follow by splitting a sum of \(k-h\) letters into groups
+of \(i-h\) and \(k-i\).
+
+\begin{thm}\label{thm:upper}
+Restrict attention to targets for which
+\begin{equation}\label{eq:late}
+           h<k,\quad h\notin X,\quad k\in X
+           \quad\Longrightarrow\quad 2h\ge N
+           \qquad(h,k\in\pos).
+\end{equation}
+The realizable targets in this class are exactly the nonempty lower
+sets of the partial order on \(\pos\) given by
+\begin{equation}\label{eq:req}
+     h\sqsubseteq_N k\quad\Longleftrightarrow\quad
+       h\le k\ \text{ and }\ (h=1\ \text{ or }\ 2h<N\
+                 \text{ or }\ B_{h,k}=hC).
+\end{equation}
+In particular, if \(N\le4\), this describes all spectra for \(C\).
+\end{thm}
+\begin{proof}
+Reflexivity and antisymmetry are immediate. For transitivity, suppose
+\(h\sqsubseteq_N i\sqsubseteq_N k\), \(h\ge2\) and \(2h\ge N\).
+Then \(B_{h,i}=hC\) and \(B_{i,k}=iC\). For \(x\in B_{h,k}\) the
+second inclusion in \eqref{eq:transfer} gives \(x+(i-h)C\subseteq iC\),
+so \(x\in B_{h,i}=hC\). This proves transitivity in the only case
+requiring verification.
+
+For any realized target satisfying \eqref{eq:late}, each pair in
+\eqref{eq:pair} admits a common extra sum in \(B_{h,k}\setminus hC\).
+This proves the lower-set condition. Conversely, take a nonempty
+lower set. It contains \(1\) and satisfies \eqref{eq:late}. At each
+failed \(h\) which precedes some success, take
+\(w_h\in B_{h,i}\setminus hC\) for the first subsequent success \(i\).
+By \eqref{eq:transfer} it lies in \(B_{h,k}\) for every subsequent
+success \(k\). At failures with no later success choose any value
+outside \(hC\).
+
+Consider a generated sum at a successful order \(k\) as in
+Proposition~\ref{prop:witness}. With exactly one witness, the claim
+follows from \(w_h\in B_{h,k}\). With two or more, the total order is
+at least \(N\) by \eqref{eq:late}. Each witness involved satisfies
+\(w_h+\ell C\subseteq(h+\ell)C\) for some \(\ell\ge0\), as do ordinary
+letters. This property is preserved by addition, and at order at least
+\(N\) it implies membership in the core sumset by the descent in
+Proposition~\ref{prop:finite}. Hence the witnesses work together.
+Finally \(h\ge2\) for any failure, giving the assertion for \(N\le4\).
+\end{proof}
+\source{\lc{StripUpper.lean}, \lc{Upper.Required.trans}, \lc{Upper.strict} and \lc{Upper.upper_rule}.}
+
+Only finitely many \(B_{h,k}\) need to be computed. For \(k\ge N\)
+and \(h\le N\), the same descent gives \(B_{h,k}=B_{h,N}\).
+For \(k\ge h\ge N\) it gives \(B_{h,k}=hC\). Thus all further
+comparisons are encoded by \eqref{eq:tail}.
+
+\subsection{Two successes can force a third jointly}
+\begin{thm}\label{thm:interaction}
+For \(C=\{0,2,8,17,18,21\}\subset\Z\), the spectra in both problems
+are exactly the targets with
+\begin{equation}\label{eq:joint}
+ X\cap[5,\infty)\text{ an initial segment of }[5,\infty),
+        \qquad \{3,4\}\subseteq X\ \Longrightarrow\ 2\in X.
+\end{equation}
+The least threshold is \(5\). In particular, \(\{1,3\}\) and
+\(\{1,4\}\) are realizable and their union is not.
+\end{thm}
+\begin{proof}
+Put \(O=\{1,3,5,7,9,11,13,15\}\). Taking the union of each row
+with its five translates by nonzero elements of \(C\) gives
+\begin{align*}
+2C={}&\{0,2,4,8,10\}\cup[16,21]\cup\{23,25,26,29\}\\
+     &{}\cup[34,36]\cup\{38,39,42\},\\
+3C={}&\{0,2,4,6,8,10,12\}\cup[16,29]\cup\{31\}\cup[33,44]\\
+     &{}\cup\{46,47\}\cup[50,57]\cup\{59,60,63\},\\
+4C={}&[0,84]\setminus\bigl(O\cup\{66,79,82,83\}\bigr),\\
+5C={}&[0,105]\setminus\bigl(O\cup\{100,103,104\}\bigr).
+\end{align*}
+At every \(h\ge5\) the formula is
+\[
+            hC=[0,21h]\setminus
+                   \bigl(O\cup\{21h-1,21h-2,21h-5\}\bigr).
+\]
+Indeed, no odd number below \(16\) can occur. No distance \(1,2,5\)
+from the top is a sum of the distances in \(21-C=\{0,3,4,13,19,21\}\).
+To pass from \(h\) to \(h+1\), every allowed value \(x\le21h-6\)
+is already in \(hC\). For larger allowed \(x\), the integer \(x-21\)
+is at least \(16\) and has an allowed distance from \(21h\). Thus
+\(x\in21+hC\) by induction.
+
+If \(h\ge5\) and \(x,x+21\in(h+1)C\), the first value excludes the
+bottom exceptions and the second excludes the top ones, so \(x\in hC\).
+Hence \(5\) is a threshold. At order \(2\), intersecting the six
+translates \(3C-c\), \(c\in C\), gives \(B_{2,3}=2C\cup\{33\}\).
+Consequently failure at \(2\) followed by success at \(3\) makes \(33\)
+a common sum of length \(2\). Its double \(66\) is outside \(4C\),
+forcing failure at \(4\). This proves necessity of \eqref{eq:joint}.
+
+Conversely, take a target satisfying \eqref{eq:joint}. Let \(E_i\)
+be empty at successful orders and at \(0,5\). At failed orders
+among \(2,3,4\) take
+\[
+  E_2=\begin{cases}
+         \{33\}&\text{if }3\in X,\\
+         \{6\}&\text{if }3\notin X,
+       \end{cases}
+  \qquad E_3=\{14\},\qquad E_4=\{66\}.
+\]
+Set \(T_i=iC\cup E_i\) for \(0\le i\le5\). All chosen extras are
+outside their core sumsets and belong to \(5C\). The displayed rows
+give \(T_i+C\subseteq T_{i+1}\) for \(0\le i<5\). In particular
+\(6+C\subseteq3C\cup\{14\}\), and whenever \(6\) is used, \(14\) is
+included at order \(3\).
+
+It remains to check two extras with total cost at most \(5\).
+We have \(6+6=12\in4C\). If \(33\) is used, \eqref{eq:joint} forces
+\(4\notin X\), so \(33+33=66\in E_4\). The only combination of costs
+\(2\) and \(3\) is \(6+14=20\in5C\). Therefore \(T_i+T_j\subseteq
+T_{i+j}\) whenever \(i+j\le5\). Using the extras at all required
+missing orders passes Proposition~\ref{prop:finite}. This proves
+sufficiency. Omitting just \(4\) is permitted, so the threshold cannot
+be decreased.
+\end{proof}
+\source{\lc{StripInteraction.lean}, \lc{Interaction.row_tail}, \lc{cutoff}, \lc{optimal}, \lc{joint}, \lc{rule} and \lc{counterexample}.}
+
+The family in Theorem~\ref{thm:interaction} cannot be described by any
+collection of implications from one successful order to another.
+Such a family would be closed under unions. The first threshold where
+this can happen is \(5\), by Theorem~\ref{thm:upper}. The obstruction
+already occurs one order below the range \(2h\ge N\).
+
+\section{Scope of the verification}\label{sec:scope}
+For the additive versions of Nathanson's Problems~2 and~6 the group
+and intersection are fixed throughout each application. The finite
+test takes the core and the proposed success pattern up to the bound,
+together with the requirement on the tail. For the interval and
+four-element families, the displayed pair conditions remove all
+auxiliary choices of common sums. In general the finite test still
+requires such choices. No classification of arbitrary infinite integer
+cores follows from the finite threshold proved here.
+
+The source modules cited after the proofs identify the formal statements.
+Within the namespace \lc{AbelianSpectra.Strip}, see \lc{rank_one}
+for the endpoint theorem, \lc{Optimal} for the integer classifications
+and \lc{Cyclic} for the example with torsion. The subnamespaces
+\lc{Upper} and \lc{Interaction} cover Section~\ref{sec:interaction}. The archive checks the mathematical results
+via its own proof terms, which can differ from the arguments in this
+paper. In particular, it uses the general realization theorem for
+Lemma~\ref{lem:row}. Historical attributions and the deduction using
+\cite[Theorem~2]{GW} are separate from the formal results.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Badalov}
+E.~Badalov, \emph{Sumset intersection spectra with a common core in every infinite abelian group}, manuscript,
+\href{https://doi.org/10.6084/m9.figshare.35188537.v1}{Figshare v1},
+\href{https://github.com/eliasbadalov/eliasbadalov.github.io/blob/1c041652a26f528239d44cd2958a00b39b43844d/fixed-group-sumset-intersection-spectra.html}{author's page}.
+
+\bibitem{Finite}
+Companion manuscript on finite intersections in infinite abelian groups,
+\lc{FiniteCores.tex}, in the accompanying proof archive.
+
+\bibitem{GS}
+A.~Granville and G.~Shakan, \emph{The Frobenius postage stamp problem, and beyond},
+\href{https://arxiv.org/abs/2003.04076}{arXiv:2003.04076} (2020).
+
+\bibitem{GW}
+A.~Granville and A.~Walker, \emph{A tight structure theorem for sumsets},
+\href{https://arxiv.org/abs/2006.01041v2}{arXiv:2006.01041v2} (2021).
+
+\bibitem{Jury}
+JuryBu, \emph{Nathanson sumset intersection empty and singleton spectra}, public proof archive, result~292,
+\href{https://github.com/JuryBu/swarm_math/blob/c3f31d24669ed3f1ace28b0e2517220be5019e7f/results/292_nathanson_sumset_intersection_empty_and_singleton_spectra/README.md}{version c3f31d2}.
+
+\bibitem{Lev}
+V.~F.~Lev, \emph{The structure of higher sumsets},
+\href{https://arxiv.org/abs/2110.03554v2}{arXiv:2110.03554v2} (2022).
+
+\bibitem{MN}
+D.~Marques and M.~B.~Nathanson, \emph{Arithmetical structure of sumset intersections},
+\href{https://arxiv.org/abs/2603.14510v1}{arXiv:2603.14510v1} (2026).
+
+\bibitem{DEI}
+M.~B.~Nathanson, \emph{Diversity, equity, and inclusion for problems in additive number theory},
+\href{https://arxiv.org/abs/2603.15556v4}{arXiv:2603.15556v4} (2026), Problem~11.
+
+\bibitem{Nathanson}
+M.~B.~Nathanson, \emph{Problems and results on intersections of product sets and sumsets in semigroups},
+\href{https://arxiv.org/abs/2604.04781v3}{arXiv:2604.04781v3} (18 Dec.\ 2026), pp.~1--3.
+
+\bibitem{Scope}
+SCOPE-Science, \emph{Classification of empty-core integer sumset-intersection spectra}, SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/a7a700d7bf71981f88e4fbcd8d485a72188b75a7/2026/11/08/classification-of-empty-core-integer-sumset-intersection-spectra--0fc09945c29e/RESULT.md}{version a7a700d}.
+
+\bibitem{Trure}
+TrureTuring, preregistration for the singleton intersection in \cite{DEI},
+\href{https://github.com/the-omega-institute/trureturing/issues/44736}{issue 44736} (16 Dec.\ 2026).
+
+\bibitem{TrureN}
+TrureTuring, sumset intersections in the nonnegative integers,
+\href{https://github.com/the-omega-institute/trureturing/pull/46412}{Problem~13}
+and \href{https://github.com/the-omega-institute/trureturing/pull/46417}{Problem~14}
+of \cite{Nathanson} (22 Dec.\ 2026).
+
+\bibitem{VMT}
+W.~van Doorn, P.~Monticone and Q.~Tang, \emph{Global product intersection sets in semigroups},
+\href{https://arxiv.org/abs/2604.18869v2}{arXiv:2604.18869v2} (2026).
+\bibitem{Wave}
+\emph{Arbitrary sumset intersection spectra in \(\Z\)}, public proof archive, Wave~55.6,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/e78d8b62832c5e3fa0bab2282661d02086fd5939/results/number-theory-and-additive/wave-55-6-arbitrary-sumset-intersection-spectra-in-z/PROOF.md}{version e78d8b6}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1105 @@
+mathlib4 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Project sumsets. Fresh build of 138 modules.
+[1/138] SumsetIntersections.lean sha256=eeab7b4cc7b7475562171f03fd1fc81114a3cc79db927245cb24f61a82805f0a
+'SumIntersections.finite_intersection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.universal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.local_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.arbitrary_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.finite_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.empty_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.finite_or_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.implication_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.downward_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumIntersections.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SumsetIntersections with leanchecker-paranoid
+replaying SumsetIntersections
+[2/138] SemigroupSpectra.lean sha256=8ea5ee08487306f07269450d86a81514e8a1b7f9828b1b0b87ceb7c0cb7497ad
+'ProductIntersections.problem_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.restricted_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.matching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.one_at_a_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.erase_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.nonempty_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.minimum_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.implication_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.impossible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.group_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.left_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.constant_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SemigroupSpectra with leanchecker-paranoid
+replaying SemigroupSpectra
+[3/138] Stability.lean sha256=c4575ea043d8386c15ee5473e55eedf5929fee60c0965784edec0e59b864c98a
+'ProductIntersections.Stability.dickson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.bounded_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.uniform_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.finite_or_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.abelian_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Stability.constant_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Stability with leanchecker-paranoid
+replaying Stability
+[4/138] IndexedSpectra.lean sha256=cbd9b93fa6822b511486835b3f6098182bbcf9a7d825fc2a63bf9d29e55502fe
+'ProductIntersections.General.problem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.large_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.countable_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.Threshold.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.Threshold.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.Threshold.forces_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.Threshold.cardinal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedSpectra with leanchecker-paranoid
+replaying IndexedSpectra
+[5/138] AbelianSpectra.lean sha256=20c914e956b8922719d1fdff475bee1b1452cf728d00b75eb25e905cd6a0780c
+'AbelianSpectra.finite_core_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.finite_core_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.positive_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.realizes_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.kernel_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.fresh_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Table.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.isolated_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.table_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.display_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AbelianSpectra with leanchecker-paranoid
+replaying AbelianSpectra
+[6/138] PrescribedCore.lean sha256=300d79d2959d7c9e6973b8e74ff1dce134a7f0c735ae42c40399e1594094a78b
+'AbelianSpectra.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.prescribed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.modulus_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.modular_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.realize_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.cutoff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Prefix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Evidence.threshold_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.pattern_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying PrescribedCore with leanchecker-paranoid
+replaying PrescribedCore
+[7/138] ExactRows.lean sha256=a1ac41688a1f81c37849f82eb91c385e15fb984821d9f65de2368396b5e95619
+'AbelianSpectra.Exact.finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Exact.empty_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Exact.Ready.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Exact.nonempty_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Exact.modular_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ExactRows with leanchecker-paranoid
+replaying ExactRows
+[8/138] ChainCompression.lean sha256=9b047eb99f0e9bb8734ce895e4746322192b2bdbbf15ec8be6b82a605e0cdc10
+'AbelianSpectra.Compression.antichain_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Compression.one_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Compression.regular_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Compression.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Compression.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ChainCompression with leanchecker-paranoid
+replaying ChainCompression
+[9/138] IndexedFiniteCore.lean sha256=385236e22f0d7f15fe205ffe0fe42536828ac30d679920a23d6b4fc9e3217014
+'AbelianSpectra.Indexed.finite_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.positive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.saturation_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.multi_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.Joint.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.Test.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Indexed.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedFiniteCore with leanchecker-paranoid
+replaying IndexedFiniteCore
+[10/138] EmptyIndexed.lean sha256=ec498de6d96dfbf0b96e114ca87d1daf79c2f2607bcb80e437767ffc870e36d5
+'AbelianSpectra.Empty.empty_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Empty.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Empty.profile_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Empty.free_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Empty.common_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying EmptyIndexed with leanchecker-paranoid
+replaying EmptyIndexed
+[11/138] AmbientExample.lean sha256=e00156e36991e06e8a705b4c655575e05637c967e9b279230d5bc54dab951fac
+'AbelianSpectra.Example.same_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.ambient_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.forces_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.vector_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.inside_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AmbientExample with leanchecker-paranoid
+replaying AmbientExample
+[12/138] IndexedExample.lean sha256=b721a82ee85962516aa6c26acb5384152bf0d7fff0febfb0e4637f9290b3faeb
+'AbelianSpectra.Example.indexed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.two_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Example.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedExample with leanchecker-paranoid
+replaying IndexedExample
+[13/138] PrefixData.lean sha256=a26221d476bc2395b5334b4cb592534dacf28a21a96fda96da880a6057129044
+'ProductIntersections.Encoding.path_of_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying PrefixData with leanchecker-paranoid
+replaying PrefixData
+[14/138] AnalyticDefinitions.lean sha256=6f15c8e65199e9f0b3d308cb0fe5109fb2ac2c024dde443d08d83e68c13d4e7a
+'ProductIntersections.Encoding.analytic_iff_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.Borel.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AnalyticDefinitions with leanchecker-paranoid
+replaying AnalyticDefinitions
+[15/138] Diagonal.lean sha256=f106476318622c740d3bcefe36d8515c52053eecf33d1d9e217add635772be65
+'ProductIntersections.Encoding.diagonal_nonBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.Hard.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.Hard.nonBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Diagonal with leanchecker-paranoid
+replaying Diagonal
+[16/138] BorelCoding.lean sha256=5d4832a84d9a45274af68015af642f4c0011d46578708cad8c704d4d846da048
+'ProductIntersections.Encoding.Analytic.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.Borel.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying BorelCoding with leanchecker-paranoid
+replaying BorelCoding
+[17/138] CountableUpper.lean sha256=de7e2655889067293d48cad3411f560200fb235e409ad3bd179596e62d9617c8
+'ProductIntersections.Encoding.upper_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.upper_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CountableUpper with leanchecker-paranoid
+replaying CountableUpper
+[18/138] SpectrumGraph.lean sha256=87a39c327ee575dfb2786d017dd7ace9e75f0d1b6aaf11b28b84414ac6c5d92c
+'ProductIntersections.GraphCode.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SpectrumGraph with leanchecker-paranoid
+replaying SpectrumGraph
+[19/138] GraphProducts.lean sha256=fc114c34014d5444036b588898695bac038503b4eeb555fc26bb4f2061a5569c
+'ProductIntersections.GraphCode.read_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.plain_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying GraphProducts with leanchecker-paranoid
+replaying GraphProducts
+[20/138] GraphReads.lean sha256=c49a5a1c41c69b1dc452d5bce49a2a349c3c275f1babcfa23149741ff4496aa0
+'ProductIntersections.GraphCode.read_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.read_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying GraphReads with leanchecker-paranoid
+replaying GraphReads
+[21/138] GraphStages.lean sha256=0127a8c95d63e5db2b1ca6e8394591d0255e62a0c61ba2b5dda8db6998ab67fd
+'ProductIntersections.GraphCode.Plan.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying GraphStages with leanchecker-paranoid
+replaying GraphStages
+[22/138] GraphClassification.lean sha256=38bf52489aff2364f3ef6e70bad7dee94a383d1bda1e429d59103aa2abf9431b
+'ProductIntersections.GraphCode.indexed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.decreasing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.GraphCode.hard_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying GraphClassification with leanchecker-paranoid
+replaying GraphClassification
+[23/138] FixedLaw.lean sha256=70b4285bcb42416aa7446872fd4b458ad4f628dd159a89b685b7014ead8d4a6d
+'ProductIntersections.Encoding.core_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.fixed_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.fixed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.fixed_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FixedLaw with leanchecker-paranoid
+replaying FixedLaw
+[24/138] TreeReduction.lean sha256=c97ba49cd5b60a54d5e684f7788a5e530fd4caca8deda4d3471ea57eb3b742ee
+'ProductIntersections.Encoding.path_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.path_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying TreeReduction with leanchecker-paranoid
+replaying TreeReduction
+[25/138] FixedHard.lean sha256=d130edeafa14dea8e063d5c4af3f71d9a239c45034eb61529ede9206247d5263
+'ProductIntersections.Encoding.nonBorel_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.nonBorel_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.countably_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FixedHard with leanchecker-paranoid
+replaying FixedHard
+[26/138] AnalyticSpectra.lean sha256=d4d091f281eafa515420e5c10732853ee2af0e6bc7057c5a25c4810c846109c0
+'ProductIntersections.Encoding.complete_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.complete_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Encoding.fixed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AnalyticSpectra with leanchecker-paranoid
+replaying AnalyticSpectra
+[27/138] FiniteObstructions.lean sha256=db4c7d2066df9de7a99cddea27d62d14b3e24e8086d270283e7608b815bbceae
+'ProductIntersections.General.unblocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.obstruction_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.singleton_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.General.countable_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FiniteObstructions with leanchecker-paranoid
+replaying FiniteObstructions
+[28/138] OriginalFormulation.lean sha256=b7cb5ba974bc0bd543f394ec1a9c6895cc61e639b9b93a7564a964e26ee29c02
+'Nathanson.problem_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.six_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.problem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying OriginalFormulation with leanchecker-paranoid
+replaying OriginalFormulation
+[29/138] IntegerLetters.lean sha256=9e6679f294131760fcdf78753c0e09bcc7ae7fe28367d96662d102ba83af1567
+'IntegerEncoding.Rigidity.hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.Rigidity.pair_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerLetters with leanchecker-paranoid
+replaying IntegerLetters
+[30/138] IntegerStages.lean sha256=e8c8702d1154815e8b78594730291309b437b17f103469ebcddfdc67d8e43a78
+'IntegerEncoding.Cap.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerStages with leanchecker-paranoid
+replaying IntegerStages
+[31/138] IntegerProbes.lean sha256=26fc31486938f669bbb5fb5eb2b42a604a15777fc0fab9fb62caac1cc40d11e4
+'IntegerEncoding.add_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.add_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerProbes with leanchecker-paranoid
+replaying IntegerProbes
+[32/138] IntegerFill.lean sha256=1e19d2f2f0f2078f9817e538038767ac5bc2ae75429bc05f9e9c995c78ff879e
+'IntegerEncoding.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerFill with leanchecker-paranoid
+replaying IntegerFill
+[33/138] IntegerGaps.lean sha256=a4a000895586a9d9bbb05847181a227aa71800ee8dfd69ee5f35dc9104c25295
+'IntegerEncoding.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.rule_of_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerGaps with leanchecker-paranoid
+replaying IntegerGaps
+[34/138] IntegerSchedule.lean sha256=f44aa578810a6a227e037c2d15c5b69d35d7b16ef5d15f52ca5a8c88b177ccfe
+'IntegerEncoding.global_protection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.global_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerSchedule with leanchecker-paranoid
+replaying IntegerSchedule
+[35/138] IntegerLimits.lean sha256=eb680a21d963c821073c29b00caa7df843c4d4663a26444c0792b97c1ef2d884
+'IntegerEncoding.ordinary_or_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.exact_subtable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.unbounded_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerLimits with leanchecker-paranoid
+replaying IntegerLimits
+[36/138] IntegerCutoff.lean sha256=a38f61fb03e810186068d6b75bb0b5ebbed5b9424b3d550e0f4360f8ab786404
+'IntegerEncoding.finish_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerCutoff with leanchecker-paranoid
+replaying IntegerCutoff
+[37/138] IntegerPatterns.lean sha256=3831fb98ed4285c8fe9adc3f42de18e57f7430815e5a53d493ffc1a123ee2656
+'IntegerEncoding.Good.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerPatterns with leanchecker-paranoid
+replaying IntegerPatterns
+[38/138] IntegerClassification.lean sha256=7a24de7526683466a78c82fdcc7cf583596db3ffa7e21b568067da0512589cdb
+'IntegerEncoding.word_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.integers_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.integers_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerClassification with leanchecker-paranoid
+replaying IntegerClassification
+[39/138] IntegerComplexity.lean sha256=344930b79cf242bda2718ce2bcb963bcb6518ae91d609114de4ae6f1f0e06e28
+'IntegerEncoding.hard_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.integer_two_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.integer_six_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.maximal_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerComplexity with leanchecker-paranoid
+replaying IntegerComplexity
+[40/138] IntegerSections.lean sha256=69940c82fdde29dfc85a05919e97d75058ca375c7a3d532e605bea5967d4706d
+'IntegerEncoding.orders_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.section_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerSections with leanchecker-paranoid
+replaying IntegerSections
+[41/138] HereditarySections.lean sha256=4c623e84d521d1af30dec13db9c2af4ba507148f933f0f39a9256ccff8e591a8
+'IntegerEncoding.trace_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.hereditary_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.hereditary_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying HereditarySections with leanchecker-paranoid
+replaying HereditarySections
+[42/138] UniversalSections.lean sha256=acf90e90c25e0feb21a46f128ab38c8a039eb15180313d1cadc47451977b355c
+'IntegerEncoding.universal_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.universal_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying UniversalSections with leanchecker-paranoid
+replaying UniversalSections
+[43/138] AdditiveOriginal.lean sha256=23b5c8d3162280887d9beb0ebb7ea384dd70ac15a894bc472508bce14c860ea2
+'Nathanson.as_sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.int_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.int_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.core_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.int_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.int_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AdditiveOriginal with leanchecker-paranoid
+replaying AdditiveOriginal
+[44/138] PolishBridge.lean sha256=44bf65f3fb07eb84beb2b72b4f5ef23735ecb901bd04317586c4f22896eb03e7
+'Nathanson.closed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.analytic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.cantor_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.hard_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.nonmeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying PolishBridge with leanchecker-paranoid
+replaying PolishBridge
+[45/138] StandardComplexity.lean sha256=3e3892f143370493e16c622cb3216b833f447cb1b56431303473f3cf69069f9c
+'Nathanson.indexed_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.chain_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.integer_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.cantorian_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.integer_even_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StandardComplexity with leanchecker-paranoid
+replaying StandardComplexity
+[46/138] FinitePrefixes.lean sha256=bf5f85b3f4ed0104acdd12fde0d0c7ccd427df4e7249659a5e6ff0fd737bade2
+'IntegerEncoding.trace_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerEncoding.no_finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FinitePrefixes with leanchecker-paranoid
+replaying FinitePrefixes
+[47/138] CoverLaw.lean sha256=f1215d11372b97c281394ac962a26546b18c54e993e62b22647e4b30387c99a8
+'ProductIntersections.Covers.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Covers.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Covers.long_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CoverLaw with leanchecker-paranoid
+replaying CoverLaw
+[48/138] CoverCriteria.lean sha256=0dfc4e64b7a4b4e6744ff6670e1d315104b5b0f6be70014f14d0b2303186b63f
+'ProductIntersections.Covers.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Covers.eventual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CoverCriteria with leanchecker-paranoid
+replaying CoverCriteria
+[49/138] CoverEdges.lean sha256=47df3ae32b85e838e50b459029df66552dc79cd4a80c1130ed3fa3fae87f158f
+'ProductIntersections.Covers.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Covers.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductIntersections.Covers.genuine_infinite_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CoverEdges with leanchecker-paranoid
+replaying CoverEdges
+[50/138] ScalarClosure.lean sha256=4bd6742616a180fcc6b9cb0c4ba6ef76c9c91b3a6d3eb173f89ffe5254379132
+'AbelianSpectra.Scalar.forced_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.forced_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.indexed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.monotone' depends on axioms: [propext]
+'AbelianSpectra.Scalar.chain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.attain_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarClosure with leanchecker-paranoid
+replaying ScalarClosure
+[51/138] ScalarSpectra.lean sha256=d322f20bcbeaa456227faf5ffeb2a6265e4432e77ff1eb2520c8a85382e5140d
+'AbelianSpectra.Scalar.problem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.problem_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.fixed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarSpectra with leanchecker-paranoid
+replaying ScalarSpectra
+[52/138] ScalarPrefix.lean sha256=619207aab8c07dcbe887e9fd8d60486d7dd281bc8f66f91ad5e0c2ebb3b944be
+'AbelianSpectra.Scalar.picks_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.finite_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.finite_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.prefix_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.prefix_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarPrefix with leanchecker-paranoid
+replaying ScalarPrefix
+[53/138] UniversalConstruction.lean sha256=f398f044005ec746a76c5363181ea4e6fc8a6d7bd8665a17c66c2487aa153176
+'UniversalCore.universal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.universal_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.generates_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.strip_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.stage_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.cert_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.row_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying UniversalConstruction with leanchecker-paranoid
+replaying UniversalConstruction
+[54/138] NLight.lean sha256=b92a29642e9396fbb977dd809cd5ecceefc08e4b20a0ba79af613a0ce57a52ce
+Replaying NLight with leanchecker-paranoid
+replaying NLight
+[55/138] NoncommRoute.lean sha256=23854be3f7a05f40a82cb3d503735b66f5a36d11e4af573a9cf35c035c064475
+'UniversalCore.Light.aim_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying NoncommRoute with leanchecker-paranoid
+replaying NoncommRoute
+[56/138] NoncommVisits.lean sha256=2ff2d03dae9eef63813e0eee3df32870f824ea6ea3d79475cebe69bc627e4144
+'UniversalCore.Light.traps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying NoncommVisits with leanchecker-paranoid
+replaying NoncommVisits
+[57/138] NoncommGroup.lean sha256=e0d5413062fbd427033804c2f924fdeac1f82ddbfee6aa9ab63205e46efb90d7
+'UniversalCore.Light.steps_traps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.gen_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.gen_noncommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.gen_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.group_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying NoncommGroup with leanchecker-paranoid
+replaying NoncommGroup
+[58/138] NoncommExact.lean sha256=e18315be155b473937c9de9c2eaebc16167b60916bb5fa2d1461f49eb9876911
+'UniversalCore.exact_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying NoncommExact with leanchecker-paranoid
+replaying NoncommExact
+[59/138] NoncommMain.lean sha256=12944772a2a5da877a1623dd9fc956bcb6567c6b2eb2c9f2789d7810be5203ad
+'UniversalCore.Light.gen_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.group_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.problem_six_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.problem_two_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.family_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.family_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.family_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.unique_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCore.Light.indexed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying NoncommMain with leanchecker-paranoid
+replaying NoncommMain
+[60/138] ExplicitBound.lean sha256=17a203d60a9d60900b94d9dc94486e0943bce1b43a5150dd74db5bee27eaef63
+'AbelianSpectra.Explicit.short_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.with_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.explicit_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ExplicitBound with leanchecker-paranoid
+replaying ExplicitBound
+[61/138] ExplicitBoundSharp.lean sha256=e478ee9d88324cb9c55001fd3bf5885d165a37f957816fa3d4ececdeb0441399
+'AbelianSpectra.Explicit.Sharp.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.image_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.core_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.top_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.top_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.exact_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Explicit.Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ExplicitBoundSharp with leanchecker-paranoid
+replaying ExplicitBoundSharp
+[62/138] StripLists.lean sha256=30ebd405414ca55b11d633feccb178b873ac221d12c9028718c677a6572fdd7a
+Replaying StripLists with leanchecker-paranoid
+replaying StripLists
+[63/138] StripSetup.lean sha256=7565accf0682eb947022ef60c65dfa8e4ad53d7710cee7af1d86d2891c9eaac5
+Replaying StripSetup with leanchecker-paranoid
+replaying StripSetup
+[64/138] StripResidues.lean sha256=bdfe42b2eb5507e1064381f80f3e9ae67836e907779211be9b6d5dd82dd381ca
+Replaying StripResidues with leanchecker-paranoid
+replaying StripResidues
+[65/138] StripCounting.lean sha256=e8c9478c16ff7e5bb9f173461c1259382cf1d4e990928814b85889fb6dc4bb6e
+'AbelianSpectra.Strip.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripCounting with leanchecker-paranoid
+replaying StripCounting
+[66/138] StripStructure.lean sha256=6c4f32d57e3e1707dc4a0e6897bd86f7af6ff1a656c291adc31f5907943cb1d7
+'AbelianSpectra.Strip.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.structure_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripStructure with leanchecker-paranoid
+replaying StripStructure
+[67/138] StripExamples.lean sha256=a4f28568d9ab292e2ef95ce508c216fd0d6c9b7a6caeb6331c566ae6285f25d5
+'AbelianSpectra.Strip.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.integer_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.integer_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripExamples with leanchecker-paranoid
+replaying StripExamples
+[68/138] ScalarTruncate.lean sha256=530b7541b23998a5daec70719b3788f4c99d8fe92d2abeafb0614d9734159114
+'AbelianSpectra.Scalar.truncate_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.truncate_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.widen_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.widen_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarTruncate with leanchecker-paranoid
+replaying ScalarTruncate
+[69/138] ScalarHorizon.lean sha256=aaef73ab60a30a6cb0237573fa884ab70629e1af20e5cbc243a17eba414aefa2
+'AbelianSpectra.Scalar.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.finite_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.span_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarHorizon with leanchecker-paranoid
+replaying ScalarHorizon
+[70/138] ScalarFull.lean sha256=8335b484f1c5aaa3ef2d7a2dd6f82744004181257487296004cb18065db15af0
+'AbelianSpectra.Scalar.chain_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.stop_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.stop_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarFull with leanchecker-paranoid
+replaying ScalarFull
+[71/138] ScalarDP.lean sha256=7992d08caa049ad9983e094f0186ceed77fe73b7f12b56d5c568f98d2df52614
+'AbelianSpectra.Scalar.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.unique_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.bounded_fits' depends on axioms: [propext]
+'AbelianSpectra.Scalar.forced_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.chain_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarDP with leanchecker-paranoid
+replaying ScalarDP
+[72/138] ScalarFree.lean sha256=965c5d4e0ccb7c5522445f11bea2adfbe8187b6eaca63be954b659b3e11a3691
+'AbelianSpectra.Scalar.Neutral.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Neutral.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Neutral.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.pure_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.finite_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarFree with leanchecker-paranoid
+replaying ScalarFree
+[73/138] StripSpectra.lean sha256=7930c67d3bdac441de68cf420c8ae51ed82a93375466253be98ae6f7f0be0df1
+'AbelianSpectra.Strip.rank_one_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.integer_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripSpectra with leanchecker-paranoid
+replaying StripSpectra
+[74/138] BinaryWitness.lean sha256=d62604d5864923deefb93ad9336ab8cbc7c3c95c1d63e0c4a31175250ed817d6
+'Nathanson.Profiles.chains_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.binary_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying BinaryWitness with leanchecker-paranoid
+replaying BinaryWitness
+[75/138] Profiles.lean sha256=c780c394149bd1d93c012552aca406821332c678b4040f83733c8142d9bbadab
+Replaying Profiles with leanchecker-paranoid
+replaying Profiles
+[76/138] ProfileTree.lean sha256=af7bee25ffb27f5e0a89683c6c8020a0b8aa2b30f01768fd43937714e331d951
+'Nathanson.Profiles.TreeCode.finiteStage_approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.TreeCode.branch_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.diagram_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileTree with leanchecker-paranoid
+replaying ProfileTree
+[77/138] ProfileLine.lean sha256=565e3968858920e9b4f09af24bc19d482bc53ec551154e676b59e2c232f05e27
+'Nathanson.Profiles.Diagram.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Diagram.read_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileLine with leanchecker-paranoid
+replaying ProfileLine
+[78/138] DetectorWords.lean sha256=b9852809715995afe65f1a6af3d443118d36020ade9a866d76e69c6d39c40a25
+Replaying DetectorWords with leanchecker-paranoid
+replaying DetectorWords
+[79/138] DetectorLaw.lean sha256=1dab70555717c8f5cfaf8996ceb2c8ede0ae953bebe4d997826c98141023f7c2
+'Nathanson.Detector.associative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying DetectorLaw with leanchecker-paranoid
+replaying DetectorLaw
+[80/138] DetectorPowers.lean sha256=a6443f1fae8c428fd63c39eaac264f7748e410a8bc29f20a94864462af7a464e
+'Nathanson.Detector.proper_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Detector.lower_prize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying DetectorPowers with leanchecker-paranoid
+replaying DetectorPowers
+[81/138] DetectorProfile.lean sha256=8dac368442c536082e72cc56feb7590ec1dab1d930d44db975a3b17b849ad3b8
+'Nathanson.Detector.common_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Detector.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying DetectorProfile with leanchecker-paranoid
+replaying DetectorProfile
+[82/138] JointRules.lean sha256=122dbb585715d68bdd1846534512abb196a18139812df5f0daac09978930145a
+'Nathanson.Profiles.Setup.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointRules with leanchecker-paranoid
+replaying JointRules
+[83/138] JointFiring.lean sha256=2f2af045f7c4a0bb564deee7c5c021f5e5aaa81bfd47024c351ac85edc89a069
+'Nathanson.Profiles.Setup.fires_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.fires_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointFiring with leanchecker-paranoid
+replaying JointFiring
+[84/138] JointReport.lean sha256=dc86e1812aab4c9bd54429679a7d302fff8520641a61dca983355ee75cb8f988
+'Nathanson.Profiles.Setup.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.right_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.left_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointReport with leanchecker-paranoid
+replaying JointReport
+[85/138] JointUpper.lean sha256=eae09f44f7e079dff4662440eddcbce46dae2c609b62b03736791a0e08b33f51
+'Nathanson.Profiles.Setup.indexed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointUpper with leanchecker-paranoid
+replaying JointUpper
+[86/138] JointChain.lean sha256=39f1ab5a9b1bf6732327d7b5c0c1e0fe1bdbaf5297757d3a1ec0c0ba37f4a774
+'Nathanson.Profiles.Setup.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.chain_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointChain with leanchecker-paranoid
+replaying JointChain
+[87/138] JointLeft.lean sha256=ffc9cb04a7b0d4f278d2d18d03bdd4daf4f618fa8ec4f55531f874168a0bf84a
+'Nathanson.Profiles.Setup.unit_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.exact_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointLeft with leanchecker-paranoid
+replaying JointLeft
+[88/138] JointRight.lean sha256=079a4c0658ffaa1a36f379dfd402938628749c7da27be8d05f64a4e6057d8c82
+'Nathanson.Profiles.binary_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.exact_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Setup.exact_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointRight with leanchecker-paranoid
+replaying JointRight
+[89/138] ProfileNecessary.lean sha256=4102875507a27712ccce5fe7a2958c104a37bfeccc8f7b3896730e6ea9b1be86
+'Nathanson.Profiles.needed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.needed_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileNecessary with leanchecker-paranoid
+replaying ProfileNecessary
+[90/138] JointClassification.lean sha256=cd0f88c70185085de5ec500274a9e98eba31207e66adbb1dd6136c14ab375a2a
+'Nathanson.Profiles.chain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.joint_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.joint_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.joint_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointClassification with leanchecker-paranoid
+replaying JointClassification
+[91/138] DetectorNil.lean sha256=b56bf9ca72971e3370edee12fddcca7ca8ca6d517ee0af84db35df06e4ef13c4
+'Nathanson.Detector.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Detector.all_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.long_is_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying DetectorNil with leanchecker-paranoid
+replaying DetectorNil
+[92/138] JointNil.lean sha256=694b8142240113c5bc86d8eae231741786a1e7400f2eeeb2ad17f49131d87a38
+'Nathanson.Profiles.Setup.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying JointNil with leanchecker-paranoid
+replaying JointNil
+[93/138] ProfileClassification.lean sha256=6a134134ec75f52e4dbe733e305bd36c6c3fa897bd73e6726380c15510619356
+'Nathanson.Profiles.with_unrestricted_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.class_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.class_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.class_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileClassification with leanchecker-paranoid
+replaying ProfileClassification
+[94/138] ProfileSeparation.lean sha256=cc27eadcd0b4614fad46c8593c427980c3d1abe24e81153cd75ebb64c4a38a90
+'Nathanson.Profiles.Selectors.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Selectors.no_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.Selectors.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileSeparation with leanchecker-paranoid
+replaying ProfileSeparation
+[95/138] ProfileCorollaries.lean sha256=5f0734050e0216d99154e9b407a776c3dd6db85bec69e93e7e4ee47f8442f85b
+'Nathanson.Profiles.approximation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.countable_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.Profiles.opposite_complexities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileCorollaries with leanchecker-paranoid
+replaying ProfileCorollaries
+[96/138] ProfileExamples.lean sha256=9e86ad27348a84945d776c75e47c2f4d74aab1e7c9b35ca75dbda40476a0e6e4
+'Nathanson.Profiles.Four.nonclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ProfileExamples with leanchecker-paranoid
+replaying ProfileExamples
+[97/138] BalancedPair.lean sha256=3938a7a2520b14421b19be1fd0c9a7121868b6b735330da8faedd3c13b1f229f
+'AbelianSpectra.Auxiliary.peel_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.common_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.pair_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying BalancedPair with leanchecker-paranoid
+replaying BalancedPair
+[98/138] ScalarMap.lean sha256=4b1c0e092dbbcc3342f76f36d0467da6171142c7770a067112a0fbbd4f18a1fe
+'AbelianSpectra.Scalar.free_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.chain_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarMap with leanchecker-paranoid
+replaying ScalarMap
+[99/138] ScalarIntrinsic.lean sha256=cf972192d2cac328299f3fe38dafba6a51d0de603f21e1780a0d4f9fb94422b5
+'AbelianSpectra.Scalar.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.chain_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.infinite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarIntrinsic with leanchecker-paranoid
+replaying ScalarIntrinsic
+[100/138] ScalarCenter.lean sha256=4570d5c3af6efa455e4f9c2fc2ae5f1da57b47725ba67e06618bb72b56658f3f
+'AbelianSpectra.Scalar.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarCenter with leanchecker-paranoid
+replaying ScalarCenter
+[101/138] ScalarFactor.lean sha256=41de214baeba8d735600f22f279176b68aaf1e52a114c8fb67d0a6ffb4b9ee98
+'AbelianSpectra.Scalar.index_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.modulus_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.chain_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.index_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarFactor with leanchecker-paranoid
+replaying ScalarFactor
+[102/138] FiniteTags.lean sha256=5d245b5a0b6388cdcf70e04a2cb27ee0e515ba0fd15dd8631ebdc1dfafbbd604
+'AbelianSpectra.Auxiliary.Labels.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.Labels.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.Labels.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.Labels.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FiniteTags with leanchecker-paranoid
+replaying FiniteTags
+[103/138] CyclicTags.lean sha256=34aa66e260d780153b877ed4ec3ea748ffca325d929609f0d8807d3df69b3e2a
+'AbelianSpectra.Auxiliary.Digits.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CyclicTags with leanchecker-paranoid
+replaying CyclicTags
+[104/138] AmbientMaximum.lean sha256=7f0a2591088dbe7f14579567ce253ce7d61cf94dc857651b65ede54321e48130
+'AbelianSpectra.Auxiliary.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.infinite_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.finite_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Auxiliary.stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AmbientMaximum with leanchecker-paranoid
+replaying AmbientMaximum
+[105/138] CardinalRoom.lean sha256=8f73bd356fa6a295af96fd754e9e48ec141d79d2dd56c06526290c61a559ea6c
+'Nathanson.CardinalBounds.room_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.singleton_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.finite_outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.top_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.failed_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.all_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.top_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.problem_two_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.chain_has_members' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.chain_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.index_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.one_two_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Sharp.obstruction_is_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.arbitrary_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.arbitrary_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.arbitrary_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Paths.neither_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.not_countable' does not depend on any axioms
+'Nathanson.CardinalBounds.Joint.finite_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.chain_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.index_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.joint_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.simultaneously' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Joint.simultaneous_nonanalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.even_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.even_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.coanalytic_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.small_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson.CardinalBounds.Category.arbitrary_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CardinalRoom with leanchecker-paranoid
+replaying CardinalRoom
+[106/138] StripOptimal.lean sha256=08033514086c7eb0e1a86455f25beb2365306a43656b8594c935a66d06355029
+'AbelianSpectra.Strip.Optimal.onset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.cutoff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.exact_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.sufficient_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.ladder_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.opens_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.patterns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.Required.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.union_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.inter_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.core_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.sparse_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.sparse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.sparse_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.dense_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.maximal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.free_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Optimal.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripOptimal with leanchecker-paranoid
+replaying StripOptimal
+[107/138] StripRankSharp.lean sha256=84bcf945b256111ae68408a9bfd85eb01add232ed3dec0226838837303e13027
+'AbelianSpectra.Strip.Cyclic.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Cyclic.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Cyclic.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Cyclic.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripRankSharp with leanchecker-paranoid
+replaying StripRankSharp
+[108/138] StripUpper.lean sha256=4aad90d05a25fc6d615e6c09f022ecfe901521e5c7c503681733d989fe8d0c72
+'AbelianSpectra.Strip.Upper.Required.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Upper.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Upper.upper_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripUpper with leanchecker-paranoid
+replaying StripUpper
+[109/138] StripInteraction.lean sha256=e4274ee6418ce617ad2e179b5e4e1ce1c9c57ad8db65e160f660c6f305a413d0
+'AbelianSpectra.Strip.Interaction.row_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Interaction.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Interaction.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Interaction.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Interaction.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Strip.Interaction.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying StripInteraction with leanchecker-paranoid
+replaying StripInteraction
+[110/138] SingleFailure.lean sha256=eae3214703c833a1388b832853d157275764ddb51c4c75a489b1c6cb39699365
+'AbelianSpectra.Single.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Single.Good.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Single.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Single.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SingleFailure with leanchecker-paranoid
+replaying SingleFailure
+[111/138] SharpHorizon.lean sha256=9600c7de45deb095b76a3b3ec076d82d99d023da451c92981354052639900e76
+'AbelianSpectra.Single.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Single.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Single.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SharpHorizon with leanchecker-paranoid
+replaying SharpHorizon
+[112/138] DifferenceBound.lean sha256=2584433e1a9694b20de196033b6ed068e177e487ff4d525761f3ef0d684f76ca
+'AbelianSpectra.Difference.Short.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying DifferenceBound with leanchecker-paranoid
+replaying DifferenceBound
+[113/138] LetterBound.lean sha256=2d400228951f0e20de6dc6a5b2f0c3afd1b31cb487767baec1b656338aac7be9
+'AbelianSpectra.Difference.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Difference.Short.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Difference.Short.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying LetterBound with leanchecker-paranoid
+replaying LetterBound
+[114/138] SmallZero.lean sha256=b83d1933536a8ca8cc69a683bfb2001e97cc55bd1b4e5dce1108c62f8390c471
+'AbelianSpectra.SmallZero.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.SmallZero.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.SmallZero.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SmallZero with leanchecker-paranoid
+replaying SmallZero
+[115/138] CoordinateBound.lean sha256=6080f21d3808705f3bfd246321ff7b70cfffc46f8a7f0ecbe2094b86f0ec8bae
+'AbelianSpectra.Difference.Data.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Difference.Data.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Difference.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CoordinateBound with leanchecker-paranoid
+replaying CoordinateBound
+[116/138] IndexedGap.lean sha256=c7681b66fddd8f53818b35d766478a42434ffbd963397116124181cc6ced9b76
+'AbelianSpectra.IndexedGap.six_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.implication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.ambient_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.core_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedGap with leanchecker-paranoid
+replaying IndexedGap
+[117/138] IndexedGapProfile.lean sha256=b64844f76b59fbad1cc7ab939c91729a70400171a6c57aa8538e6353f13942da
+'AbelianSpectra.IndexedGap.strict_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.profile_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.profile_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.profile_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedGapProfile with leanchecker-paranoid
+replaying IndexedGapProfile
+[118/138] IndexedGapAmbient.lean sha256=757a8a0bf20dc57624271933837675388b9717151ca5bac4a513780d778b4ed3
+'AbelianSpectra.IndexedGap.all_embeddings_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.all_embeddings_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.all_embeddings_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.IndexedGap.three_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IndexedGapAmbient with leanchecker-paranoid
+replaying IndexedGapAmbient
+[119/138] ToricHole.lean sha256=64315e87eb255a09c4d9a8c1821c071cd796848bf9afe6c3b422cc4e3cb47ff1
+'AbelianSpectra.Toric.corners_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.tested_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.Canonical.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.Canonical.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ToricHole with leanchecker-paranoid
+replaying ToricHole
+[120/138] ToricShort.lean sha256=975dbe064313116c58de11951014cfa8496b14f4f2e935344dfe2b6c54bbd0b5
+'AbelianSpectra.Toric.small_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.Shorter.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.maximal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.short_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Toric.short_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ToricShort with leanchecker-paranoid
+replaying ToricShort
+[121/138] ScalarRunRows.lean sha256=cdb4c5ef20d3ec83fc654a97104c13d5612c3e761023c72dd587a4e5aa4c2914
+'AbelianSpectra.Scalar.Run.mem_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.table_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarRunRows with leanchecker-paranoid
+replaying ScalarRunRows
+[122/138] ScalarRunChoices.lean sha256=772cce97709f3bed3f1b3c3de21e4b52c513d465fd621e323a97ceaea6478eb8
+'AbelianSpectra.Scalar.Run.visit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarRunChoices with leanchecker-paranoid
+replaying ScalarRunChoices
+[123/138] ScalarRunSupports.lean sha256=cbfeb1997493e7aed8f22cdb4025c18c7811c727eea066f1affd538a1c436a61
+'AbelianSpectra.Scalar.Run.pool_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.pieces_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.pieces_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.pool_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.pool_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarRunSupports with leanchecker-paranoid
+replaying ScalarRunSupports
+[124/138] ScalarRunTests.lean sha256=e54088ec28f6856d0c89f54f5c59ec558fe5037ab460fc05c00f8eec8063805a
+'AbelianSpectra.Scalar.Run.forced_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.checkIndex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.checkChain_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.checkFree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarRunTests with leanchecker-paranoid
+replaying ScalarRunTests
+[125/138] ScalarDecide.lean sha256=6af8f4b6213f7579b2d17cb474c6366d49d2f7fdf653d7d836a161b92e63ad93
+'AbelianSpectra.Scalar.Run.fixed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_torsionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.fixed_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarDecide with leanchecker-paranoid
+replaying ScalarDecide
+[126/138] ScalarRunExamples.lean sha256=46af79001481b5d66bf22e70db304dea6aad49c87f0872512c71792c9f3c6d69
+(true, true, true)
+(true, true, true)
+(true, true, true)
+(false, false, false)
+(true, false, true)
+(false, false, true)
+(true, true, true)
+(14, 12, 16)
+'AbelianSpectra.Scalar.Run.Examples.small_computation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Scalar.Run.Examples.small_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ScalarRunExamples with leanchecker-paranoid
+replaying ScalarRunExamples
+[127/138] IntegerMasks.lean sha256=b3b3dfd3d539c056f67abaff6c4b37f6fc85cca940c426733971a2bcebacd694
+'AbelianSpectra.Masks.has_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.refine_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerMasks with leanchecker-paranoid
+replaying IntegerMasks
+[128/138] FiniteDefects.lean sha256=bd49d1a1fdcbbe5e5d51129e5caa239110d41a48d4d2c90a9e85cd4939f10126
+'AbelianSpectra.Defects.Closed.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Defects.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Defects.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Defects.indexed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FiniteDefects with leanchecker-paranoid
+replaying FiniteDefects
+[129/138] IntegerCertificates.lean sha256=fdc4444e089ccf4b579e277a357c29eb7c2f272ee929608094bf32359ce248cf
+'AbelianSpectra.Masks.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Both.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerCertificates with leanchecker-paranoid
+replaying IntegerCertificates
+[130/138] IntegerForcing.lean sha256=7bd2de2135494efe5f263f45393fdee384feb5c32d5be0d46e3b48b3a07d846a
+'AbelianSpectra.Masks.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerForcing with leanchecker-paranoid
+replaying IntegerForcing
+[131/138] IntegerLaw.lean sha256=2a3c09afcde354d3f37649017bc774b110b2f96157054cba4317443c1aad04a6
+'AbelianSpectra.Masks.list_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerLaw with leanchecker-paranoid
+replaying IntegerLaw
+[132/138] IntegerJoin.lean sha256=2df444d15a3a8fe1f1dc323087c80d5c6996c8eda5763ac8e6ec725028ac12ff
+'AbelianSpectra.Masks.Join.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Join.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Join.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Join.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerJoin with leanchecker-paranoid
+replaying IntegerJoin
+[133/138] IntegerInteraction.lean sha256=e0b05ebd2e78f423f1afacc836cc23eb2e1ef759f58623ee078b740b60332003
+'AbelianSpectra.Masks.Interaction.interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Interaction.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Interaction.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerInteraction with leanchecker-paranoid
+replaying IntegerInteraction
+[134/138] IntegerEleven.lean sha256=5456cacca3f7e4c87af0e14a905383ab1cf8cf5e5988da600504593481d7fff4
+'AbelianSpectra.Masks.Interaction.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Interaction.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Interaction.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Masks.Interaction.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying IntegerEleven with leanchecker-paranoid
+replaying IntegerEleven
+[135/138] CubeGeometry.lean sha256=297bb369b1d47298d1c6f10ba9b4360ed5e458d832fe2eef139692b6cd19e9b3
+'AbelianSpectra.Cube.vertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Cube.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Cube.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CubeGeometry with leanchecker-paranoid
+replaying CubeGeometry
+[136/138] CubeObstruction.lean sha256=665478e1ef46bd164446400d8b79c8c092fd1c649270a050d20c5a7e68fba3be
+'AbelianSpectra.Cube.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Cube.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CubeObstruction with leanchecker-paranoid
+replaying CubeObstruction
+[137/138] CubeSpectrum.lean sha256=a56cf7e4abaf6d88f4533942a44661ecfae118a119bb4ce8e977a7a5ccfa6c82
+'AbelianSpectra.Cube.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CubeSpectrum with leanchecker-paranoid
+replaying CubeSpectrum
+[138/138] CubeConsequences.lean sha256=ffc43939815e16f7adb29c8f52cfdff3534ed032fe1d0812692cedfac1faa12c
+'AbelianSpectra.Cube.Law.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Cube.nonclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbelianSpectra.Cube.eight_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CubeConsequences with leanchecker-paranoid
+replaying CubeConsequences
+Collecting transitive axiom dependencies from all local modules.
+SumsetIntersections 490 declarations, 383 theorem entries
+SemigroupSpectra 181 declarations, 102 theorem entries
+Stability 60 declarations, 43 theorem entries
+IndexedSpectra 183 declarations, 118 theorem entries
+AbelianSpectra 287 declarations, 212 theorem entries
+PrescribedCore 166 declarations, 129 theorem entries
+ExactRows 122 declarations, 83 theorem entries
+ChainCompression 65 declarations, 40 theorem entries
+IndexedFiniteCore 117 declarations, 85 theorem entries
+EmptyIndexed 78 declarations, 57 theorem entries
+AmbientExample 80 declarations, 57 theorem entries
+IndexedExample 29 declarations, 20 theorem entries
+PrefixData 17 declarations, 10 theorem entries
+AnalyticDefinitions 50 declarations, 27 theorem entries
+Diagonal 22 declarations, 12 theorem entries
+BorelCoding 25 declarations, 20 theorem entries
+CountableUpper 10 declarations, 9 theorem entries
+SpectrumGraph 124 declarations, 56 theorem entries
+GraphProducts 33 declarations, 32 theorem entries
+GraphReads 25 declarations, 15 theorem entries
+GraphStages 34 declarations, 26 theorem entries
+GraphClassification 26 declarations, 22 theorem entries
+FixedLaw 47 declarations, 17 theorem entries
+TreeReduction 47 declarations, 43 theorem entries
+FixedHard 62 declarations, 50 theorem entries
+AnalyticSpectra 3 declarations, 3 theorem entries
+FiniteObstructions 26 declarations, 12 theorem entries
+OriginalFormulation 39 declarations, 28 theorem entries
+IntegerLetters 92 declarations, 51 theorem entries
+IntegerStages 74 declarations, 49 theorem entries
+IntegerProbes 42 declarations, 42 theorem entries
+IntegerFill 31 declarations, 28 theorem entries
+IntegerGaps 27 declarations, 24 theorem entries
+IntegerSchedule 98 declarations, 60 theorem entries
+IntegerLimits 17 declarations, 16 theorem entries
+IntegerCutoff 8 declarations, 6 theorem entries
+IntegerPatterns 28 declarations, 12 theorem entries
+IntegerClassification 27 declarations, 18 theorem entries
+IntegerComplexity 28 declarations, 26 theorem entries
+IntegerSections 28 declarations, 24 theorem entries
+HereditarySections 27 declarations, 18 theorem entries
+UniversalSections 21 declarations, 19 theorem entries
+AdditiveOriginal 24 declarations, 18 theorem entries
+PolishBridge 20 declarations, 15 theorem entries
+StandardComplexity 15 declarations, 10 theorem entries
+FinitePrefixes 11 declarations, 9 theorem entries
+CoverLaw 93 declarations, 56 theorem entries
+CoverCriteria 31 declarations, 22 theorem entries
+CoverEdges 17 declarations, 14 theorem entries
+ScalarClosure 64 declarations, 38 theorem entries
+ScalarSpectra 32 declarations, 24 theorem entries
+ScalarPrefix 23 declarations, 18 theorem entries
+UniversalConstruction 146 declarations, 117 theorem entries
+NLight 61 declarations, 39 theorem entries
+NoncommRoute 24 declarations, 15 theorem entries
+NoncommVisits 24 declarations, 23 theorem entries
+NoncommGroup 29 declarations, 23 theorem entries
+NoncommExact 13 declarations, 12 theorem entries
+NoncommMain 16 declarations, 14 theorem entries
+ExplicitBound 26 declarations, 25 theorem entries
+ExplicitBoundSharp 81 declarations, 65 theorem entries
+StripLists 14 declarations, 12 theorem entries
+StripSetup 67 declarations, 48 theorem entries
+StripResidues 34 declarations, 34 theorem entries
+StripCounting 37 declarations, 37 theorem entries
+StripStructure 17 declarations, 15 theorem entries
+StripExamples 18 declarations, 15 theorem entries
+ScalarTruncate 7 declarations, 7 theorem entries
+ScalarHorizon 28 declarations, 22 theorem entries
+ScalarFull 6 declarations, 6 theorem entries
+ScalarDP 18 declarations, 16 theorem entries
+ScalarFree 17 declarations, 15 theorem entries
+StripSpectra 5 declarations, 4 theorem entries
+BinaryWitness 3 declarations, 2 theorem entries
+Profiles 37 declarations, 13 theorem entries
+ProfileTree 47 declarations, 37 theorem entries
+ProfileLine 17 declarations, 13 theorem entries
+DetectorWords 127 declarations, 65 theorem entries
+DetectorLaw 83 declarations, 47 theorem entries
+DetectorPowers 44 declarations, 37 theorem entries
+DetectorProfile 19 declarations, 18 theorem entries
+JointRules 153 declarations, 75 theorem entries
+JointFiring 15 declarations, 10 theorem entries
+JointReport 20 declarations, 10 theorem entries
+JointUpper 8 declarations, 7 theorem entries
+JointChain 17 declarations, 11 theorem entries
+JointLeft 19 declarations, 16 theorem entries
+JointRight 19 declarations, 16 theorem entries
+ProfileNecessary 10 declarations, 7 theorem entries
+JointClassification 12 declarations, 9 theorem entries
+DetectorNil 25 declarations, 19 theorem entries
+JointNil 10 declarations, 7 theorem entries
+ProfileClassification 13 declarations, 9 theorem entries
+ProfileSeparation 27 declarations, 24 theorem entries
+ProfileCorollaries 10 declarations, 9 theorem entries
+ProfileExamples 11 declarations, 8 theorem entries
+BalancedPair 21 declarations, 15 theorem entries
+ScalarMap 15 declarations, 13 theorem entries
+ScalarIntrinsic 9 declarations, 8 theorem entries
+ScalarCenter 3 declarations, 3 theorem entries
+ScalarFactor 8 declarations, 7 theorem entries
+FiniteTags 30 declarations, 20 theorem entries
+CyclicTags 21 declarations, 16 theorem entries
+AmbientMaximum 8 declarations, 6 theorem entries
+CardinalRoom 278 declarations, 200 theorem entries
+StripOptimal 343 declarations, 313 theorem entries
+StripRankSharp 51 declarations, 49 theorem entries
+StripUpper 36 declarations, 31 theorem entries
+StripInteraction 112 declarations, 95 theorem entries
+SingleFailure 34 declarations, 20 theorem entries
+SharpHorizon 33 declarations, 29 theorem entries
+DifferenceBound 12 declarations, 9 theorem entries
+LetterBound 8 declarations, 8 theorem entries
+SmallZero 43 declarations, 37 theorem entries
+CoordinateBound 14 declarations, 7 theorem entries
+IndexedGap 71 declarations, 56 theorem entries
+IndexedGapProfile 81 declarations, 70 theorem entries
+IndexedGapAmbient 64 declarations, 58 theorem entries
+ToricHole 46 declarations, 33 theorem entries
+ToricShort 31 declarations, 27 theorem entries
+ScalarRunRows 67 declarations, 52 theorem entries
+ScalarRunChoices 58 declarations, 45 theorem entries
+ScalarRunSupports 49 declarations, 33 theorem entries
+ScalarRunTests 21 declarations, 15 theorem entries
+ScalarDecide 34 declarations, 26 theorem entries
+ScalarRunExamples 19 declarations, 13 theorem entries
+IntegerMasks 69 declarations, 43 theorem entries
+FiniteDefects 28 declarations, 18 theorem entries
+IntegerCertificates 14 declarations, 10 theorem entries
+IntegerForcing 21 declarations, 14 theorem entries
+IntegerLaw 22 declarations, 19 theorem entries
+IntegerJoin 20 declarations, 15 theorem entries
+IntegerInteraction 22 declarations, 19 theorem entries
+IntegerEleven 14 declarations, 12 theorem entries
+CubeGeometry 130 declarations, 120 theorem entries
+CubeObstruction 115 declarations, 112 theorem entries
+CubeSpectrum 73 declarations, 64 theorem entries
+CubeConsequences 53 declarations, 51 theorem entries
+AUDIT PASS 138 modules, 6961 kernel declarations, 5172 theorem entries.
+PASS sumsets, 138 modules, 539 axiom reports
