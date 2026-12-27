@@ -5,7 +5,7 @@
 Fix a semigroup and a family of subsets with prescribed intersection $C$. Its *intersection spectrum* consists of the positive integers $h$ for which taking $h$-fold products commutes with taking the intersection.
 
 $$
-H((A_q)_{q\in Q})=\left\{h\geq 1 \,\middle|\, C^h=\bigcap_{q\in Q} A_q^h\right\}.
+H((A_q)_{q\in Q}) = \left\lbrace h \geq 1 \mid C^h = \bigcap_{q\in Q} A_q^h \right\rbrace.
 $$
 
 The preprint gives necessary and sufficient conditions for a set of orders to occur as a spectrum in [Nathanson's Problems 2 and 6](https://arxiv.org/abs/2604.04781v3). It also constructs a single infinite subset of the integers for which both families of realizable spectra coincide and are complete analytic.
