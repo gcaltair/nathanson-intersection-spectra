@@ -3,7 +3,7 @@
 The public entry point is holes(moduli, core). All arithmetic uses integers.
 An elimination order on a finite commutative presentation gives the unique
 preferred presentation of each sum. Completeness is checked before use.
-See Toric.md for the reduction, proofs, costs and examples.
+The file test_toric.py compares the implementation with direct enumeration.
 """
 
 from __future__ import annotations

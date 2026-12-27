@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact finite arithmetic for Nathanson's Problems 2 and 6 (arXiv v3).
 
-Python 3.10+ with the standard library.  See Computation.md for the input
-model, theorem references and the distinction between Lean and this CLI.
+Python 3.10+ with the standard library. Run spectra.py --help for input options.
+The Lean proofs cover the mathematical criteria. This CLI is a separate implementation.
 A coordinate with modulus 0 denotes the integers.  When e >= 2 an
 infinite direct product of groups of order e is understood, with all
 listed points zero there. With no such factor, e = 0. If all coordinates

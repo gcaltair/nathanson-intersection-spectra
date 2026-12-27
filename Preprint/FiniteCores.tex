@@ -9,11 +9,11 @@
 \definecolor{teal}{HTML}{00685E}
 \definecolor{muted}{HTML}{496476}
 \hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
-pdftitle={Intersection spectra of finite sets in infinite abelian groups},pdfauthor={Research draft}}
+pdftitle={Intersection spectra of finite sets in infinite abelian groups},pdfauthor={}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}Product and sumset intersections}
 \fancyhead[R]{\small\color{muted}Finite intersections}
-\fancyfoot[L]{\small\color{muted}Research draft \quad 27 December 2026}
+\fancyfoot[L]{\small\color{muted}Supplementary paper \quad 27 December 2026}
 \fancyfoot[R]{\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
@@ -54,7 +54,7 @@ pdftitle={Intersection spectra of finite sets in infinite abelian groups},pdfaut
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \begin{document}
 \thispagestyle{empty}
-\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad RESEARCH DRAFT \quad 27 DEC 2026}\par
+\noindent{\sffamily\small\bfseries\color{teal} ADDITIVE COMBINATORICS \quad /\quad SUPPLEMENTARY PAPER \quad 27 DEC 2026}\par
 \vspace{8pt}
 \noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
 \vspace{7pt}
@@ -74,7 +74,7 @@ decreasing sequences. We characterize the empty intersection separately,
 prove a stabilization result under finite cyclic extensions, and give
 checkable examples in the integers.
 \par\vspace{6pt}
-\noindent{\small\color{muted}Research manuscript with Lean proofs. No external peer review or claim of priority.}\par
+\noindent{\small\color{muted}This paper has accompanying Lean proofs. No external peer review or claim of priority.}\par
 
 \section{The two questions}
 Write \(\N=\{0,1,\dots\}\). All groups in this article are abelian.
@@ -475,7 +475,7 @@ delete one unchanged copy to obtain \(x\in hC\). Hence \(h+1\le
 \end{proof}
 Smaller bounds can be verified by checking \eqref{eq:recovery} up to
 a known upper bound. The finite search can also be organized by
-representations of sums, as detailed in \lc{Toric.md}.
+representations of sums, as implemented in \lc{toric.py}.
 \source{\lc{SmallZero.lean}, \lc{DifferenceBound.lean}, \lc{LetterBound.lean},
 \lc{CoordinateBound.lean}. The rank-one statements are detailed in
 \cite{Integer}. See \lc{ScalarDP.lean}, \lc{ScalarDecide.lean} and the

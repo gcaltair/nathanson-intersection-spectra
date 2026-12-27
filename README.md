@@ -1,42 +1,49 @@
 # Intersection spectra with prescribed intersection and their complexity in ℤ
 
-**[Read the preprint · 预印本 PDF](Preprint/PrescribedIntersections.pdf)** · [LaTeX](Preprint/PrescribedIntersections.tex) · [中文研究导读](Nathanson/README.md) · [Lean 4](Nathanson/sumsets/OriginalFormulation.lean) · [Verification log](Nathanson/verification/sumsets.log)
+**[Preprint (PDF)](Preprint/PrescribedIntersections.pdf)** · [LaTeX source](Preprint/PrescribedIntersections.tex) · [Lean 4 formalization](Nathanson/sumsets/OriginalFormulation.lean) · [Verification log](Nathanson/verification/sumsets.log)
 
-This repository accompanies a study of Problems 2 and 6 in [Nathanson's paper, version 3](https://arxiv.org/abs/2604.04781v3). For a fixed semigroup and a prescribed intersection, which positive integers can occur together as the orders at which taking products commutes with taking the intersection? The paper gives necessary and sufficient conditions. In general, the criteria may involve infinite sets.
+Fix a semigroup and a family of subsets with prescribed intersection $C$. Its *intersection spectrum* consists of the positive integers $h$ for which taking $h$-fold products commutes with taking the intersection.
 
-研究对象是固定半群中交集已指定的一族集合。对每个正整数 h，比较“先取交集再做 h 重乘积”和“先分别做 h 重乘积再取交集”。两者相等的全部 h 构成这族集合的谱。论文研究哪些谱可以实现。
+$$
+H((A_q)_{q\in Q})=\left\{h\geq 1 \,\middle|\, C^h=\bigcap_{q\in Q} A_q^h\right\}.
+$$
 
-| 原题 | 预印本 | Lean 中的对应定理 |
+The preprint gives necessary and sufficient conditions for a set of orders to occur as a spectrum in [Nathanson's Problems 2 and 6](https://arxiv.org/abs/2604.04781v3). It also constructs a single infinite subset of the integers for which both families of realizable spectra coincide and are complete analytic.
+
+| Problem | Criterion | Lean theorem |
 | --- | --- | --- |
-| 第 2 题 · 无限指标族，含无限多个不同成员 | 定理 3.2，第 4 页 · 着色判据 | [Nathanson.problem_two](Nathanson/sumsets/OriginalFormulation.lean#L162-L168) |
-| 第 6 题 · 递减且发生无限次严格变化的序列 | 定理 2.1，第 3 页 · 匹配判据 | [Nathanson.problem_six](Nathanson/sumsets/OriginalFormulation.lean#L170-L180) |
+| 2. Infinite indexed families with infinitely many distinct members | Coloring, Theorem 3.2 | [Nathanson.problem_two](Nathanson/sumsets/OriginalFormulation.lean#L162-L168) |
+| 6. Decreasing sequences with infinitely many strict changes | Matching numbers, Theorem 2.1 | [Nathanson.problem_six](Nathanson/sumsets/OriginalFormulation.lean#L170-L180) |
 
-[逐项对照原题](Nathanson/sumsets/final_correspondence.md) · [文献与原创性核查](Nathanson/sumsets/nathanson_priority.md) · [独立检索记录](Nathanson/sumsets/independent_nathanson.md) · [数值计算指南](Nathanson/sumsets/Computation.md)
+## Supplementary papers
 
-## Research archive · 研究档案
+| Title | Files |
+| --- | --- |
+| Intersection spectra of finite sets in infinite abelian groups | [PDF](Preprint/FiniteCores.pdf) · [TeX](Preprint/FiniteCores.tex) |
+| Sumset intersection spectra of six points | [PDF](Preprint/SixPoint.pdf) · [TeX](Preprint/SixPoint.tex) |
+| Sumset intersections with a prescribed finite set of integers | [PDF](Preprint/IntegerCores.pdf) · [TeX](Preprint/IntegerCores.tex) |
+| Which pairs of intersection spectra can a semigroup have? | [PDF](Preprint/JointSpectra.pdf) · [TeX](Preprint/JointSpectra.tex) |
+| How many sets are needed to realize an intersection spectrum? | [PDF](Preprint/IndexCardinals.pdf) · [TeX](Preprint/IndexCardinals.tex) |
+| All product intersection spectra from one finite symmetric generating set | [PDF](Preprint/NoncommutingCore.pdf) · [TeX](Preprint/NoncommutingCore.tex) |
 
-The [Preprint](Preprint/) directory contains the current unsigned manuscript and its editable source. The [Nathanson](Nathanson/) directory preserves the original verification package, including the earlier typesetting of the main paper, the six companion papers below, 138 Lean modules, research notes, calculation scripts and verification logs. Each PDF has a matching LaTeX source.
+## Reproducibility
 
-- [无限交换群中的有限交集](Nathanson/sumsets/FiniteCores.pdf) · [区分两题的六点例子](Nathanson/sumsets/SixPoint.pdf) · [整数中的交集](Nathanson/sumsets/IntegerCores.pdf)
-- [两类谱族的联合分类](Nathanson/sumsets/JointSpectra.pdf) · [指标集的大小](Nathanson/sumsets/IndexCardinals.pdf) · [非交换群中的构造](Nathanson/sumsets/NoncommutingCore.pdf)
+The [formalization](Nathanson/sumsets/) contains 138 Lean modules. The [toolchain](Nathanson/lean-toolchain) pins Lean 4.37.1 and the [Lake configuration](Nathanson/lakefile.toml) pins mathlib. Each paper identifies the results covered by formal proofs.
 
-## Verification · 复核
-
-Run these commands from the repository root to check the files against the recorded hashes and the archived Lean log.
+To check the files and the recorded verification log, start in the repository root.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
-cd Nathanson
-shasum -a 256 -c SHA256SUMS
-python3 verify_log.py
+python3 Nathanson/verify_log.py
 ~~~
 
-For a fresh build and kernel replay, continue in the Nathanson directory with Lean 4.37.1, Lake, Git and Python 3.10 or later. See the [reproduction guide](Nathanson/README.md) for the pinned mathlib version, local build options and the verification scope of each paper.
+To rebuild the proofs and replay each module, use Lean 4.37.1, Lake, Git and Python 3.10 or later.
 
 ~~~sh
+cd Nathanson
 lake update
 lake exe cache get $(python3 check.py sumsets --imports)
 lake env python3 check.py sumsets --replay
 ~~~
 
-**Status** · The preprint has not undergone external peer review. Lean checks the formal statements and proofs. Historical priority and the interpretation of the original questions require independent assessment.
+The [finite computations](Nathanson/sumsets/spectra.py) and [independent tests](Nathanson/sumsets/check_spectra.py) are separate Python implementations. The manuscripts are preprints and have not undergone external peer review.

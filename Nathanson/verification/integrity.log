@@ -1,5 +1,0 @@
-PASS 138 source digests, 138 replays, 539 explicit axiom reports
-PASS audit counts, 6961 kernel declarations, 5172 theorem entries
-PASS main statements and optional nonempty-member version
-PASS source policy scan (proof placeholders and restricted declarations)
-Integrity check only. Use check.py sumsets --replay to recompile and replay.
